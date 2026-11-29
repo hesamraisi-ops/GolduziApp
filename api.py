@@ -136,9 +136,9 @@ def calculate_work(prev_counter, curr_counter, reset_period, is_first_shift, sta
     if not is_first_shift and work > 600000: return None
     return work
 
-async def calculate_work_logic(machine, date_str, shift_type, counter, set_number, parts_str, stored_bonus=0, is_chador=0):
+async def calculate_work_logic(machine, date_str, shift_type, counter, set_number, parts_str, stored_bonus=0, is_chador=0, is_repair=0):
     if stored_bonus is None: stored_bonus = 0
-    if is_chador: return 0, False
+    if is_chador or is_repair: return 0, False
     target_date = clean_date(date_str)
     reset, start = await get_machine_info(machine)
     immediate_prev = await get_immediate_previous_shift(machine, target_date, shift_type)
@@ -341,7 +341,7 @@ async def preview_work(machine: str = Form(...), date: str = Form(...), counter:
         raise HTTPException(500, str(e))
 
 @app.post("/api/submit_shift")
-async def submit_shift(machine: str = Form(...), date: str = Form(...), design_code: str = Form(""), counter: int = Form(...), set_number: int = Form(0), parts: str = Form(""), photo: UploadFile = File(...), request_bonus: str = Form("false"), is_chador: str = Form("false"), chador_count: int = Form(0), chador_invoice: Optional[str] = Form(None), payload: dict = Depends(verify_token)):
+async def submit_shift(machine: str = Form(...), date: str = Form(...), design_code: str = Form(""), counter: int = Form(...), set_number: int = Form(0), parts: str = Form(""), photo: UploadFile = File(...), request_bonus: str = Form("false"), is_chador: str = Form("false"), chador_count: int = Form(0), chador_invoice: Optional[str] = Form(None), is_repair: str = Form("false"), repair_data: Optional[str] = Form(None), payload: dict = Depends(verify_token)):
     if payload.get("role") != "operator": raise HTTPException(403, "دسترسی غیرمجاز")
     try:
         date = clean_date(date)
@@ -359,7 +359,8 @@ async def submit_shift(machine: str = Form(...), date: str = Form(...), design_c
         with open(photo_path, "wb") as buffer: buffer.write(contents)
         
         is_chador_val = 1 if is_chador == "true" else 0
-        work, _ = await calculate_work_logic(machine, date, payload["shift_type"], counter, set_number, parts, is_chador=is_chador_val)
+        is_repair_val = 1 if is_repair == "true" else 0
+        work, _ = await calculate_work_logic(machine, date, payload["shift_type"], counter, set_number, parts, is_chador=is_chador_val, is_repair=is_repair_val)
         if work is not None and work < 0: raise HTTPException(400, "کارکرد منفی است!")
         if work is not None and work > 600000: raise HTTPException(400, "کارکرد غیرعادی است.")
         
@@ -368,7 +369,7 @@ async def submit_shift(machine: str = Form(...), date: str = Form(...), design_c
             async with db.execute("SELECT id, date FROM shifts WHERE machine=? AND shift_type=? AND status IN ('approved', 'pending', 'rejected')", (machine, payload["shift_type"])) as cursor:
                 for r in await cursor.fetchall():
                     if clean_date(r[1]) == date: raise HTTPException(400, "قبلا ثبت شده است.")
-            await db.execute("INSERT INTO shifts (operator_id, operator_name, date, shift_type, machine, counter, design_code, set_number, parts, photo_path, status, jig_bonus, is_chador, chador_count, chador_invoice) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)", (payload["sub"], payload["name"], date, payload["shift_type"], machine, counter, design_code, set_number, parts, photo_path, "pending", bonus_val, is_chador_val, chador_count, chador_invoice))
+            await db.execute("INSERT INTO shifts (operator_id, operator_name, date, shift_type, machine, counter, design_code, set_number, parts, photo_path, status, jig_bonus, is_chador, chador_count, chador_invoice, is_repair, repair_data) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)", (payload["sub"], payload["name"], date, payload["shift_type"], machine, counter, design_code, set_number, parts, photo_path, "pending", bonus_val, is_chador_val, chador_count, chador_invoice, is_repair_val, repair_data))
             await db.commit()
         return {"status": "ok"}
     except Exception as e:
@@ -436,7 +437,7 @@ async def delete_shift(shift_id: int, payload: dict = Depends(verify_admin)):
         await db.execute("DELETE FROM shifts WHERE id=?", (shift_id,)); await db.commit(); return {"status": "ok"}
 
 @app.post("/api/admin/manual_shift")
-async def manual_shift(operator_id: int = Form(...), date: str = Form(...), shift_type: str = Form(...), machine: str = Form(...), counter: int = Form(...), design_code: str = Form(""), set_number: int = Form(0), parts: str = Form(""), is_chador: str = Form("false"), chador_count: int = Form(0), chador_invoice: Optional[str] = Form(None), zero_reason: Optional[str] = Form(None), zero_note: Optional[str] = Form(None), request_bonus: str = Form("false"), photo: Optional[UploadFile] = File(None), payload: dict = Depends(verify_admin)):
+async def manual_shift(operator_id: int = Form(...), date: str = Form(...), shift_type: str = Form(...), machine: str = Form(...), counter: int = Form(...), design_code: str = Form(""), set_number: int = Form(0), parts: str = Form(""), is_chador: str = Form("false"), chador_count: int = Form(0), chador_invoice: Optional[str] = Form(None), is_repair: str = Form("false"), repair_data: Optional[str] = Form(None), zero_reason: Optional[str] = Form(None), zero_note: Optional[str] = Form(None), request_bonus: str = Form("false"), photo: Optional[UploadFile] = File(None), payload: dict = Depends(verify_admin)):
     try:
         date = clean_date(date)
         async with aiosqlite.connect(DB_NAME) as db:
@@ -449,12 +450,12 @@ async def manual_shift(operator_id: int = Form(...), date: str = Form(...), shif
                 if len(contents) > 10 * 1024 * 1024: raise HTTPException(400, "حجم عکس بیشتر از ۱۰ مگابایت است.")
                 with open(photo_path, "wb") as buffer: buffer.write(contents)
                 final_photo = photo_path
-            await db.execute("INSERT INTO shifts (operator_id, operator_name, date, shift_type, machine, counter, design_code, set_number, parts, photo_path, status, admin_note, zero_reason, zero_note, jig_bonus, is_chador, chador_count, chador_invoice) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)", (operator_id, op_name, date, shift_type, machine, counter, design_code, set_number, parts, final_photo, "approved", "ثبت دستی", zero_reason, zero_note, 60000 if request_bonus == "true" else 0, 1 if is_chador == "true" else 0, chador_count, chador_invoice))
+            await db.execute("INSERT INTO shifts (operator_id, operator_name, date, shift_type, machine, counter, design_code, set_number, parts, photo_path, status, admin_note, zero_reason, zero_note, jig_bonus, is_chador, chador_count, chador_invoice, is_repair, repair_data) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)", (operator_id, op_name, date, shift_type, machine, counter, design_code, set_number, parts, final_photo, "approved", "ثبت دستی", zero_reason, zero_note, 60000 if request_bonus == "true" else 0, 1 if is_chador == "true" else 0, chador_count, chador_invoice, 1 if is_repair == "true" else 0, repair_data))
             await db.commit(); return {"status": "ok"}
     except Exception as e: raise HTTPException(500, str(e))
 
 @app.put("/api/admin/edit_shift/{shift_id}")
-async def admin_edit_shift(shift_id: int, operator_id: int = Form(...), date: str = Form(...), shift_type: str = Form(...), machine: str = Form(...), counter: int = Form(...), design_code: str = Form(""), set_number: int = Form(0), parts: str = Form(""), is_chador: str = Form("false"), chador_count: int = Form(0), chador_invoice: Optional[str] = Form(None), zero_reason: Optional[str] = Form(None), zero_note: Optional[str] = Form(None), request_bonus: str = Form("false"), photo: Optional[UploadFile] = File(None), payload: dict = Depends(verify_admin)):
+async def admin_edit_shift(shift_id: int, operator_id: int = Form(...), date: str = Form(...), shift_type: str = Form(...), machine: str = Form(...), counter: int = Form(...), design_code: str = Form(""), set_number: int = Form(0), parts: str = Form(""), is_chador: str = Form("false"), chador_count: int = Form(0), chador_invoice: Optional[str] = Form(None), is_repair: str = Form("false"), repair_data: Optional[str] = Form(None), zero_reason: Optional[str] = Form(None), zero_note: Optional[str] = Form(None), request_bonus: str = Form("false"), photo: Optional[UploadFile] = File(None), payload: dict = Depends(verify_admin)):
     try:
         date = clean_date(date)
         async with aiosqlite.connect(DB_NAME) as db:
@@ -468,7 +469,7 @@ async def admin_edit_shift(shift_id: int, operator_id: int = Form(...), date: st
                 if len(contents) > 10 * 1024 * 1024: raise HTTPException(400, "حجم عکس بیشتر از ۱۰ مگابایت است.")
                 with open(photo_path, "wb") as buffer: buffer.write(contents)
                 final_photo = photo_path
-            await db.execute("UPDATE shifts SET operator_id=?, operator_name=?, machine=?, date=?, shift_type=?, counter=?, design_code=?, set_number=?, parts=?, photo_path=?, is_chador=?, chador_count=?, chador_invoice=?, zero_reason=?, zero_note=?, jig_bonus=?, status='approved' WHERE id=?", (operator_id, op_name, machine, date, shift_type, counter, design_code, set_number, parts, final_photo, 1 if is_chador == "true" else 0, chador_count, chador_invoice, zero_reason, zero_note, 60000 if request_bonus == "true" else 0, shift_id))
+            await db.execute("UPDATE shifts SET operator_id=?, operator_name=?, machine=?, date=?, shift_type=?, counter=?, design_code=?, set_number=?, parts=?, photo_path=?, is_chador=?, chador_count=?, chador_invoice=?, is_repair=?, repair_data=?, zero_reason=?, zero_note=?, jig_bonus=?, status='approved' WHERE id=?", (operator_id, op_name, machine, date, shift_type, counter, design_code, set_number, parts, final_photo, 1 if is_chador == "true" else 0, chador_count, chador_invoice, 1 if is_repair == "true" else 0, repair_data, zero_reason, zero_note, 60000 if request_bonus == "true" else 0, shift_id))
             await db.commit(); return {"status": "ok"}
     except Exception as e: raise HTTPException(500, str(e))
 

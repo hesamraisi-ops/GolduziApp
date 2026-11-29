@@ -165,7 +165,28 @@
                 <label>شمارنده سوزن</label>
                 <input type="text" id="counter" placeholder="۱,۲۵۰,۰۰۰" oninput="formatCounterInput(this)" dir="ltr" style="text-align:right;">
                 
-                <div class="zero-checkbox" id="chadorCheckboxContainer" style="display:none; background:#e8f4f8; border-color:#3498db; margin-top:10px; margin-bottom:15px;">
+                
+                <div class="zero-checkbox" id="repairCheckboxContainer" style="background:#fff3cd; border-color:#ffc107; margin-top:10px; margin-bottom:15px;">
+                    <input type="checkbox" id="isRepairWork" onchange="toggleRepairMode()">
+                    <label for="isRepairWork" style="color:#856404; cursor:pointer;">🔧 اصلاح خرابی (بدون محاسبه حقوق)</label>
+                </div>
+
+                <div id="repairFields" style="display: none; background: #fff3cd; padding: 15px; border-radius: 8px; margin-bottom: 15px; border: 1px solid #ffc107;">
+                    <p style="margin-top:0; color:#856404; font-size:13px; font-weight:bold;">اطلاعات خرابی‌های اصلاح شده:</p>
+                    <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px;">
+                        <input type="text" id="repairPart1" placeholder="تکه خرابی ۱" oninput="formatPersianInput(this)" style="margin-bottom:5px;">
+                        <input type="text" id="repairInvoice1" placeholder="شماره فاکتور ۱" oninput="formatPersianInput(this)" style="margin-bottom:5px;">
+                        <input type="text" id="repairPart2" placeholder="تکه خرابی ۲" oninput="formatPersianInput(this)" style="margin-bottom:5px;">
+                        <input type="text" id="repairInvoice2" placeholder="شماره فاکتور ۲" oninput="formatPersianInput(this)" style="margin-bottom:5px;">
+                        <input type="text" id="repairPart3" placeholder="تکه خرابی ۳" oninput="formatPersianInput(this)" style="margin-bottom:5px;">
+                        <input type="text" id="repairInvoice3" placeholder="شماره فاکتور ۳" oninput="formatPersianInput(this)" style="margin-bottom:5px;">
+                        <input type="text" id="repairPart4" placeholder="تکه خرابی ۴" oninput="formatPersianInput(this)" style="margin-bottom:5px;">
+                        <input type="text" id="repairInvoice4" placeholder="شماره فاکتور ۴" oninput="formatPersianInput(this)" style="margin-bottom:5px;">
+                        <input type="text" id="repairPart5" placeholder="تکه خرابی ۵" oninput="formatPersianInput(this)" style="margin-bottom:5px;">
+                        <input type="text" id="repairInvoice5" placeholder="شماره فاکتور ۵" oninput="formatPersianInput(this)" style="margin-bottom:5px;">
+                    </div>
+                </div>
+<div class="zero-checkbox" id="chadorCheckboxContainer" style="display:none; background:#e8f4f8; border-color:#3498db; margin-top:10px; margin-bottom:15px;">
                     <input type="checkbox" id="isChadorWork" onchange="toggleChadorMode()">
                     <label for="isChadorWork" style="color:#2980b9; cursor:pointer;">دوخت چادر</label>
                 </div>
@@ -403,7 +424,28 @@
                 <label>شمارنده سوزن</label>
                 <input type="text" id="manCounter" oninput="formatCounterInput(this)" dir="ltr" style="text-align:right;">
                 
-                <div class="zero-checkbox" id="manChadorCheckboxContainer" style="display:none; background:#e8f4f8; border-color:#3498db; margin-top:10px; margin-bottom:15px;">
+                
+            <div class="zero-checkbox" id="manRepairCheckboxContainer" style="background:#fff3cd; border-color:#ffc107; margin-top:10px; margin-bottom:15px;">
+                <input type="checkbox" id="manIsRepairWork" onchange="toggleManRepairMode()">
+                <label for="manIsRepairWork" style="color:#856404; cursor:pointer;">🔧 اصلاح خرابی (بدون محاسبه حقوق)</label>
+            </div>
+
+            <div id="manRepairFields" style="display: none; background: #fff3cd; padding: 15px; border-radius: 8px; margin-bottom: 15px; border: 1px solid #ffc107;">
+                <p style="margin-top:0; color:#856404; font-size:13px; font-weight:bold;">اطلاعات خرابی‌های اصلاح شده:</p>
+                <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px;">
+                    <input type="text" id="manRepairPart1" placeholder="تکه خرابی ۱" oninput="formatPersianInput(this)" style="margin-bottom:5px;">
+                    <input type="text" id="manRepairInvoice1" placeholder="شماره فاکتور ۱" oninput="formatPersianInput(this)" style="margin-bottom:5px;">
+                    <input type="text" id="manRepairPart2" placeholder="تکه خرابی ۲" oninput="formatPersianInput(this)" style="margin-bottom:5px;">
+                    <input type="text" id="manRepairInvoice2" placeholder="شماره فاکتور ۲" oninput="formatPersianInput(this)" style="margin-bottom:5px;">
+                    <input type="text" id="manRepairPart3" placeholder="تکه خرابی ۳" oninput="formatPersianInput(this)" style="margin-bottom:5px;">
+                    <input type="text" id="manRepairInvoice3" placeholder="شماره فاکتور ۳" oninput="formatPersianInput(this)" style="margin-bottom:5px;">
+                    <input type="text" id="manRepairPart4" placeholder="تکه خرابی ۴" oninput="formatPersianInput(this)" style="margin-bottom:5px;">
+                    <input type="text" id="manRepairInvoice4" placeholder="شماره فاکتور ۴" oninput="formatPersianInput(this)" style="margin-bottom:5px;">
+                    <input type="text" id="manRepairPart5" placeholder="تکه خرابی ۵" oninput="formatPersianInput(this)" style="margin-bottom:5px;">
+                    <input type="text" id="manRepairInvoice5" placeholder="شماره فاکتور ۵" oninput="formatPersianInput(this)" style="margin-bottom:5px;">
+                </div>
+            </div>
+<div class="zero-checkbox" id="manChadorCheckboxContainer" style="display:none; background:#e8f4f8; border-color:#3498db; margin-top:10px; margin-bottom:15px;">
                     <input type="checkbox" id="manIsChadorWork" onchange="toggleManChadorMode()">
                     <label for="manIsChadorWork" style="color:#2980b9; cursor:pointer;">دوخت چادر</label>
                 </div>
@@ -1457,6 +1499,17 @@
                         }
                     }
                     fd.append("chador_invoice", invoiceArr.join(','));
+                    const isRepair = document.getElementById('isRepairWork').checked;
+                    let repairData = [];
+                    if (isRepair) {
+                        for(let i=1; i<=5; i++) {
+                            let p = toEnglishDigits(document.getElementById('repairPart'+i).value).trim();
+                            let inv = toEnglishDigits(document.getElementById('repairInvoice'+i).value).trim();
+                            if(p || inv) repairData.push({part: p, invoice: inv});
+                        }
+                    }
+                    fd.append("is_repair", isRepair ? 'true' : 'false');
+                    fd.append("repair_data", JSON.stringify(repairData));
                     
                     
 if (photoFile) {
@@ -1926,6 +1979,17 @@ if (photoFile) {
             fd.append("zero_reason", zeroReason || "");
             fd.append("zero_note", zeroNote || "");
             fd.append("request_bonus", document.getElementById('manRequestBonus').checked ? 'true' : 'false');
+            const isRepair = document.getElementById('manIsRepairWork').checked;
+            let repairData = [];
+            if (isRepair) {
+                for(let i=1; i<=5; i++) {
+                    let p = toEnglishDigits(document.getElementById('manRepairPart'+i).value).trim();
+                    let inv = toEnglishDigits(document.getElementById('manRepairInvoice'+i).value).trim();
+                    if(p || inv) repairData.push({part: p, invoice: inv});
+                }
+            }
+            fd.append("is_repair", isRepair ? 'true' : 'false');
+            fd.append("repair_data", JSON.stringify(repairData));
             fd.append("is_chador", document.getElementById('manIsChadorWork').checked ? 'true' : 'false');
             fd.append("chador_count", document.getElementById('manIsChadorWork').checked ? toEnglishDigits(document.getElementById('manChadorCount').value) : 0);
             fd.append("chador_invoice", document.getElementById('manIsChadorWork').checked ? toEnglishDigits(document.getElementById('manChadorInvoice').value) : "");
@@ -3246,6 +3310,50 @@ function initSalarySettings() {
         }
     </script>
 
+
+    <script>
+        function toggleRepairMode() {
+            const isRepair = document.getElementById('isRepairWork').checked;
+            if (isRepair) {
+                document.getElementById('designWrapper').style.display = 'none';
+                document.getElementById('setNumberWrapper').style.display = 'none';
+                document.getElementById('partsWrapper').style.display = 'none';
+                document.getElementById('bonusContainer').style.display = 'none';
+                document.getElementById('repairFields').style.display = 'block';
+                document.getElementById('requestBonus').checked = false;
+                // اگر چادر فعال بود، غیرفعالش کن
+                document.getElementById('isChadorWork').checked = false;
+                toggleChadorMode();
+            } else {
+                document.getElementById('designWrapper').style.display = 'block';
+                document.getElementById('setNumberWrapper').style.display = 'block';
+                document.getElementById('partsWrapper').style.display = 'block';
+                document.getElementById('bonusContainer').style.display = 'flex';
+                document.getElementById('repairFields').style.display = 'none';
+            }
+        }
+
+        function toggleManRepairMode() {
+            const isRepair = document.getElementById('manIsRepairWork').checked;
+            if (isRepair) {
+                document.getElementById('manDesignWrapper').style.display = 'none';
+                document.getElementById('manSetNumberWrapper').style.display = 'none';
+                document.getElementById('manPartsWrapper').style.display = 'none';
+                document.getElementById('manBonusContainer').style.display = 'none';
+                document.getElementById('manRepairFields').style.display = 'block';
+                document.getElementById('manRequestBonus').checked = false;
+                document.getElementById('manIsChadorWork').checked = false;
+                toggleManChadorMode();
+            } else {
+                document.getElementById('manDesignWrapper').style.display = 'block';
+                document.getElementById('manSetNumberWrapper').style.display = 'block';
+                document.getElementById('manPartsWrapper').style.display = 'block';
+                document.getElementById('manBonusContainer').style.display = 'flex';
+                document.getElementById('manRepairFields').style.display = 'none';
+            }
+        }
+    </script>
+
 </body>
 </html>
 
@@ -3302,3 +3410,5 @@ function initSalarySettings() {
 <!-- Fix Undefined Error: 1795768848 -->
 
 <!-- Image Compression Fix: 1795773206 -->
+
+<!-- Defect Repair Feature: 1795970975 -->
