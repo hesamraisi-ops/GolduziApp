@@ -634,29 +634,44 @@ async def get_weekly_report(year: int, month: int, week_num: int, payload: dict 
     week_names = ['اول', 'دوم', 'سوم', 'چهارم', 'پنجم', 'ششم']
     try: first_day = jdatetime.date(year, month, 1)
     except: return {"status": "empty"}
-    wd = first_day.weekday(); start_of_week1 = first_day + jdatetime.timedelta(days=1) if wd == 6 else first_day - jdatetime.timedelta(days=wd)
-    days_in_month = 31 if month <= 6 else (30 if month <= 11 else (29 if not jdatetime.date(year, 12, 1).isleap() else 30)); last_day = jdatetime.date(year, month, days_in_month)
+    wd = first_day.weekday()
+    start_of_week1 = first_day + jdatetime.timedelta(days=1) if wd == 6 else first_day - jdatetime.timedelta(days=wd)
+    days_in_month = 31 if month <= 6 else (30 if month <= 11 else (29 if not jdatetime.date(year, 12, 1).isleap() else 30))
+    last_day = jdatetime.date(year, month, days_in_month)
     target_start = None; target_end = None; curr = start_of_week1; w_num = 1
     while curr <= last_day:
-        end_of_week = curr + jdatetime.timedelta(days=6); overlap_days = (min(end_of_week, last_day) - max(curr, first_day)).days + 1
+        end_of_week = curr + jdatetime.timedelta(days=6)
+        overlap_days = (min(end_of_week, last_day) - max(curr, first_day)).days + 1
         if overlap_days > 0:
             if not (overlap_days == 1 and curr < first_day):
                 if w_num == week_num: target_start = curr; target_end = end_of_week; break
                 w_num += 1
         curr = end_of_week + jdatetime.timedelta(days=1)
     if not target_start: return {"status": "empty"}
-    start_str = target_start.strftime("%Y-%m-%d"); end_str = target_end.strftime("%Y-%m-%d"); week_title = f"هفته {week_names[week_num-1]} {month_names[month-1]}"
+    start_str = target_start.strftime("%Y-%m-%d"); end_str = target_end.strftime("%Y-%m-%d")
+    week_title = f"هفته {week_names[week_num-1]} {month_names[month-1]}"
     
     is_admin = payload.get("role") == "admin"
     async with aiosqlite.connect(DB_NAME) as db:
         async with db.execute("SELECT price, chador_price, show_salary, show_opposite_salary, min_daily, min_weekly, min_daily_morning, min_daily_night, min_weekly_morning, min_weekly_night FROM monthly_prices WHERE year=? AND month=?", (year, month)) as c:
             price_row = await c.fetchone()
-        price = price_row[0] if price_row else 0; chador_price = price_row[1] if price_row else 0
-        show_salary = True if is_admin else (bool(price_row[2]) if price_row else False); show_opposite_salary = True if is_admin else (bool(price_row[3]) if price_row else False)
-        min_daily = price_row[4] if price_row else 300000; min_weekly = price_row[5] if price_row else 1800000
+            
+        if price_row:
+            price = price_row[0] or 0; chador_price = price_row[1] or 0
+            show_salary = True if is_admin else bool(price_row[2]); show_opposite_salary = True if is_admin else bool(price_row[3])
+            min_daily = price_row[4] or 300000; min_weekly = price_row[5] or 1800000
+            min_daily_morning = price_row[6] or 200000; min_daily_night = price_row[7] or 400000
+            min_weekly_morning = price_row[8] or 1200000; min_weekly_night = price_row[9] or 2400000
+        else:
+            price = 0; chador_price = 0; show_salary = is_admin; show_opposite_salary = is_admin
+            min_daily = 300000; min_weekly = 1800000
+            min_daily_morning = 200000; min_daily_night = 400000
+            min_weekly_morning = 1200000; min_weekly_night = 2400000
+
         async with db.execute("SELECT operator_name, shift_type, machine, counter, design_code, set_number, date, jig_bonus, id, parts, is_chador, chador_count, zero_reason FROM shifts WHERE status='approved'") as cursor: all_rows = await cursor.fetchall()
+        
     rows = [r for r in all_rows if start_str <= clean_date(r[6]) <= end_str]
-    if not rows: return {"status": "empty", "week_title": week_title, "start_date": start_str, "end_date": end_str, "min_daily": min_daily, "min_weekly": min_weekly}
+    if not rows: return {"status": "empty", "week_title": week_title, "start_date": start_str, "end_date": end_str, "min_daily": min_daily, "min_weekly": min_weekly, "min_daily_morning": min_daily_morning, "min_daily_night": min_daily_night, "min_weekly_morning": min_weekly_morning, "min_weekly_night": min_weekly_night}
     
     total_all = 0; total_salary = 0; machine_totals = {}; machine_days = {}; operator_shifts = {}; sets_by_machine = {}
     op_totals = {}; op_days = {}; op_machine_totals = {}; op_machine_days = {}; op_salaries = {}; op_machine_salaries = {}
@@ -728,22 +743,34 @@ async def get_monthly_report(year: int, month: int, payload: dict = Depends(veri
     days_in_month = 31 if month <= 6 else (30 if month <= 11 else (29 if not jdatetime.date(year, 12, 1).isleap() else 30))
     start_str = first_day.strftime("%Y-%m-%d"); end_str = jdatetime.date(year, month, days_in_month).strftime("%Y-%m-%d")
     is_admin = payload.get("role") == "admin"
+    
     async with aiosqlite.connect(DB_NAME) as db:
         async with db.execute("SELECT price, chador_price, show_salary, show_opposite_salary, min_daily, min_monthly, min_daily_morning, min_daily_night, min_monthly_morning, min_monthly_night FROM monthly_prices WHERE year=? AND month=?", (year, month)) as c:
             price_row = await c.fetchone()
-        price = price_row[0] if price_row else 0; chador_price = price_row[1] if price_row else 0
-        show_salary = True if is_admin else (bool(price_row[2]) if price_row else False); show_opposite_salary = True if is_admin else (bool(price_row[3]) if price_row else False)
-        min_daily = price_row[4] if price_row else 300000; min_monthly = price_row[5] if price_row else 7800000
+            
+        if price_row:
+            price = price_row[0] or 0; chador_price = price_row[1] or 0
+            show_salary = True if is_admin else bool(price_row[2]); show_opposite_salary = True if is_admin else bool(price_row[3])
+            min_daily = price_row[4] or 300000; min_monthly = price_row[5] or 7800000
+            min_daily_morning = price_row[6] or 200000; min_daily_night = price_row[7] or 400000
+            min_monthly_morning = price_row[8] or 5200000; min_monthly_night = price_row[9] or 10400000
+        else:
+            price = 0; chador_price = 0; show_salary = is_admin; show_opposite_salary = is_admin
+            min_daily = 300000; min_monthly = 7800000
+            min_daily_morning = 200000; min_daily_night = 400000
+            min_monthly_morning = 5200000; min_monthly_night = 10400000
+
         async with db.execute("SELECT operator_name, shift_type, machine, counter, design_code, set_number, date, jig_bonus, id, parts, is_chador, chador_count, zero_reason FROM shifts WHERE status='approved'") as cursor: all_rows = await cursor.fetchall()
         async with db.execute("SELECT operator_name, shift_type, reward, reward_title, penalty, penalty_title FROM monthly_shift_financials WHERE year=? AND month=?", (year, month)) as c: shift_fin_rows = await c.fetchall()
         async with db.execute("SELECT operator_name, shift_type, machine, reward, reward_title, penalty, penalty_title FROM monthly_machine_financials WHERE year=? AND month=?", (year, month)) as c: machine_fin_rows = await c.fetchall()
             
     rows = [r for r in all_rows if start_str <= clean_date(r[6]) <= end_str]
-    if not rows: return {"status": "empty", "month_title": m_name, "min_daily": min_daily, "min_monthly": min_monthly}
+    if not rows: return {"status": "empty", "month_title": m_name, "min_daily": min_daily, "min_monthly": min_monthly, "min_daily_morning": min_daily_morning, "min_daily_night": min_daily_night, "min_monthly_morning": min_monthly_morning, "min_monthly_night": min_monthly_night}
     
     total_all = 0; total_salary = 0; machine_totals = {}; machine_days = {}; operator_shifts = {}; sets_by_machine = {}
     op_totals = {}; op_days = {}; op_machine_totals = {}; op_machine_days = {}; op_salaries = {}; op_machine_salaries = {}
     chador_counts = {}; chador_salaries = {}; clothes_salaries = {}; user_shift = payload.get("shift_type")
+    
     shift_financials = {f"{fr[1]} {fr[0]}": {"reward": fr[2] or 0, "reward_title": fr[3], "penalty": fr[4] or 0, "penalty_title": fr[5]} for fr in shift_fin_rows}
     machine_financials = {}
     for mf in machine_fin_rows:
