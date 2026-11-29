@@ -356,7 +356,7 @@
             <button class="btn-analysis" style="background: #16a085;" onclick="showSection('adminSalarySection'); initSalarySettings()"><span>💰</span> تنظیمات حقوق</button>
             <button class="btn-machine" onclick="showSection('adminMachineSection'); loadAdminMachines()"><span>⚙️</span> تنظیمات چرخ</button>
             <button class="btn-users" onclick="showSection('adminUserSection'); loadUsers()"><span>👥</span> تنظیمات کاربران</button>
-            <button class="btn-analysis" style="background: #e74c3c;" onclick="showSection('changePasswordSection')"><span>🔐</span> تغییر رمز عبور</button>
+            
             
             <button class="btn-delete" onclick="showSection('adminDeleteSection'); initAdminDelete()"><span>🗑</span> حذف کارکرد</button>
         </div>
@@ -746,6 +746,7 @@
             <div id="createShiftDiv"><select id="newShift"><option value="صبح">صبح</option><option value="شب">شب</option></select></div>
             <button style="background:#2c3e50;" onclick="createUser()">ایجاد</button>
         </div>
+        <button class="btn-analysis" style="background: #e74c3c; margin-top: 15px;" onclick="showSection('changePasswordSection')"><span>🔐</span> تغییر رمز عبور (مدیر)</button>
         <div id="usersList"></div>
     </div>
 
@@ -3422,3 +3423,5 @@ function initSalarySettings() {
 <!-- Defect Repair Feature: 1795970975 -->
 
 <!-- Shift Mins & Repair Fix: 1795971924 -->
+
+<!-- Operator Reports & Pass Move Fix: 1795975833 -->
