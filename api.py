@@ -573,10 +573,23 @@ async def get_weeks(year: int, month: int, payload: dict = Depends(verify_token)
 @app.get("/api/admin/salary_settings")
 async def get_salary_settings(year: int, month: int, payload: dict = Depends(verify_admin)):
     async with aiosqlite.connect(DB_NAME) as db:
-        async with db.execute("SELECT price, chador_price, show_salary, show_opposite_salary, min_daily, min_weekly, min_monthly FROM monthly_prices WHERE year=? AND month=?", (year, month)) as cursor:
+        async with db.execute("SELECT price, chador_price, show_salary, show_opposite_salary, min_daily, min_weekly, min_monthly, min_daily_morning, min_daily_night, min_weekly_morning, min_weekly_night, min_monthly_morning, min_monthly_night FROM monthly_prices WHERE year=? AND month=?", (year, month)) as cursor:
             row = await cursor.fetchone()
-            if row: return {"price": row[0], "chador_price": row[1], "show_salary": bool(row[2]), "show_opposite_salary": bool(row[3]), "min_daily": row[4], "min_weekly": row[5], "min_monthly": row[6]}
-    return {"price": 0, "chador_price": 0, "show_salary": False, "show_opposite_salary": False, "min_daily": 300000, "min_weekly": 1800000, "min_monthly": 7800000}
+            if row: 
+                return {
+                    "price": row[0], "chador_price": row[1], "show_salary": bool(row[2]), "show_opposite_salary": bool(row[3]),
+                    "min_daily": row[4], "min_weekly": row[5], "min_monthly": row[6],
+                    "min_daily_morning": row[7], "min_daily_night": row[8],
+                    "min_weekly_morning": row[9], "min_weekly_night": row[10],
+                    "min_monthly_morning": row[11], "min_monthly_night": row[12]
+                }
+    return {"price": 0, "chador_price": 0, "show_salary": False, "show_opposite_salary": False, "min_daily": 300000, "min_weekly": 1800000, "min_monthly": 7800000, "min_daily_morning": 200000, "min_daily_night": 400000, "min_weekly_morning": 1200000, "min_weekly_night": 2400000, "min_monthly_morning": 5200000, "min_monthly_night": 10400000}
+
+@app.post("/api/admin/salary_settings")
+async def save_salary_settings(year: int, month: int, price: float, chador_price: float, show_salary: bool, show_opposite_salary: bool, min_daily: int = 300000, min_weekly: int = 1800000, min_monthly: int = 7800000, min_daily_morning: int = 200000, min_daily_night: int = 400000, min_weekly_morning: int = 1200000, min_weekly_night: int = 2400000, min_monthly_morning: int = 5200000, min_monthly_night: int = 10400000, payload: dict = Depends(verify_admin)):
+    async with aiosqlite.connect(DB_NAME) as db:
+        await db.execute("INSERT OR REPLACE INTO monthly_prices (year, month, price, chador_price, show_salary, show_opposite_salary, min_daily, min_weekly, min_monthly, min_daily_morning, min_daily_night, min_weekly_morning, min_weekly_night, min_monthly_morning, min_monthly_night) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)", (year, month, price, chador_price, 1 if show_salary else 0, 1 if show_opposite_salary else 0, min_daily, min_weekly, min_monthly, min_daily_morning, min_daily_night, min_weekly_morning, min_weekly_night, min_monthly_morning, min_monthly_night))
+        await db.commit(); return {"status": "ok"}
 
 @app.post("/api/admin/salary_settings")
 async def save_salary_settings(year: int, month: int, price: float, chador_price: float, show_salary: bool, show_opposite_salary: bool, min_daily: int = 300000, min_weekly: int = 1800000, min_monthly: int = 7800000, payload: dict = Depends(verify_admin)):
@@ -636,7 +649,7 @@ async def get_weekly_report(year: int, month: int, week_num: int, payload: dict 
     
     is_admin = payload.get("role") == "admin"
     async with aiosqlite.connect(DB_NAME) as db:
-        async with db.execute("SELECT price, chador_price, show_salary, show_opposite_salary, min_daily, min_weekly FROM monthly_prices WHERE year=? AND month=?", (year, month)) as c:
+        async with db.execute("SELECT price, chador_price, show_salary, show_opposite_salary, min_daily, min_weekly, min_daily_morning, min_daily_night, min_weekly_morning, min_weekly_night FROM monthly_prices WHERE year=? AND month=?", (year, month)) as c:
             price_row = await c.fetchone()
         price = price_row[0] if price_row else 0; chador_price = price_row[1] if price_row else 0
         show_salary = True if is_admin else (bool(price_row[2]) if price_row else False); show_opposite_salary = True if is_admin else (bool(price_row[3]) if price_row else False)
@@ -705,7 +718,7 @@ async def get_weekly_report(year: int, month: int, week_num: int, payload: dict 
     operator_averages = {k: v // days_passed for k, v in op_totals.items()}
     op_machine_averages = {k: {m: v // days_passed for m, v in mchs.items()} for k, mchs in op_machine_totals.items()}
         
-    return {"status": "ok", "week_title": week_title, "start_date": start_str, "end_date": end_str, "total_all": total_all, "total_salary": total_salary, "show_salary": show_salary, "show_opposite_salary": show_opposite_salary, "machine_totals": final_machine_totals, "operator_shifts": operator_shifts, "sets_summary": sets_summary, "operator_averages": operator_averages, "op_machine_averages": op_machine_averages, "op_salaries": op_salaries, "op_machine_salaries": op_machine_salaries, "min_daily": min_daily, "min_weekly": min_weekly, "chador_counts": chador_counts, "chador_salaries": chador_salaries, "clothes_salaries": clothes_salaries, "price": price, "chador_price": chador_price}
+    return {"status": "ok", "week_title": week_title, "start_date": start_str, "end_date": end_str, "total_all": total_all, "total_salary": total_salary, "show_salary": show_salary, "show_opposite_salary": show_opposite_salary, "machine_totals": final_machine_totals, "operator_shifts": operator_shifts, "sets_summary": sets_summary, "operator_averages": operator_averages, "op_machine_averages": op_machine_averages, "op_salaries": op_salaries, "op_machine_salaries": op_machine_salaries, "min_daily": min_daily, "min_weekly": min_weekly, "min_daily_morning": min_daily_morning, "min_daily_night": min_daily_night, "min_weekly_morning": min_weekly_morning, "min_weekly_night": min_weekly_night, "chador_counts": chador_counts, "chador_salaries": chador_salaries, "clothes_salaries": clothes_salaries, "price": price, "chador_price": chador_price}
 
 @app.get("/api/reports/monthly")
 async def get_monthly_report(year: int, month: int, payload: dict = Depends(verify_token)):
@@ -716,7 +729,7 @@ async def get_monthly_report(year: int, month: int, payload: dict = Depends(veri
     start_str = first_day.strftime("%Y-%m-%d"); end_str = jdatetime.date(year, month, days_in_month).strftime("%Y-%m-%d")
     is_admin = payload.get("role") == "admin"
     async with aiosqlite.connect(DB_NAME) as db:
-        async with db.execute("SELECT price, chador_price, show_salary, show_opposite_salary, min_daily, min_monthly FROM monthly_prices WHERE year=? AND month=?", (year, month)) as c:
+        async with db.execute("SELECT price, chador_price, show_salary, show_opposite_salary, min_daily, min_monthly, min_daily_morning, min_daily_night, min_monthly_morning, min_monthly_night FROM monthly_prices WHERE year=? AND month=?", (year, month)) as c:
             price_row = await c.fetchone()
         price = price_row[0] if price_row else 0; chador_price = price_row[1] if price_row else 0
         show_salary = True if is_admin else (bool(price_row[2]) if price_row else False); show_opposite_salary = True if is_admin else (bool(price_row[3]) if price_row else False)
@@ -812,7 +825,7 @@ async def get_monthly_report(year: int, month: int, payload: dict = Depends(veri
     operator_averages = {k: v // days_passed for k, v in op_totals.items()}
     op_machine_averages = {k: {m: v // days_passed for m, v in mchs.items()} for k, mchs in op_machine_totals.items()}
         
-    return {"status": "ok", "month_title": m_name, "start_date": start_str, "end_date": end_str, "total_all": total_all, "total_salary": total_salary, "show_salary": show_salary, "show_opposite_salary": show_opposite_salary, "machine_totals": final_machine_totals, "operator_shifts": operator_shifts, "sets_summary": sets_summary, "operator_averages": operator_averages, "op_machine_averages": op_machine_averages, "op_salaries": op_salaries, "op_machine_salaries": op_machine_salaries, "shift_financials": shift_financials, "machine_financials": machine_financials, "min_daily": min_daily, "min_monthly": min_monthly, "chador_counts": chador_counts, "chador_salaries": chador_salaries, "clothes_salaries": clothes_salaries, "price": price, "chador_price": chador_price}
+    return {"status": "ok", "month_title": m_name, "start_date": start_str, "end_date": end_str, "total_all": total_all, "total_salary": total_salary, "show_salary": show_salary, "show_opposite_salary": show_opposite_salary, "machine_totals": final_machine_totals, "operator_shifts": operator_shifts, "sets_summary": sets_summary, "operator_averages": operator_averages, "op_machine_averages": op_machine_averages, "op_salaries": op_salaries, "op_machine_salaries": op_machine_salaries, "shift_financials": shift_financials, "machine_financials": machine_financials, "min_daily": min_daily, "min_monthly": min_monthly, "min_daily_morning": min_daily_morning, "min_daily_night": min_daily_night, "min_monthly_morning": min_monthly_morning, "min_monthly_night": min_monthly_night, "chador_counts": chador_counts, "chador_salaries": chador_salaries, "clothes_salaries": clothes_salaries, "price": price, "chador_price": chador_price}
 
 @app.get("/", response_class=HTMLResponse)
 async def read_root():

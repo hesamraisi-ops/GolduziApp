@@ -534,19 +534,21 @@
 
         <div class="card">
             
-            <div style="display:flex; gap:10px; margin-bottom:15px;">
-                <div style="flex:1;">
-                    <label style="font-weight:bold; font-size:12px; margin-bottom:5px; display:block;">حداقل کارکرد روزانه (سوزن):</label>
-                    <input type="text" id="minDailyInput" oninput="formatCounterInput(this)" dir="ltr" style="text-align:right;">
-                </div>
-                <div style="flex:1;">
-                    <label style="font-weight:bold; font-size:12px; margin-bottom:5px; display:block;">حداقل کارکرد هفتگی (سوزن):</label>
-                    <input type="text" id="minWeeklyInput" oninput="formatCounterInput(this)" dir="ltr" style="text-align:right;">
+            <div style="background:#e3f2fd; padding:10px; border-radius:8px; margin-bottom:15px; border:1px solid #90caf9;">
+                <h4 style="margin-top:0; color:#1565c0; font-size:14px; margin-bottom:10px;">☀️ شیفت صبح</h4>
+                <div style="display:flex; gap:10px; margin-bottom:5px;">
+                    <div style="flex:1;"><label style="font-size:12px;">روزانه:</label><input type="text" id="minDailyMorning" oninput="formatCounterInput(this)" dir="ltr" style="text-align:right;"></div>
+                    <div style="flex:1;"><label style="font-size:12px;">هفتگی:</label><input type="text" id="minWeeklyMorning" oninput="formatCounterInput(this)" dir="ltr" style="text-align:right;"></div>
+                    <div style="flex:1;"><label style="font-size:12px;">ماهانه:</label><input type="text" id="minMonthlyMorning" oninput="formatCounterInput(this)" dir="ltr" style="text-align:right;"></div>
                 </div>
             </div>
-            <div style="margin-bottom:15px;">
-                <label style="font-weight:bold; font-size:12px; margin-bottom:5px; display:block;">حداقل کارکرد ماهانه (سوزن):</label>
-                <input type="text" id="minMonthlyInput" oninput="formatCounterInput(this)" dir="ltr" style="text-align:right;">
+            <div style="background:#f3e5f5; padding:10px; border-radius:8px; margin-bottom:15px; border:1px solid #ce93d8;">
+                <h4 style="margin-top:0; color:#8e44ad; font-size:14px; margin-bottom:10px;">🌙 شیفت شب</h4>
+                <div style="display:flex; gap:10px; margin-bottom:5px;">
+                    <div style="flex:1;"><label style="font-size:12px;">روزانه:</label><input type="text" id="minDailyNight" oninput="formatCounterInput(this)" dir="ltr" style="text-align:right;"></div>
+                    <div style="flex:1;"><label style="font-size:12px;">هفتگی:</label><input type="text" id="minWeeklyNight" oninput="formatCounterInput(this)" dir="ltr" style="text-align:right;"></div>
+                    <div style="flex:1;"><label style="font-size:12px;">ماهانه:</label><input type="text" id="minMonthlyNight" oninput="formatCounterInput(this)" dir="ltr" style="text-align:right;"></div>
+                </div>
             </div>
     <label style="font-weight:bold; font-size:14px; margin-bottom:5px; display:block;">قیمت هر سوزن (تومان):</label>
             <input type="text" id="pricePerStitch" placeholder="مثلا ۳.۸۴۶" oninput="formatDecimalInput(this)" dir="ltr" style="text-align:right; font-size:18px; margin-bottom:15px;">
@@ -2161,8 +2163,11 @@ if (photoFile) {
                     html += `<div style="background:#f9f9f9; padding:15px; border-radius:8px; margin-bottom:15px; border:1px solid #ddd;">`;
                     html += `<h4 style="margin-top:0; color:#2c3e50; border-bottom:2px solid #bdc3c7; padding-bottom:5px;">👤 ${op_key} <span style="font-size:12px; color:#7f8c8d; font-weight:normal;">(میانگین روزانه: ${formatNum(opAvg)} سوزن)</span></h4>`;
                     
-                    let minDailyStr = data.min_daily ? formatNum(data.min_daily) : 'نامشخص';
-                    let minWeeklyStr = data.min_weekly ? formatNum(data.min_weekly) : 'نامشخص';
+                    let isMorning = op_key.includes('صبح');
+                    let currentMinDaily = isMorning ? data.min_daily_morning : data.min_daily_night;
+                    let currentMinWeekly = isMorning ? data.min_weekly_morning : data.min_weekly_night;
+                    let minDailyStr = currentMinDaily ? formatNum(currentMinDaily) : 'نامشخص';
+                    let minWeeklyStr = currentMinWeekly ? formatNum(currentMinWeekly) : 'نامشخص';
                     html += `<div style="font-size:12px; color:#d35400; margin-bottom:10px; background:#fff3cd; padding:8px; border-radius:5px; display:flex; gap:15px; justify-content:center;">
                         <span>⚠️ حداقل روزانه: <strong>${minDailyStr}</strong></span>
                         <span>⚠️ حداقل هفتگی: <strong>${minWeeklyStr}</strong></span>
@@ -2338,8 +2343,11 @@ function backFromMonthly() {
                     html += `<div style="background:#f9f9f9; padding:15px; border-radius:8px; margin-bottom:15px; border:1px solid #ddd;">`;
                     html += `<h4 style="margin-top:0; color:#2c3e50; border-bottom:2px solid #bdc3c7; padding-bottom:5px;">👤 ${op_key} <span style="font-size:12px; color:#7f8c8d; font-weight:normal;">(میانگین روزانه: ${formatNum(opAvg)} سوزن)</span></h4>`;
                     
-                    let minDailyStr = data.min_daily ? formatNum(data.min_daily) : 'نامشخص';
-                    let minMonthlyStr = data.min_monthly ? formatNum(data.min_monthly) : 'نامشخص';
+                    let isMorning = op_key.includes('صبح');
+                    let currentMinDaily = isMorning ? data.min_daily_morning : data.min_daily_night;
+                    let currentMinMonthly = isMorning ? data.min_monthly_morning : data.min_monthly_night;
+                    let minDailyStr = currentMinDaily ? formatNum(currentMinDaily) : 'نامشخص';
+                    let minMonthlyStr = currentMinMonthly ? formatNum(currentMinMonthly) : 'نامشخص';
                     html += `<div style="font-size:12px; color:#d35400; margin-bottom:10px; background:#fff3cd; padding:8px; border-radius:5px; display:flex; gap:15px; justify-content:center;">
                         <span>⚠️ حداقل روزانه: <strong>${minDailyStr}</strong></span>
                         <span>⚠️ حداقل ماهانه: <strong>${minMonthlyStr}</strong></span>
@@ -2548,9 +2556,14 @@ function initSalarySettings() {
                 document.getElementById('pricePerChador').value = data.chador_price ? formatNum(data.chador_price) : '';
                 document.getElementById('showSalaryToOp').checked = data.show_salary;
                 document.getElementById('showOppositeSalaryToOp').checked = data.show_opposite_salary;
-                if(document.getElementById('minDailyInput')) document.getElementById('minDailyInput').value = data.min_daily ? formatNum(data.min_daily) : '300,000';
-                if(document.getElementById('minWeeklyInput')) document.getElementById('minWeeklyInput').value = data.min_weekly ? formatNum(data.min_weekly) : '1,800,000';
-                if(document.getElementById('minMonthlyInput')) document.getElementById('minMonthlyInput').value = data.min_monthly ? formatNum(data.min_monthly) : '7,800,000';
+                if(document.getElementById('minDailyMorning')) document.getElementById('minDailyMorning').value = formatNum(data.min_daily_morning || 200000);
+                if(document.getElementById('minDailyNight')) document.getElementById('minDailyNight').value = formatNum(data.min_daily_night || 400000);
+                if(document.getElementById('minWeeklyMorning')) document.getElementById('minWeeklyMorning').value = formatNum(data.min_weekly_morning || 1200000);
+                if(document.getElementById('minWeeklyNight')) document.getElementById('minWeeklyNight').value = formatNum(data.min_weekly_night || 2400000);
+                if(document.getElementById('minMonthlyMorning')) document.getElementById('minMonthlyMorning').value = formatNum(data.min_monthly_morning || 5200000);
+                if(document.getElementById('minMonthlyNight')) document.getElementById('minMonthlyNight').value = formatNum(data.min_monthly_night || 10400000);
+                
+                
             } catch(e) { console.error(e); }
         }
 
@@ -3314,41 +3327,36 @@ function initSalarySettings() {
     <script>
         function toggleRepairMode() {
             const isRepair = document.getElementById('isRepairWork').checked;
+            const wrappers = ['designWrapper', 'setNumberWrapper', 'partsWrapper', 'bonusContainer'];
+            
             if (isRepair) {
-                document.getElementById('designWrapper').style.display = 'none';
-                document.getElementById('setNumberWrapper').style.display = 'none';
-                document.getElementById('partsWrapper').style.display = 'none';
-                document.getElementById('bonusContainer').style.display = 'none';
+                wrappers.forEach(id => { const el = document.getElementById(id); if(el) el.style.display = 'none'; });
                 document.getElementById('repairFields').style.display = 'block';
-                document.getElementById('requestBonus').checked = false;
-                // اگر چادر فعال بود، غیرفعالش کن
-                document.getElementById('isChadorWork').checked = false;
-                toggleChadorMode();
+                const chk = document.getElementById('isChadorWork');
+                if(chk && chk.checked) { chk.checked = false; toggleChadorMode(); }
+                const bns = document.getElementById('requestBonus');
+                if(bns) bns.checked = false;
             } else {
-                document.getElementById('designWrapper').style.display = 'block';
-                document.getElementById('setNumberWrapper').style.display = 'block';
-                document.getElementById('partsWrapper').style.display = 'block';
-                document.getElementById('bonusContainer').style.display = 'flex';
+                wrappers.forEach(id => { const el = document.getElementById(id); if(el) el.style.display = 'block'; });
+                if(document.getElementById('bonusContainer')) document.getElementById('bonusContainer').style.display = 'flex';
                 document.getElementById('repairFields').style.display = 'none';
             }
         }
 
         function toggleManRepairMode() {
             const isRepair = document.getElementById('manIsRepairWork').checked;
+            const wrappers = ['manDesignWrapper', 'manSetNumberWrapper', 'manPartsWrapper', 'manBonusContainer'];
+            
             if (isRepair) {
-                document.getElementById('manDesignWrapper').style.display = 'none';
-                document.getElementById('manSetNumberWrapper').style.display = 'none';
-                document.getElementById('manPartsWrapper').style.display = 'none';
-                document.getElementById('manBonusContainer').style.display = 'none';
+                wrappers.forEach(id => { const el = document.getElementById(id); if(el) el.style.display = 'none'; });
                 document.getElementById('manRepairFields').style.display = 'block';
-                document.getElementById('manRequestBonus').checked = false;
-                document.getElementById('manIsChadorWork').checked = false;
-                toggleManChadorMode();
+                const chk = document.getElementById('manIsChadorWork');
+                if(chk && chk.checked) { chk.checked = false; toggleManChadorMode(); }
+                const bns = document.getElementById('manRequestBonus');
+                if(bns) bns.checked = false;
             } else {
-                document.getElementById('manDesignWrapper').style.display = 'block';
-                document.getElementById('manSetNumberWrapper').style.display = 'block';
-                document.getElementById('manPartsWrapper').style.display = 'block';
-                document.getElementById('manBonusContainer').style.display = 'flex';
+                wrappers.forEach(id => { const el = document.getElementById(id); if(el) el.style.display = 'block'; });
+                if(document.getElementById('manBonusContainer')) document.getElementById('manBonusContainer').style.display = 'flex';
                 document.getElementById('manRepairFields').style.display = 'none';
             }
         }
@@ -3412,3 +3420,5 @@ function initSalarySettings() {
 <!-- Image Compression Fix: 1795773206 -->
 
 <!-- Defect Repair Feature: 1795970975 -->
+
+<!-- Shift Mins & Repair Fix: 1795971924 -->
