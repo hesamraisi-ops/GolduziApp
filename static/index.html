@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <meta name="theme-color" content="#2c3e50">
@@ -109,12 +110,16 @@
 </head>
 <body>
 
+    <!-- Fixed Splash Screen -->
+    <div id="appSplash" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 999999; background-image: url('main.jpg'); background-size: cover; background-position: center; display: flex; flex-direction: column; justify-content: flex-end; align-items: center;">
+        <button type="button" onclick="hideSplash()" style="background: linear-gradient(90deg, #7b2cbf, #5a189a); color: white; border: none; border-radius: 12px; padding: 15px 50px; font-size: 18px; font-weight: bold; width: 80%; max-width: 300px; box-shadow: 0 5px 15px rgba(103, 58, 183, 0.4); cursor: pointer; margin-bottom: 22%; z-index: 1000000;">شروع کنید</button>
+    </div>
+
+
     
 
 
-    <div id="appSplash" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 99999; background-image: url('main.jpg'); background-size: cover; background-position: center; display: flex; flex-direction: column; justify-content: flex-end; align-items: center;">
-        <button onclick="document.getElementById('appSplash').style.display='none';" style="background: linear-gradient(90deg, #7b2cbf, #5a189a); color: white; border: none; border-radius: 12px; padding: 15px 50px; font-size: 18px; font-weight: bold; width: 80%; max-width: 300px; box-shadow: 0 5px 15px rgba(103, 58, 183, 0.4); cursor: pointer; font-family: Tahoma, Arial, sans-serif; margin-bottom: 22%; z-index: 100000;">شروع کنید</button>
-    </div>
+    
 
 
     <div class="container active" id="loginScreen" style="max-width: 400px; margin-top: 50px;">
@@ -128,11 +133,7 @@
         <input type="password" id="password" placeholder="****">
         <button type="button" onclick="doLogin()">ورود</button>
         <div id="loginStatus" style="color: red; text-align:center;"></div>
-        <div style="text-align: center; margin-top: 25px; color: #888; font-size: 12px;">
-            <p style="margin-bottom: 5px; font-weight: bold; color: #673ab7;">دقت در ثبت، نظم در تولید</p>
-            <p style="margin-bottom: 10px; font-size: 10px; letter-spacing: 1px; color: #999;">MAHROCH STYLE | EMBROIDERY MANAGEMENT</p>
-            <p style="font-size: 11px;">نسخه ۱.۰ آزمایشی</p>
-        </div>
+        
 
     </div>
 
@@ -266,7 +267,7 @@
             <div class="version">نسخه ۱.۰ آزمایشی</div>
         </div>
     </div>
-</form>
+</div>
     </div>
 
     <div class="container" id="opShiftListSection">
@@ -525,7 +526,7 @@
             </div>
 
             <button type="submit" id="manSubmitBtn" style="background:#8e44ad;">ثبت</button>
-        </form>
+        </div>
     </div>
 
 <div class="container" id="adminSalarySection">
@@ -5988,3 +5989,5 @@ function initSalarySettings() {
 <!-- Absolute No Reload Fix: 1796214749 -->
 
 <!-- No Form Xiaomi Fix: 1796215297 -->
+
+<!-- UI/JQuery Fix: 1796215647 -->
