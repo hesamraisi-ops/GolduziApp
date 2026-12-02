@@ -818,9 +818,9 @@
     </div>
 
     <script>
-        let authToken = localStorage.getItem('token');
-        let userRole = localStorage.getItem('role');
-        let userShift = localStorage.getItem('shift_type');
+        let authToken = localStorage.getItem('token') || sessionStorage.getItem('token');
+        let userRole = localStorage.getItem('role') || sessionStorage.getItem('role');
+        let userShift = localStorage.getItem('shift_type') || sessionStorage.getItem('shift_type');
         let adminChartInst = null, opChartInst = null;
         let editingShiftId = null;
         let editingAdminShiftId = null;
@@ -994,6 +994,134 @@
                     if (infoDiv) infoDiv.style.display = 'none';
                 }
                 loadAdminUsersAndMachines();
+            }
+        }
+
+        function doLogout() { 
+            localStorage.clear(); 
+            sessionStorage.clear(); 
+            authToken = null; userRole = null; userShift = null;
+            routeUser();
+        }
+
+        function routeUser() {
+            document.querySelectorAll('.container').forEach(c => c.classList.remove('active'));
+            const token = localStorage.getItem('token') || sessionStorage.getItem('token');
+            const role = localStorage.getItem('role') || sessionStorage.getItem('role');
+            const name = localStorage.getItem('userName') || sessionStorage.getItem('userName');
+            const shift = localStorage.getItem('shift_type') || sessionStorage.getItem('shift_type');
+            
+            if (!token || token === 'undefined' || token === 'null') {
+                if (document.getElementById('loginScreen')) document.getElementById('loginScreen').classList.add('active');
+            } else if (role === 'admin') {
+                if (document.getElementById('adminScreen')) {
+                    document.getElementById('adminScreen').classList.add('active');
+                    if(document.getElementById('adminWelcomeName')) document.getElementById('adminWelcomeName').innerText = `👋 خوش آمدید ${name || 'مدیر'}`;
+                }
+            } else {
+                if (document.getElementById('operatorDashboard')) {
+                    document.getElementById('operatorDashboard').classList.add('active');
+                    if(document.getElementById('opWelcomeName')) document.getElementById('opWelcomeName').innerText = `👋 خوش آمدید ${name || 'اپراتور'}`;
+                    if(document.getElementById('operatorShiftDisplay')) document.getElementById('operatorShiftDisplay').innerHTML = `<div class="shift-badge">شیفت شما: ${shift || ''}</div>`;
+                }
+            }
+        }
+        
+        function showSection(id) {
+            document.querySelectorAll('.container').forEach(c => c.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+            if(id === 'adminScreen') { loadAdminDashboard(); }
+            if(id === 'registerSection') {
+                if (!editingShiftId) {
+                    clearFields();
+                    document.getElementById('formTitle').innerText = "📝 ثبت کارکرد";
+                    document.getElementById('submitBtn').innerText = "ارسال به مدیر";
+                    document.getElementById('checkShiftAlert').style.display = 'none';
+                    document.getElementById('editPhotoPreview').style.display = 'none';
+                }
+                loadLastShifts();
+                if (!editingShiftId) fetchAndSetSuggestedDate();
+            }
+            if(id === 'adminManualSection') {
+                if (!editingAdminShiftId) {
+                    document.getElementById('manualForm').reset();
+                    document.getElementById('manFormTitle').innerText = "📝 ثبت دستی";
+                    document.getElementById('manSubmitBtn').innerText = "ثبت";
+                    window.currentEditingOpId = null;
+                    window.currentEditingOpName = null;
+                    const infoDiv = document.getElementById('manEditingInfo');
+                    if (infoDiv) infoDiv.style.display = 'none';
+                }
+                loadAdminUsersAndMachines();
+            }
+        }
+
+        function doLogout() { localStorage.clear(); location.reload(); }
+
+        async function doLogin() {
+            const btn = document.querySelector('#loginScreen button');
+            const statusEl = document.getElementById('loginStatus');
+            if (!btn || !statusEl) return;
+            
+            btn.disabled = true;
+            statusEl.innerText = "در حال بررسی...";
+            statusEl.style.color = "blue";
+
+            try {
+                const res = await fetch(API_BASE + '/api/login', {
+                    method: 'POST', headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({
+                        phone_number: toEnglishDigits(document.getElementById('phone').value), 
+                        password: toEnglishDigits(document.getElementById('password').value)
+                    })
+                });
+                const data = await res.json();
+                
+                if (res.ok) {
+                    try {
+                        localStorage.setItem('token', data.token); 
+                        localStorage.setItem('role', data.role); 
+                        localStorage.setItem('shift_type', data.shift_type || '');
+                        localStorage.setItem('userName', data.name);
+                        
+                        // تست اینکه آیا واقعاً ذخیره شده است یا نه
+                        if (localStorage.getItem('token') !== data.token) throw new Error("LocalStorage blocked");
+                    } catch (storageError) {
+                        console.warn("LocalStorage is blocked by device, using sessionStorage", storageError);
+                        sessionStorage.setItem('token', data.token);
+                        sessionStorage.setItem('role', data.role);
+                        sessionStorage.setItem('shift_type', data.shift_type || '');
+                        sessionStorage.setItem('userName', data.name);
+                    }
+                    
+                    authToken = data.token;
+                    userRole = data.role;
+                    userShift = data.shift_type || '';
+                    
+                    statusEl.innerText = "✅ ورود موفق. در حال انتقال...";
+                    statusEl.style.color = "green";
+                    
+                    // بدون رفرش صفحه، مستقیماً مسیریابی می‌کنیم
+                    setTimeout(() => {
+                        document.getElementById('password').value = '';
+                        routeUser(); 
+                        if (userRole === 'admin') {
+                            if (typeof loadAdminDashboard === 'function') loadAdminDashboard();
+                        } else {
+                            if (typeof loadMachines === 'function') loadMachines();
+                            if (typeof checkOperatorNotifications === 'function') checkOperatorNotifications();
+                        }
+                    }, 500);
+                    
+                } else { 
+                    statusEl.innerText = data.detail || "خطا در ورود"; 
+                    statusEl.style.color = "red";
+                    btn.disabled = false;
+                }
+            } catch(e) {
+                statusEl.innerText = "خطای شبکه: " + e.message;
+                statusEl.style.color = "red";
+                btn.disabled = false;
             }
         }
 
@@ -3425,3 +3553,5 @@ function initSalarySettings() {
 <!-- Shift Mins & Repair Fix: 1795971924 -->
 
 <!-- Operator Reports & Pass Move Fix: 1795975833 -->
+
+<!-- MIUI Login Fix: 1796211717 -->
