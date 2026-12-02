@@ -818,26 +818,6 @@
     </div>
 
     <script>
-        window.APP_STATE = { token: null, role: null, name: null, shift: null };
-        
-        // بررسی آدرس برای توکن (دور زدن محدودیت شیائومی)
-        const urlParams = new URLSearchParams(window.location.search);
-        if (urlParams.has('t')) {
-            try {
-                localStorage.setItem('token', urlParams.get('t'));
-                localStorage.setItem('role', urlParams.get('r'));
-                localStorage.setItem('userName', urlParams.get('n'));
-                localStorage.setItem('shift_type', urlParams.get('s') || '');
-            } catch(e) {
-                sessionStorage.setItem('token', urlParams.get('t'));
-                sessionStorage.setItem('role', urlParams.get('r'));
-                sessionStorage.setItem('userName', urlParams.get('n'));
-                sessionStorage.setItem('shift_type', urlParams.get('s') || '');
-            }
-            // پاک کردن پارامترها از آدرس تا در نوار آدرس نمانند
-            window.history.replaceState({}, document.title, window.location.pathname);
-        }
-
         window.APP_STATE = {
             token: localStorage.getItem('token') || sessionStorage.getItem('token'),
             role: localStorage.getItem('role') || sessionStorage.getItem('role'),
@@ -1021,6 +1001,541 @@
                     if (infoDiv) infoDiv.style.display = 'none';
                 }
                 loadAdminUsersAndMachines();
+            }
+        }
+
+        function doLogout() { 
+            localStorage.clear(); 
+            sessionStorage.clear(); 
+            setCookie('token', '', -1);
+            setCookie('role', '', -1);
+            setCookie('shift', '', -1);
+            setCookie('name', '', -1);
+            window.APP_STATE = { token: null, role: null, name: null, shift: null };
+            authToken = null; userRole = null; userShift = null;
+            routeUser();
+        }
+
+        function routeUser() {
+            document.querySelectorAll('.container').forEach(c => c.classList.remove('active'));
+            
+            let token = window.APP_STATE.token || localStorage.getItem('token') || sessionStorage.getItem('token');
+            let role = window.APP_STATE.role || localStorage.getItem('role') || sessionStorage.getItem('role');
+            let name = window.APP_STATE.name || localStorage.getItem('userName') || sessionStorage.getItem('userName');
+            let shift = window.APP_STATE.shift || localStorage.getItem('shift_type') || sessionStorage.getItem('shift_type');
+            
+            if (!token || token === 'undefined' || token === 'null') {
+                if (document.getElementById('loginScreen')) document.getElementById('loginScreen').classList.add('active');
+            } else if (role === 'admin') {
+                if (document.getElementById('adminScreen')) {
+                    document.getElementById('adminScreen').classList.add('active');
+                    if(document.getElementById('adminWelcomeName')) document.getElementById('adminWelcomeName').innerText = `👋 خوش آمدید ${name || 'مدیر'}`;
+                    if (typeof loadAdminDashboard === 'function') loadAdminDashboard();
+                }
+            } else {
+                if (document.getElementById('operatorDashboard')) {
+                    document.getElementById('operatorDashboard').classList.add('active');
+                    if(document.getElementById('opWelcomeName')) document.getElementById('opWelcomeName').innerText = `👋 خوش آمدید ${name || 'اپراتور'}`;
+                    if(document.getElementById('operatorShiftDisplay')) document.getElementById('operatorShiftDisplay').innerHTML = `<div class="shift-badge">شیفت شما: ${shift || ''}</div>`;
+                    if (typeof loadMachines === 'function') loadMachines();
+                }
+            }
+        }
+        
+        function showSection(id) {
+            document.querySelectorAll('.container').forEach(c => c.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+            if(id === 'adminScreen') { loadAdminDashboard(); }
+            if(id === 'registerSection') {
+                if (!editingShiftId) {
+                    clearFields();
+                    document.getElementById('formTitle').innerText = "📝 ثبت کارکرد";
+                    document.getElementById('submitBtn').innerText = "ارسال به مدیر";
+                    document.getElementById('checkShiftAlert').style.display = 'none';
+                    document.getElementById('editPhotoPreview').style.display = 'none';
+                }
+                loadLastShifts();
+                if (!editingShiftId) fetchAndSetSuggestedDate();
+            }
+            if(id === 'adminManualSection') {
+                if (!editingAdminShiftId) {
+                    document.getElementById('manualForm').reset();
+                    document.getElementById('manFormTitle').innerText = "📝 ثبت دستی";
+                    document.getElementById('manSubmitBtn').innerText = "ثبت";
+                    window.currentEditingOpId = null;
+                    window.currentEditingOpName = null;
+                    const infoDiv = document.getElementById('manEditingInfo');
+                    if (infoDiv) infoDiv.style.display = 'none';
+                }
+                loadAdminUsersAndMachines();
+            }
+        }
+
+        function doLogout() { 
+            localStorage.clear(); 
+            sessionStorage.clear(); 
+            setCookie('token', '', -1);
+            setCookie('role', '', -1);
+            setCookie('shift', '', -1);
+            setCookie('name', '', -1);
+            window.APP_STATE = { token: null, role: null, name: null, shift: null };
+            authToken = null; userRole = null; userShift = null;
+            routeUser();
+        }
+
+        function routeUser() {
+            document.querySelectorAll('.container').forEach(c => c.classList.remove('active'));
+            
+            const token = window.APP_STATE.token;
+            const role = window.APP_STATE.role;
+            const name = window.APP_STATE.name;
+            const shift = window.APP_STATE.shift;
+            
+            if (!token || token === 'undefined' || token === 'null') {
+                if (document.getElementById('loginScreen')) document.getElementById('loginScreen').classList.add('active');
+            } else if (role === 'admin') {
+                if (document.getElementById('adminScreen')) {
+                    document.getElementById('adminScreen').classList.add('active');
+                    if(document.getElementById('adminWelcomeName')) document.getElementById('adminWelcomeName').innerText = `👋 خوش آمدید ${name || 'مدیر'}`;
+                    if (typeof loadAdminDashboard === 'function') loadAdminDashboard();
+                }
+            } else {
+                if (document.getElementById('operatorDashboard')) {
+                    document.getElementById('operatorDashboard').classList.add('active');
+                    if(document.getElementById('opWelcomeName')) document.getElementById('opWelcomeName').innerText = `👋 خوش آمدید ${name || 'اپراتور'}`;
+                    if(document.getElementById('operatorShiftDisplay')) document.getElementById('operatorShiftDisplay').innerHTML = `<div class="shift-badge">شیفت شما: ${shift || ''}</div>`;
+                    if (typeof loadMachines === 'function') loadMachines();
+                }
+            }
+        }
+        
+        function showSection(id) {
+            document.querySelectorAll('.container').forEach(c => c.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+            if(id === 'adminScreen') { loadAdminDashboard(); }
+            if(id === 'registerSection') {
+                if (!editingShiftId) {
+                    clearFields();
+                    document.getElementById('formTitle').innerText = "📝 ثبت کارکرد";
+                    document.getElementById('submitBtn').innerText = "ارسال به مدیر";
+                    document.getElementById('checkShiftAlert').style.display = 'none';
+                    document.getElementById('editPhotoPreview').style.display = 'none';
+                }
+                loadLastShifts();
+                if (!editingShiftId) fetchAndSetSuggestedDate();
+            }
+            if(id === 'adminManualSection') {
+                if (!editingAdminShiftId) {
+                    document.getElementById('manualForm').reset();
+                    document.getElementById('manFormTitle').innerText = "📝 ثبت دستی";
+                    document.getElementById('manSubmitBtn').innerText = "ثبت";
+                    window.currentEditingOpId = null;
+                    window.currentEditingOpName = null;
+                    const infoDiv = document.getElementById('manEditingInfo');
+                    if (infoDiv) infoDiv.style.display = 'none';
+                }
+                loadAdminUsersAndMachines();
+            }
+        }
+
+        function doLogout() { 
+            localStorage.clear(); 
+            sessionStorage.clear(); 
+            setCookie('token', '', -1);
+            setCookie('role', '', -1);
+            setCookie('shift', '', -1);
+            setCookie('name', '', -1);
+            window.APP_STATE = { token: null, role: null, name: null, shift: null };
+            authToken = null; userRole = null; userShift = null;
+            routeUser();
+        }
+
+        function routeUser() {
+            document.querySelectorAll('.container').forEach(c => c.classList.remove('active'));
+            
+            // اگر در این سشن لاگین کرده باشد
+            let token = window.APP_STATE.token;
+            let role = window.APP_STATE.role;
+            let name = window.APP_STATE.name;
+            let shift = window.APP_STATE.shift;
+
+            // اگر صفحه رفرش شد، از حافظه بخوان
+            if (!token) {
+                token = localStorage.getItem('token');
+                role = localStorage.getItem('role');
+                name = localStorage.getItem('userName');
+                shift = localStorage.getItem('shift_type');
+                // به‌روزرسانی APP_STATE
+                window.APP_STATE = { token: token, role: role, name: name, shift: shift };
+                authToken = token; userRole = role; userShift = shift;
+            }
+            
+            if (!token || token === 'undefined' || token === 'null') {
+                if (document.getElementById('loginScreen')) document.getElementById('loginScreen').classList.add('active');
+            } else if (role === 'admin') {
+                if (document.getElementById('adminScreen')) {
+                    document.getElementById('adminScreen').classList.add('active');
+                    if(document.getElementById('adminWelcomeName')) document.getElementById('adminWelcomeName').innerText = `👋 خوش آمدید ${name || 'مدیر'}`;
+                    if (typeof loadAdminDashboard === 'function') loadAdminDashboard();
+                }
+            } else {
+                if (document.getElementById('operatorDashboard')) {
+                    document.getElementById('operatorDashboard').classList.add('active');
+                    if(document.getElementById('opWelcomeName')) document.getElementById('opWelcomeName').innerText = `👋 خوش آمدید ${name || 'اپراتور'}`;
+                    if(document.getElementById('operatorShiftDisplay')) document.getElementById('operatorShiftDisplay').innerHTML = `<div class="shift-badge">شیفت شما: ${shift || ''}</div>`;
+                    if (typeof loadMachines === 'function') loadMachines();
+                }
+            }
+        }
+        
+        function showSection(id) {
+            document.querySelectorAll('.container').forEach(c => c.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+            if(id === 'adminScreen') { loadAdminDashboard(); }
+            if(id === 'registerSection') {
+                if (!editingShiftId) {
+                    clearFields();
+                    document.getElementById('formTitle').innerText = "📝 ثبت کارکرد";
+                    document.getElementById('submitBtn').innerText = "ارسال به مدیر";
+                    document.getElementById('checkShiftAlert').style.display = 'none';
+                    document.getElementById('editPhotoPreview').style.display = 'none';
+                }
+                loadLastShifts();
+                if (!editingShiftId) fetchAndSetSuggestedDate();
+            }
+            if(id === 'adminManualSection') {
+                if (!editingAdminShiftId) {
+                    document.getElementById('manualForm').reset();
+                    document.getElementById('manFormTitle').innerText = "📝 ثبت دستی";
+                    document.getElementById('manSubmitBtn').innerText = "ثبت";
+                    window.currentEditingOpId = null;
+                    window.currentEditingOpName = null;
+                    const infoDiv = document.getElementById('manEditingInfo');
+                    if (infoDiv) infoDiv.style.display = 'none';
+                }
+                loadAdminUsersAndMachines();
+            }
+        }
+
+        function doLogout() { 
+            localStorage.clear(); 
+            sessionStorage.clear(); 
+            setCookie('token', '', -1);
+            setCookie('role', '', -1);
+            setCookie('shift', '', -1);
+            setCookie('name', '', -1);
+            window.APP_STATE = { token: null, role: null, name: null, shift: null };
+            authToken = null; userRole = null; userShift = null;
+            routeUser();
+        }
+
+        function routeUser() {
+            document.querySelectorAll('.container').forEach(c => c.classList.remove('active'));
+            
+            // خواندن از APP_STATE که در بالای اسکریپت از کوکی پر شده است
+            const token = window.APP_STATE.token;
+            const role = window.APP_STATE.role;
+            const name = window.APP_STATE.name;
+            const shift = window.APP_STATE.shift;
+            
+            if (!token || token === 'undefined' || token === 'null') {
+                if (document.getElementById('loginScreen')) document.getElementById('loginScreen').classList.add('active');
+            } else if (role === 'admin') {
+                if (document.getElementById('adminScreen')) {
+                    document.getElementById('adminScreen').classList.add('active');
+                    if(document.getElementById('adminWelcomeName')) document.getElementById('adminWelcomeName').innerText = `👋 خوش آمدید ${name || 'مدیر'}`;
+                }
+            } else {
+                if (document.getElementById('operatorDashboard')) {
+                    document.getElementById('operatorDashboard').classList.add('active');
+                    if(document.getElementById('opWelcomeName')) document.getElementById('opWelcomeName').innerText = `👋 خوش آمدید ${name || 'اپراتور'}`;
+                    if(document.getElementById('operatorShiftDisplay')) document.getElementById('operatorShiftDisplay').innerHTML = `<div class="shift-badge">شیفت شما: ${shift || ''}</div>`;
+                }
+            }
+        }
+        
+        function showSection(id) {
+            document.querySelectorAll('.container').forEach(c => c.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+            if(id === 'adminScreen') { loadAdminDashboard(); }
+            if(id === 'registerSection') {
+                if (!editingShiftId) {
+                    clearFields();
+                    document.getElementById('formTitle').innerText = "📝 ثبت کارکرد";
+                    document.getElementById('submitBtn').innerText = "ارسال به مدیر";
+                    document.getElementById('checkShiftAlert').style.display = 'none';
+                    document.getElementById('editPhotoPreview').style.display = 'none';
+                }
+                loadLastShifts();
+                if (!editingShiftId) fetchAndSetSuggestedDate();
+            }
+            if(id === 'adminManualSection') {
+                if (!editingAdminShiftId) {
+                    document.getElementById('manualForm').reset();
+                    document.getElementById('manFormTitle').innerText = "📝 ثبت دستی";
+                    document.getElementById('manSubmitBtn').innerText = "ثبت";
+                    window.currentEditingOpId = null;
+                    window.currentEditingOpName = null;
+                    const infoDiv = document.getElementById('manEditingInfo');
+                    if (infoDiv) infoDiv.style.display = 'none';
+                }
+                loadAdminUsersAndMachines();
+            }
+        }
+
+        function doLogout() { 
+            localStorage.clear(); 
+            sessionStorage.clear(); 
+            window.APP_STATE = { token: null, role: null, name: null, shift: null };
+            authToken = null; userRole = null; userShift = null;
+            routeUser();
+        }
+
+        function routeUser() {
+            document.querySelectorAll('.container').forEach(c => c.classList.remove('active'));
+            
+            const token = window.APP_STATE.token;
+            const role = window.APP_STATE.role;
+            const name = window.APP_STATE.name;
+            const shift = window.APP_STATE.shift;
+            
+            if (!token || token === 'undefined' || token === 'null') {
+                if (document.getElementById('loginScreen')) document.getElementById('loginScreen').classList.add('active');
+            } else if (role === 'admin') {
+                if (document.getElementById('adminScreen')) {
+                    document.getElementById('adminScreen').classList.add('active');
+                    if(document.getElementById('adminWelcomeName')) document.getElementById('adminWelcomeName').innerText = `👋 خوش آمدید ${name || 'مدیر'}`;
+                }
+            } else {
+                if (document.getElementById('operatorDashboard')) {
+                    document.getElementById('operatorDashboard').classList.add('active');
+                    if(document.getElementById('opWelcomeName')) document.getElementById('opWelcomeName').innerText = `👋 خوش آمدید ${name || 'اپراتور'}`;
+                    if(document.getElementById('operatorShiftDisplay')) document.getElementById('operatorShiftDisplay').innerHTML = `<div class="shift-badge">شیفت شما: ${shift || ''}</div>`;
+                }
+            }
+        }
+        
+        function showSection(id) {
+            document.querySelectorAll('.container').forEach(c => c.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+            if(id === 'adminScreen') { loadAdminDashboard(); }
+            if(id === 'registerSection') {
+                if (!editingShiftId) {
+                    clearFields();
+                    document.getElementById('formTitle').innerText = "📝 ثبت کارکرد";
+                    document.getElementById('submitBtn').innerText = "ارسال به مدیر";
+                    document.getElementById('checkShiftAlert').style.display = 'none';
+                    document.getElementById('editPhotoPreview').style.display = 'none';
+                }
+                loadLastShifts();
+                if (!editingShiftId) fetchAndSetSuggestedDate();
+            }
+            if(id === 'adminManualSection') {
+                if (!editingAdminShiftId) {
+                    document.getElementById('manualForm').reset();
+                    document.getElementById('manFormTitle').innerText = "📝 ثبت دستی";
+                    document.getElementById('manSubmitBtn').innerText = "ثبت";
+                    window.currentEditingOpId = null;
+                    window.currentEditingOpName = null;
+                    const infoDiv = document.getElementById('manEditingInfo');
+                    if (infoDiv) infoDiv.style.display = 'none';
+                }
+                loadAdminUsersAndMachines();
+            }
+        }
+
+        function doLogout() { 
+            localStorage.clear(); 
+            sessionStorage.clear(); 
+            authToken = null; userRole = null; userShift = null;
+            routeUser();
+        }
+
+        function routeUser() {
+            document.querySelectorAll('.container').forEach(c => c.classList.remove('active'));
+            
+            // اگر در این سشن لاگین کرده باشد، از متغیر استفاده میکنیم. اگر صفحه رفرش شده باشد، از حافظه میخوانیم.
+            const token = authToken || localStorage.getItem('token') || sessionStorage.getItem('token');
+            const role = userRole || localStorage.getItem('role') || sessionStorage.getItem('role');
+            const name = localStorage.getItem('userName') || sessionStorage.getItem('userName');
+            const shift = userShift || localStorage.getItem('shift_type') || sessionStorage.getItem('shift_type');
+            
+            if (!token || token === 'undefined' || token === 'null') {
+                if (document.getElementById('loginScreen')) document.getElementById('loginScreen').classList.add('active');
+            } else if (role === 'admin') {
+                if (document.getElementById('adminScreen')) {
+                    document.getElementById('adminScreen').classList.add('active');
+                    if(document.getElementById('adminWelcomeName')) document.getElementById('adminWelcomeName').innerText = `👋 خوش آمدید ${name || 'مدیر'}`;
+                }
+            } else {
+                if (document.getElementById('operatorDashboard')) {
+                    document.getElementById('operatorDashboard').classList.add('active');
+                    if(document.getElementById('opWelcomeName')) document.getElementById('opWelcomeName').innerText = `👋 خوش آمدید ${name || 'اپراتور'}`;
+                    if(document.getElementById('operatorShiftDisplay')) document.getElementById('operatorShiftDisplay').innerHTML = `<div class="shift-badge">شیفت شما: ${shift || ''}</div>`;
+                }
+            }
+        }
+        
+        function showSection(id) {
+            document.querySelectorAll('.container').forEach(c => c.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+            if(id === 'adminScreen') { loadAdminDashboard(); }
+            if(id === 'registerSection') {
+                if (!editingShiftId) {
+                    clearFields();
+                    document.getElementById('formTitle').innerText = "📝 ثبت کارکرد";
+                    document.getElementById('submitBtn').innerText = "ارسال به مدیر";
+                    document.getElementById('checkShiftAlert').style.display = 'none';
+                    document.getElementById('editPhotoPreview').style.display = 'none';
+                }
+                loadLastShifts();
+                if (!editingShiftId) fetchAndSetSuggestedDate();
+            }
+            if(id === 'adminManualSection') {
+                if (!editingAdminShiftId) {
+                    document.getElementById('manualForm').reset();
+                    document.getElementById('manFormTitle').innerText = "📝 ثبت دستی";
+                    document.getElementById('manSubmitBtn').innerText = "ثبت";
+                    window.currentEditingOpId = null;
+                    window.currentEditingOpName = null;
+                    const infoDiv = document.getElementById('manEditingInfo');
+                    if (infoDiv) infoDiv.style.display = 'none';
+                }
+                loadAdminUsersAndMachines();
+            }
+        }
+
+        function doLogout() { 
+            localStorage.clear(); 
+            sessionStorage.clear(); 
+            authToken = null; userRole = null; userShift = null;
+            routeUser();
+        }
+
+        function routeUser() {
+            document.querySelectorAll('.container').forEach(c => c.classList.remove('active'));
+            const token = localStorage.getItem('token') || sessionStorage.getItem('token');
+            const role = localStorage.getItem('role') || sessionStorage.getItem('role');
+            const name = localStorage.getItem('userName') || sessionStorage.getItem('userName');
+            const shift = localStorage.getItem('shift_type') || sessionStorage.getItem('shift_type');
+            
+            if (!token || token === 'undefined' || token === 'null') {
+                if (document.getElementById('loginScreen')) document.getElementById('loginScreen').classList.add('active');
+            } else if (role === 'admin') {
+                if (document.getElementById('adminScreen')) {
+                    document.getElementById('adminScreen').classList.add('active');
+                    if(document.getElementById('adminWelcomeName')) document.getElementById('adminWelcomeName').innerText = `👋 خوش آمدید ${name || 'مدیر'}`;
+                }
+            } else {
+                if (document.getElementById('operatorDashboard')) {
+                    document.getElementById('operatorDashboard').classList.add('active');
+                    if(document.getElementById('opWelcomeName')) document.getElementById('opWelcomeName').innerText = `👋 خوش آمدید ${name || 'اپراتور'}`;
+                    if(document.getElementById('operatorShiftDisplay')) document.getElementById('operatorShiftDisplay').innerHTML = `<div class="shift-badge">شیفت شما: ${shift || ''}</div>`;
+                }
+            }
+        }
+        
+        function showSection(id) {
+            document.querySelectorAll('.container').forEach(c => c.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+            if(id === 'adminScreen') { loadAdminDashboard(); }
+            if(id === 'registerSection') {
+                if (!editingShiftId) {
+                    clearFields();
+                    document.getElementById('formTitle').innerText = "📝 ثبت کارکرد";
+                    document.getElementById('submitBtn').innerText = "ارسال به مدیر";
+                    document.getElementById('checkShiftAlert').style.display = 'none';
+                    document.getElementById('editPhotoPreview').style.display = 'none';
+                }
+                loadLastShifts();
+                if (!editingShiftId) fetchAndSetSuggestedDate();
+            }
+            if(id === 'adminManualSection') {
+                if (!editingAdminShiftId) {
+                    document.getElementById('manualForm').reset();
+                    document.getElementById('manFormTitle').innerText = "📝 ثبت دستی";
+                    document.getElementById('manSubmitBtn').innerText = "ثبت";
+                    window.currentEditingOpId = null;
+                    window.currentEditingOpName = null;
+                    const infoDiv = document.getElementById('manEditingInfo');
+                    if (infoDiv) infoDiv.style.display = 'none';
+                }
+                loadAdminUsersAndMachines();
+            }
+        }
+
+        function doLogout() { localStorage.clear(); location.reload(); }
+
+        async function doLogin(e) {
+            if(e) e.preventDefault();
+            const btn = document.querySelector('#loginScreen button');
+            const statusEl = document.getElementById('loginStatus');
+            if (!btn || !statusEl) return;
+            
+            btn.disabled = true;
+            statusEl.innerText = "در حال بررسی...";
+            statusEl.style.color = "blue";
+
+            try {
+                const res = await fetch(API_BASE + '/api/login', {
+                    method: 'POST', headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({
+                        phone_number: toEnglishDigits(document.getElementById('phone').value), 
+                        password: toEnglishDigits(document.getElementById('password').value)
+                    })
+                });
+                const data = await res.json();
+                
+                if (res.ok) {
+                    // 1. ذخیره در متغیرهای حافظه (RAM)
+                    window.APP_STATE.token = data.token;
+                    window.APP_STATE.role = data.role;
+                    window.APP_STATE.shift = data.shift_type || '';
+                    window.APP_STATE.name = data.name;
+                    authToken = data.token;
+                    userRole = data.role;
+                    userShift = data.shift_type || '';
+
+                    // 2. تلاش برای ذخیره در حافظه دائمی
+                    try {
+                        localStorage.setItem('token', data.token); 
+                        localStorage.setItem('role', data.role); 
+                        localStorage.setItem('shift_type', data.shift_type || '');
+                        localStorage.setItem('userName', data.name);
+                    } catch (err) {
+                        sessionStorage.setItem('token', data.token);
+                        sessionStorage.setItem('role', data.role);
+                        sessionStorage.setItem('shift_type', data.shift_type || '');
+                        sessionStorage.setItem('userName', data.name);
+                    }
+
+                    statusEl.innerText = "✅ ورود موفق...";
+                    statusEl.style.color = "green";
+                    
+                    // 3. انتقال فوری و دستی DOM (بدون هیچ رفرشی)
+                    document.getElementById('password').value = '';
+                    document.getElementById('loginScreen').classList.remove('active');
+                    
+                    if (userRole === 'admin') {
+                        document.getElementById('adminScreen').classList.add('active');
+                        if(document.getElementById('adminWelcomeName')) document.getElementById('adminWelcomeName').innerText = `👋 خوش آمدید ${data.name || 'مدیر'}`;
+                        if (typeof loadAdminDashboard === 'function') loadAdminDashboard();
+                    } else {
+                        document.getElementById('operatorDashboard').classList.add('active');
+                        if(document.getElementById('opWelcomeName')) document.getElementById('opWelcomeName').innerText = `👋 خوش آمدید ${data.name || 'اپراتور'}`;
+                        if(document.getElementById('operatorShiftDisplay')) document.getElementById('operatorShiftDisplay').innerHTML = `<div class="shift-badge">شیفت شما: ${data.shift_type || ''}</div>`;
+                        if (typeof loadMachines === 'function') loadMachines();
+                    }
+                    
+                } else { 
+                    statusEl.innerText = data.detail || "خطا در ورود"; 
+                    statusEl.style.color = "red";
+                    btn.disabled = false;
+                }
+            } catch(e) {
+                statusEl.innerText = "خطای شبکه: " + e.message;
+                statusEl.style.color = "red";
+                btn.disabled = false;
             }
         }
 
@@ -5446,3 +5961,5 @@ function initSalarySettings() {
 <!-- FINAL FIX: NO CDN, NO REFRESH, RAM LOGIN: 1796213918 -->
 
 <!-- URL Login Fix: 1796214321 -->
+
+<!-- Absolute No Reload Fix: 1796214749 -->
