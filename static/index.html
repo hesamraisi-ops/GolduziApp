@@ -60,6 +60,7 @@
     </style>
 
     <script>
+        window.esc = function(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function(c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); };
         const realFetch = window.fetch.bind(window);
         window.fetch = function(url, options) {
             if (typeof url === 'string' && url.startsWith('/api/')) {
@@ -174,15 +175,15 @@
                 <div id="repairFields" style="display: none; background: #fff3cd; padding: 15px; border-radius: 8px; margin-bottom: 15px; border: 1px solid #ffc107;">
                     <p style="margin-top:0; color:#856404; font-size:13px; font-weight:bold;">اطلاعات خرابی‌های اصلاح شده:</p>
                     <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px;">
-                        <input type="text" id="repairPart1" placeholder="تکه خرابی ۱"  style="margin-bottom:5px;">
+                        <input type="text" id="repairPart1" placeholder="تکه خرابی ۱" oninput="formatPersianInput(this)" style="margin-bottom:5px;">
                         <input type="text" id="repairInvoice1" placeholder="شماره فاکتور ۱" oninput="formatPersianInput(this)" style="margin-bottom:5px;">
-                        <input type="text" id="repairPart2" placeholder="تکه خرابی ۲"  style="margin-bottom:5px;">
+                        <input type="text" id="repairPart2" placeholder="تکه خرابی ۲" oninput="formatPersianInput(this)" style="margin-bottom:5px;">
                         <input type="text" id="repairInvoice2" placeholder="شماره فاکتور ۲" oninput="formatPersianInput(this)" style="margin-bottom:5px;">
-                        <input type="text" id="repairPart3" placeholder="تکه خرابی ۳"  style="margin-bottom:5px;">
+                        <input type="text" id="repairPart3" placeholder="تکه خرابی ۳" oninput="formatPersianInput(this)" style="margin-bottom:5px;">
                         <input type="text" id="repairInvoice3" placeholder="شماره فاکتور ۳" oninput="formatPersianInput(this)" style="margin-bottom:5px;">
-                        <input type="text" id="repairPart4" placeholder="تکه خرابی ۴"  style="margin-bottom:5px;">
+                        <input type="text" id="repairPart4" placeholder="تکه خرابی ۴" oninput="formatPersianInput(this)" style="margin-bottom:5px;">
                         <input type="text" id="repairInvoice4" placeholder="شماره فاکتور ۴" oninput="formatPersianInput(this)" style="margin-bottom:5px;">
-                        <input type="text" id="repairPart5" placeholder="تکه خرابی ۵"  style="margin-bottom:5px;">
+                        <input type="text" id="repairPart5" placeholder="تکه خرابی ۵" oninput="formatPersianInput(this)" style="margin-bottom:5px;">
                         <input type="text" id="repairInvoice5" placeholder="شماره فاکتور ۵" oninput="formatPersianInput(this)" style="margin-bottom:5px;">
                     </div>
                 </div>
@@ -433,15 +434,15 @@
             <div id="manRepairFields" style="display: none; background: #fff3cd; padding: 15px; border-radius: 8px; margin-bottom: 15px; border: 1px solid #ffc107;">
                 <p style="margin-top:0; color:#856404; font-size:13px; font-weight:bold;">اطلاعات خرابی‌های اصلاح شده:</p>
                 <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px;">
-                    <input type="text" id="manRepairPart1" placeholder="تکه خرابی ۱"  style="margin-bottom:5px;">
+                    <input type="text" id="manRepairPart1" placeholder="تکه خرابی ۱" oninput="formatPersianInput(this)" style="margin-bottom:5px;">
                     <input type="text" id="manRepairInvoice1" placeholder="شماره فاکتور ۱" oninput="formatPersianInput(this)" style="margin-bottom:5px;">
-                    <input type="text" id="manRepairPart2" placeholder="تکه خرابی ۲"  style="margin-bottom:5px;">
+                    <input type="text" id="manRepairPart2" placeholder="تکه خرابی ۲" oninput="formatPersianInput(this)" style="margin-bottom:5px;">
                     <input type="text" id="manRepairInvoice2" placeholder="شماره فاکتور ۲" oninput="formatPersianInput(this)" style="margin-bottom:5px;">
-                    <input type="text" id="manRepairPart3" placeholder="تکه خرابی ۳"  style="margin-bottom:5px;">
+                    <input type="text" id="manRepairPart3" placeholder="تکه خرابی ۳" oninput="formatPersianInput(this)" style="margin-bottom:5px;">
                     <input type="text" id="manRepairInvoice3" placeholder="شماره فاکتور ۳" oninput="formatPersianInput(this)" style="margin-bottom:5px;">
-                    <input type="text" id="manRepairPart4" placeholder="تکه خرابی ۴"  style="margin-bottom:5px;">
+                    <input type="text" id="manRepairPart4" placeholder="تکه خرابی ۴" oninput="formatPersianInput(this)" style="margin-bottom:5px;">
                     <input type="text" id="manRepairInvoice4" placeholder="شماره فاکتور ۴" oninput="formatPersianInput(this)" style="margin-bottom:5px;">
-                    <input type="text" id="manRepairPart5" placeholder="تکه خرابی ۵"  style="margin-bottom:5px;">
+                    <input type="text" id="manRepairPart5" placeholder="تکه خرابی ۵" oninput="formatPersianInput(this)" style="margin-bottom:5px;">
                     <input type="text" id="manRepairInvoice5" placeholder="شماره فاکتور ۵" oninput="formatPersianInput(this)" style="margin-bottom:5px;">
                 </div>
             </div>
@@ -1129,7 +1130,7 @@
                 
                 if (data.exists) {
                     const s = data.data;
-                    let workHtml = s.zero_reason ? `<span style="color:#e74c3c;">⚠️ کارکرد صفر: ${s.zero_reason}</span>` : `طرح: ${toPersianDigits(s.design)} | ست: ${toPersianDigits(s.set_number)} | شمارنده: ${formatNum(s.counter)}`;
+                    let workHtml = s.zero_reason ? `<span style="color:#e74c3c;">⚠️ کارکرد صفر: ${esc(s.zero_reason)}</span>` : `طرح: ${esc(toPersianDigits(s.design))} | ست: ${toPersianDigits(s.set_number)} | شمارنده: ${formatNum(s.counter)}`;
                     
                     if (s.jig_bonus > 0) {
                         workHtml += ` | <span style="color:#27ae60; font-weight:bold;">🎁 ست جدید</span>`;
@@ -1141,7 +1142,7 @@
                             <div style="font-weight:bold; color:#f57f17; margin-bottom:5px; font-size:15px;">📋 شیفت قبلی (${s.shift_type} ${s.day_name}):</div>
                             <div style="font-size:13px; line-height:1.6; color:#2c3e50;">
                                 <strong>تاریخ:</strong> ${formatDate(s.date)}${statusText}<br>
-                                <strong>چرخ:</strong> ${toPersianDigits(s.machine)} | <strong>اپراتور:</strong> ${s.operator_name}<br>
+                                <strong>چرخ:</strong> ${toPersianDigits(s.machine)} | <strong>اپراتور:</strong> ${esc(s.operator_name)}<br>
                                 ${workHtml}
                             </div>
                         </div>`;
@@ -1176,7 +1177,7 @@
                 let html = '';
                 if (data.same.exists) {
                     const s = data.same.data;
-                    let workHtml = s.zero_reason ? `<span style="color:#e74c3c;">⚠️ کارکرد صفر: ${s.zero_reason}</span>` : `طرح: ${toPersianDigits(s.design)} | ست: ${toPersianDigits(s.set_number)} | شمارنده: ${formatNum(s.counter)}`;
+                    let workHtml = s.zero_reason ? `<span style="color:#e74c3c;">⚠️ کارکرد صفر: ${esc(s.zero_reason)}</span>` : `طرح: ${esc(toPersianDigits(s.design))} | ست: ${toPersianDigits(s.set_number)} | شمارنده: ${formatNum(s.counter)}`;
                     html += `<div style="background:#e8f8f5; padding:12px; border-radius:8px; border:1px solid #1abc9c; margin-bottom:10px;">
                         <div style="font-weight:bold; color:#16a085; margin-bottom:5px; font-size:15px;">📌 آخرین شیفت (${s.shift_type}) شما:</div>
                         <div style="font-size:13px; line-height:1.6; color:#2c3e50;">
@@ -1191,13 +1192,13 @@
                 
                 if (data.opposite.exists) {
                     const s = data.opposite.data;
-                    let workHtml = s.zero_reason ? `<span style="color:#e74c3c;">⚠️ کارکرد صفر: ${s.zero_reason}</span>` : `طرح: ${toPersianDigits(s.design)} | ست: ${toPersianDigits(s.set_number)} | شمارنده: ${formatNum(s.counter)}`;
+                    let workHtml = s.zero_reason ? `<span style="color:#e74c3c;">⚠️ کارکرد صفر: ${esc(s.zero_reason)}</span>` : `طرح: ${esc(toPersianDigits(s.design))} | ست: ${toPersianDigits(s.set_number)} | شمارنده: ${formatNum(s.counter)}`;
                     html += `<div style="background:#f4f6f7; padding:12px; border-radius:8px; border:1px solid #bdc3c7;">
                         <div style="font-weight:bold; color:#7f8c8d; margin-bottom:5px; font-size:15px;">🔄 آخرین شیفت مخالف (${s.shift_type}) این چرخ:</div>
                         <div style="font-size:13px; line-height:1.6; color:#2c3e50;">
                             <strong>تاریخ:</strong> ${formatDate(s.date)} (${s.day_name})<br>
                             <strong>چرخ:</strong> ${toPersianDigits(s.machine)}<br>
-                            <strong>اپراتور:</strong> ${s.op_name}<br>
+                            <strong>اپراتور:</strong> ${esc(s.op_name)}<br>
                             ${workHtml}
                         </div>
                     </div>`;
@@ -1296,7 +1297,7 @@
                     let editBtn = (d.status === 'pending' || d.status === 'rejected') ? `<button style="background:#f39c12; margin-top:10px; padding:8px; font-size:14px;" onclick="editFromList(${d.id})">✏️ ویرایش</button>` : '';
                     
                     if(d.zero_reason) {
-                        div.innerHTML += `<div class="card"><div class="card-header"><strong>${formatDate(d.date)} (${d.day_name}) | ${d.shift_type}</strong> ${statusBadge}</div><div style="color:#e74c3c; font-size:14px; margin-bottom:10px;">⚠️ کارکرد صفر: ${d.zero_reason}</div>${editBtn}</div>`;
+                        div.innerHTML += `<div class="card"><div class="card-header"><strong>${formatDate(d.date)} (${d.day_name}) | ${d.shift_type}</strong> ${statusBadge}</div><div style="color:#e74c3c; font-size:14px; margin-bottom:10px;">⚠️ کارکرد صفر: ${esc(d.zero_reason)}</div>${editBtn}</div>`;
                     } else {
                         let prevWorkHtml = d.prev_work !== null ? `<br><span style="color:#7f8c8d; font-size:12px;">کارکرد شیفت مخالف: ${formatNum(d.prev_work)}</span>` : '';
                         div.innerHTML += `
@@ -1305,8 +1306,8 @@
                             <img class="card-img" src="http://185.222.163.15:8000/${d.photo_path || 'static/placeholder.png'}" onclick="showImageZoom('http://185.222.163.15:8000/${d.photo_path || 'static/placeholder.png'}')">
                             <div style="font-size:13px; line-height:1.6; margin-top:10px; margin-bottom:5px;">
                                 ${mach === 'all' ? `<strong>چرخ: ${toPersianDigits(d.machine)}</strong><br>` : ''}
-                                شمارنده: ${formatNum(d.counter)}<br>طرح: ${toPersianDigits(d.design_code)} | ست: ${toPersianDigits(d.set_number)}<br>تکه‌ها: ${d.parts || 'ثبت نشده'}<br>
-                                ${d.is_chador ? `<strong style="font-size:14px; color:#2980b9;">🧵 دوخت چادر: ${toPersianDigits(d.chador_count)} عدد ${d.chador_invoice ? '(فاکتور: '+toPersianDigits(d.chador_invoice).replace(/,/g, ' - ')+')' : ''}</strong>` : 
+                                شمارنده: ${formatNum(d.counter)}<br>طرح: ${esc(toPersianDigits(d.design_code))} | ست: ${toPersianDigits(d.set_number)}<br>تکه‌ها: ${esc(d.parts || 'ثبت نشده')}<br>
+                                ${d.is_chador ? `<strong style="font-size:14px; color:#2980b9;">🧵 دوخت چادر: ${toPersianDigits(d.chador_count)} عدد ${d.chador_invoice ? '(فاکتور: '+esc(toPersianDigits(d.chador_invoice)).replace(/,/g, ' - ')+')' : ''}</strong>` : 
                                 (d.work !== null ? (() => {
                                     let color = "#2ecc71"; let label = "عادی";
                                     if (d.work < 270000) { color = "#e74c3c"; label = "کم"; }
@@ -1343,7 +1344,7 @@
                         alertBox.innerHTML = `⚠️ شما برای این چرخ و تاریخ قبلا ثبت کرده‌اید! <br><button id="editExistingBtn" style="background: #c82333; margin-top:10px;">✏️ ویرایش کارکرد قبلی</button>`;
                         document.getElementById('editExistingBtn').onclick = () => loadShiftForEdit(data.shift_id);
                     } else {
-                        alertBox.innerHTML = `⚠️ برای این چرخ و تاریخ، اپراتور <strong>${data.owner_name}</strong> قبلا ثبت کرده است!`;
+                        alertBox.innerHTML = `⚠️ برای این چرخ و تاریخ، اپراتور <strong>${esc(data.owner_name)}</strong> قبلا ثبت کرده است!`;
                     }
                     btn.disabled = true; btn.innerText = "این شیفت قبلا ثبت شده است";
                 } else { 
@@ -1421,6 +1422,19 @@
                         toggleChadorMode();
                         toggleZeroMode();
                         document.getElementById('counter').value = toPersianDigits(Number(data.data.counter).toLocaleString('en-US'));
+                        try {
+                            const _rp = document.getElementById('isRepairWork');
+                            if (_rp) {
+                                _rp.checked = (Number(data.data.is_repair) > 0);
+                                if (typeof toggleRepairMode === 'function') toggleRepairMode();
+                                const _rd = JSON.parse(data.data.repair_data || '[]');
+                                for (let i = 1; i <= 5; i++) {
+                                    const _a = document.getElementById('repairPart' + i), _b = document.getElementById('repairInvoice' + i);
+                                    if (_a) _a.value = _rd[i-1] ? _rd[i-1].part : '';
+                                    if (_b) _b.value = _rd[i-1] ? toPersianDigits(_rd[i-1].invoice) : '';
+                                }
+                            }
+                        } catch (e) {}
                         document.getElementById('design_code').value = toPersianDigits(data.data.design);
                         document.getElementById('set_number').value = toPersianDigits(data.data.set_number);
                         document.querySelectorAll('#parts-container input').forEach(cb => cb.checked = false);
@@ -1714,7 +1728,7 @@ if (photoFile) {
                     }
 
                     if (s.zero_reason) {
-                        content = `<div style="font-size:14px; line-height: 1.6; color:#c0392b;">چرخ: <strong>${toPersianDigits(s.machine)}</strong><br>⚠️ ثبت کارکرد صفر: <strong>${s.zero_reason}</strong><br>توضیحات: ${s.zero_note || 'ندارد'}</div>`;
+                        content = `<div style="font-size:14px; line-height: 1.6; color:#c0392b;">چرخ: <strong>${toPersianDigits(s.machine)}</strong><br>⚠️ ثبت کارکرد صفر: <strong>${esc(s.zero_reason)}</strong><br>توضیحات: ${esc(s.zero_note || 'ندارد')}</div>`;
                     } else {
                         if (s.potential_bonus > 0) {
                             bonusHtml = `<div style="margin-top:10px; background:#fff3cd; padding:10px; border-radius:5px; border:1px solid #ffeeba;"><label style="display:flex; align-items:center; cursor:pointer; margin:0; color:#856404;"><input type="checkbox" id="bonus_${s.id}" checked style="width:20px; height:20px; margin-left:10px; margin-bottom:0;">اعمال پاداش (تایید ست جدید)</label></div>`;
@@ -1726,9 +1740,9 @@ if (photoFile) {
                             const photoSrc = s.photo.startsWith('http') ? s.photo : 'http://185.222.163.15:8000/' + s.photo;
                             imgHtml = `<img class="card-img" src="${photoSrc}" onclick="showImageZoom('${photoSrc}')" style="cursor:pointer; max-height:200px; object-fit:contain; width:100%; border-radius:8px; margin-bottom:10px; background:#000;">`;
                         }
-                        content = `${imgHtml}<div style="font-size:14px; line-height: 1.6;">چرخ: <strong>${toPersianDigits(s.machine)}</strong> | شمارنده: ${formatNum(s.counter)}<br>طرح: ${toPersianDigits(s.design)} | ست: ${toPersianDigits(s.set_num)}<br>تکه‌ها: <strong>${s.parts || 'ثبت نشده'}</strong>${workHtml}</div>${prevHtml}${bonusHtml}`;
+                        content = `${imgHtml}<div style="font-size:14px; line-height: 1.6;">چرخ: <strong>${toPersianDigits(s.machine)}</strong> | شمارنده: ${formatNum(s.counter)}<br>طرح: ${esc(toPersianDigits(s.design))} | ست: ${toPersianDigits(s.set_num)}<br>تکه‌ها: <strong>${esc(s.parts || 'ثبت نشده')}</strong>${workHtml}</div>${prevHtml}${bonusHtml}`;
                     }
-                    div.innerHTML += `<div class="card"><div class="card-header"><strong>${s.op_name}</strong><span>${formatDate(s.date)} | ${s.shift}</span></div>${content}<div class="card-actions"><button style="background:#2ecc71;" onclick="approveShift(${s.id})">✅ تایید</button><button style="background:#e74c3c;" onclick="fetch('/api/admin/reject_shift/${s.id}',{method:'POST',headers:{'Authorization':'Bearer ' + authToken}}).then(()=>loadPendingShifts())">❌ رد</button></div></div>`;
+                    div.innerHTML += `<div class="card"><div class="card-header"><strong>${esc(s.op_name)}</strong><span>${formatDate(s.date)} | ${s.shift}</span></div>${content}<div class="card-actions"><button style="background:#2ecc71;" onclick="approveShift(${s.id})">✅ تایید</button><button style="background:#e74c3c;" onclick="fetch('/api/admin/reject_shift/${s.id}',{method:'POST',headers:{'Authorization':'Bearer ' + authToken}}).then(()=>loadPendingShifts())">❌ رد</button></div></div>`;
                 });
             } catch(e) {
                 if(div) div.innerHTML = `<p style="text-align:center; color:#e74c3c; padding: 20px;">خطا در دریافت لیست: ${e.message}</p>`;
@@ -1743,7 +1757,7 @@ if (photoFile) {
         function openModal(d) {
             if(d.zero_reason) {
                 document.getElementById('modalPhoto').style.display = 'none';
-                document.getElementById('modalDetails').innerHTML = `<strong>تاریخ:</strong> ${formatDate(d.date)} (${d.day_name}) | ${d.shift_type}<br><strong>چرخ:</strong> ${toPersianDigits(d.machine)}<br><strong style="color:red;">⚠️ کارکرد صفر: ${d.zero_reason}</strong><br><strong>توضیحات:</strong> ${d.zero_note || 'ندارد'}`;
+                document.getElementById('modalDetails').innerHTML = `<strong>تاریخ:</strong> ${formatDate(d.date)} (${d.day_name}) | ${d.shift_type}<br><strong>چرخ:</strong> ${toPersianDigits(d.machine)}<br><strong style="color:red;">⚠️ کارکرد صفر: ${esc(d.zero_reason)}</strong><br><strong>توضیحات:</strong> ${esc(d.zero_note || 'ندارد')}`;
             } else {
                 document.getElementById('modalPhoto').style.display = 'block';
                 document.getElementById('modalPhoto').src = '/' + (d.photo_path || 'static/placeholder.png');
@@ -1751,7 +1765,7 @@ if (photoFile) {
                 const missingShift = d.shift_type === 'صبح' ? 'شب' : 'صبح';
                 const workDisplay = d.work !== null ? formatNum(d.work) : `<span style="color:#e74c3c;">نامشخص (شیفت ${missingShift} ثبت نشده)</span>`;
                 const bonusDisplay = d.jig_bonus > 0 ? `<br><strong style="color:#27ae60;">🎁 پاداش شروع ست جدید:</strong> ${formatNum(d.jig_bonus)}` : '';
-                document.getElementById('modalDetails').innerHTML = `<strong>تاریخ:</strong> ${formatDate(d.date)} (${d.day_name}) | ${d.shift_type}<br><strong>چرخ:</strong> ${toPersianDigits(d.machine)}<br><strong>کارکرد:</strong> ${workDisplay}${bonusDisplay}<br><strong>شمارنده:</strong> ${formatNum(d.counter)}<br><strong>طرح/ست:</strong> ${toPersianDigits(d.design_code)} / ${toPersianDigits(d.set_number)}<br><strong>تکه‌ها:</strong> ${d.parts || 'ثبت نشده'}`;
+                document.getElementById('modalDetails').innerHTML = `<strong>تاریخ:</strong> ${formatDate(d.date)} (${d.day_name}) | ${d.shift_type}<br><strong>چرخ:</strong> ${toPersianDigits(d.machine)}<br><strong>کارکرد:</strong> ${workDisplay}${bonusDisplay}<br><strong>شمارنده:</strong> ${formatNum(d.counter)}<br><strong>طرح/ست:</strong> ${esc(toPersianDigits(d.design_code))} / ${toPersianDigits(d.set_number)}<br><strong>تکه‌ها:</strong> ${esc(d.parts || 'ثبت نشده')}`;
             }
             document.getElementById('detailModal').style.display = 'flex';
         }
@@ -1807,7 +1821,7 @@ if (photoFile) {
                 
                 if (data.status === 'exists') {
                     alertBox.style.display = 'block';
-                    alertBox.innerHTML = `⚠️ برای این چرخ، تاریخ و شیفت قبلا اپراتور <strong>${data.owner_name}</strong> ثبت کرده است!`;
+                    alertBox.innerHTML = `⚠️ برای این چرخ، تاریخ و شیفت قبلا اپراتور <strong>${esc(data.owner_name)}</strong> ثبت کرده است!`;
                     btn.disabled = true; btn.innerText = "این شیفت قبلا ثبت شده است";
                 } else {
                     alertBox.style.display = 'none';
@@ -1822,7 +1836,7 @@ if (photoFile) {
                 let htmlLast = '';
                 if (dataLast.same.exists) {
                     const s = dataLast.same.data;
-                    let workHtml = s.zero_reason ? `<span style="color:#e74c3c;">⚠️ کارکرد صفر: ${s.zero_reason}</span>` : `طرح: ${toPersianDigits(s.design)} | ست: ${toPersianDigits(s.set_number)} | شمارنده: ${formatNum(s.counter)}`;
+                    let workHtml = s.zero_reason ? `<span style="color:#e74c3c;">⚠️ کارکرد صفر: ${esc(s.zero_reason)}</span>` : `طرح: ${esc(toPersianDigits(s.design))} | ست: ${toPersianDigits(s.set_number)} | شمارنده: ${formatNum(s.counter)}`;
                     htmlLast += `<div style="background:#e8f8f5; padding:12px; border-radius:8px; border:1px solid #1abc9c; margin-bottom:10px;">
                         <div style="font-weight:bold; color:#16a085; margin-bottom:5px; font-size:15px;">📌 آخرین شیفت (${s.shift_type}) این اپراتور:</div>
                         <div style="font-size:13px; line-height:1.6; color:#2c3e50;">
@@ -1837,13 +1851,13 @@ if (photoFile) {
                 
                 if (dataLast.opposite.exists) {
                     const s = dataLast.opposite.data;
-                    let workHtml = s.zero_reason ? `<span style="color:#e74c3c;">⚠️ کارکرد صفر: ${s.zero_reason}</span>` : `طرح: ${toPersianDigits(s.design)} | ست: ${toPersianDigits(s.set_number)} | شمارنده: ${formatNum(s.counter)}`;
+                    let workHtml = s.zero_reason ? `<span style="color:#e74c3c;">⚠️ کارکرد صفر: ${esc(s.zero_reason)}</span>` : `طرح: ${esc(toPersianDigits(s.design))} | ست: ${toPersianDigits(s.set_number)} | شمارنده: ${formatNum(s.counter)}`;
                     htmlLast += `<div style="background:#f4f6f7; padding:12px; border-radius:8px; border:1px solid #bdc3c7;">
                         <div style="font-weight:bold; color:#7f8c8d; margin-bottom:5px; font-size:15px;">🔄 آخرین شیفت مخالف (${s.shift_type}) این چرخ:</div>
                         <div style="font-size:13px; line-height:1.6; color:#2c3e50;">
                             <strong>تاریخ:</strong> ${formatDate(s.date)} (${s.day_name})<br>
                             <strong>چرخ:</strong> ${toPersianDigits(s.machine)}<br>
-                            <strong>اپراتور:</strong> ${s.op_name}<br>
+                            <strong>اپراتور:</strong> ${esc(s.op_name)}<br>
                             ${workHtml}
                         </div>
                     </div>`;
@@ -1857,7 +1871,7 @@ if (photoFile) {
                 const divPrev = document.getElementById('manImmediatePrevDisplay');
                 if (dataPrev.exists) {
                     const s = dataPrev.data;
-                    let workHtml = s.zero_reason ? `<span style="color:#e74c3c;">⚠️ کارکرد صفر: ${s.zero_reason}</span>` : `طرح: ${toPersianDigits(s.design)} | ست: ${toPersianDigits(s.set_number)} | شمارنده: ${formatNum(s.counter)}`;
+                    let workHtml = s.zero_reason ? `<span style="color:#e74c3c;">⚠️ کارکرد صفر: ${esc(s.zero_reason)}</span>` : `طرح: ${esc(toPersianDigits(s.design))} | ست: ${toPersianDigits(s.set_number)} | شمارنده: ${formatNum(s.counter)}`;
                     if (s.jig_bonus > 0) workHtml += ` | <span style="color:#27ae60; font-weight:bold;">🎁 ست جدید</span>`;
                     
                     divPrev.innerHTML = `
@@ -2648,7 +2662,7 @@ function initSalarySettings() {
                     div.innerHTML += `
                     <div class="card" style="border: 2px solid #8e44ad;">
                         <div class="card-header" style="background:#f5eef8; padding:10px; border-radius:5px; margin-bottom:15px;">
-                            <strong style="color:#8e44ad; font-size:16px;">👤 ${d.op_name}</strong>
+                            <strong style="color:#8e44ad; font-size:16px;">👤 ${esc(d.op_name)}</strong>
                             <span style="background:#8e44ad; color:white; padding:2px 8px; border-radius:5px; font-size:12px;">شیفت ${d.shift_type}</span>
                         </div>
                         
@@ -2671,7 +2685,7 @@ function initSalarySettings() {
                         <strong style="color:#2c3e50; display:block; margin-bottom:10px;">⚙️ مالی هر چرخ:</strong>
                         ${machinesHtml}
                         
-                        <input type="hidden" id="sOpName_${index}" value="${d.op_name}">
+                        <input type="hidden" id="sOpName_${index}" value="${esc(d.op_name)}">
                         <input type="hidden" id="sShift_${index}" value="${d.shift_type}">
                         <input type="hidden" id="mMachineCount_${index}" value="${d.machines ? d.machines.length : 0}">
                     </div>`;
@@ -2852,8 +2866,8 @@ function initSalarySettings() {
                     
                     if(d.zero_reason) {
                         div.innerHTML += `<div class="card">
-                            <div class="card-header"><strong>${formatDate(d.date)} (${d.day_name}) | ${d.shift} | ${d.op_name}</strong> ${statusBadge}</div>
-                            <div style="color:#e74c3c; font-size:14px; margin-bottom:10px;">⚠️ کارکرد صفر: ${d.zero_reason}</div>
+                            <div class="card-header"><strong>${formatDate(d.date)} (${d.day_name}) | ${d.shift} | ${esc(d.op_name)}</strong> ${statusBadge}</div>
+                            <div style="color:#e74c3c; font-size:14px; margin-bottom:10px;">⚠️ کارکرد صفر: ${esc(d.zero_reason)}</div>
                             <div class="card-actions">
                                 <button style="background:#f39c12;" onclick="editAdminShift(${d.id})">✏️ ویرایش</button>
                                 <button style="background:#e74c3c;" onclick="deleteAdminShift(${d.id})">🗑 حذف</button>
@@ -2862,11 +2876,11 @@ function initSalarySettings() {
                     } else {
                         div.innerHTML += `
                         <div class="card">
-                            <div class="card-header"><strong>${formatDate(d.date)} (${d.day_name}) | ${d.shift} | ${d.op_name}</strong> ${statusBadge}</div>
+                            <div class="card-header"><strong>${formatDate(d.date)} (${d.day_name}) | ${d.shift} | ${esc(d.op_name)}</strong> ${statusBadge}</div>
                             <img class="card-img" src="http://185.222.163.15:8000/${d.photo || 'static/placeholder.png'}" onclick="showImageZoom('http://185.222.163.15:8000/${d.photo || 'static/placeholder.png'}')">
                             <div style="font-size:13px; line-height:1.6; margin-top:10px; margin-bottom:5px;">
                                 ${mach === 'all' ? `<strong>چرخ: ${toPersianDigits(d.machine)}</strong><br>` : ''}
-                                شمارنده: ${formatNum(d.counter)}<br>طرح: ${toPersianDigits(d.design)} | ست: ${toPersianDigits(d.set_num)}<br>تکه‌ها: ${d.parts || 'ثبت نشده'}<br>
+                                شمارنده: ${formatNum(d.counter)}<br>طرح: ${esc(toPersianDigits(d.design))} | ست: ${toPersianDigits(d.set_num)}<br>تکه‌ها: ${esc(d.parts || 'ثبت نشده')}<br>
                                 ${d.is_chador ? `<strong style="font-size:14px; color:#2980b9;">🧵 دوخت چادر: ${toPersianDigits(d.chador_count)} عدد</strong>` : 
                                 (d.work !== null ? `<strong style="font-size:14px; color:#2ecc71;">کارکرد: ${formatNum(d.work)}</strong>` : '<strong style="font-size:14px; color:#e74c3c;">کارکرد: نامشخص</strong>')}
                             </div>
@@ -2891,7 +2905,7 @@ function initSalarySettings() {
             document.getElementById('manSubmitBtn').innerText = "ذخیره تغییرات";
             
             setTimeout(() => {
-                fetch(`http://185.222.163.15:8000/api/admin/all_shifts?start_date=1300-01-01&end_date=1500-12-31`, { headers: { 'Authorization': `Bearer ${authToken}` } })
+                fetch(`http://185.222.163.15:8000/api/admin/shift/${id}`, { headers: { 'Authorization': `Bearer ${authToken}` } })
                 .then(r => r.json()).then(data => {
                     const shift = data.shifts.find(s => s.id === id);
                     if (!shift) { showToast("خطا در بارگذاری اطلاعات.", 'error'); return; }
@@ -2901,7 +2915,7 @@ function initSalarySettings() {
                     
                     const infoDiv = document.getElementById('manEditingInfo');
                     if (infoDiv) {
-                        infoDiv.innerHTML = `👤 این کارکرد متعلق به <strong>${shift.op_name}</strong> است<br><small style="font-weight:normal; font-size:12px;">توجه: صاحب کارکرد با تغییر شیفت عوض نمی‌شود.</small>`;
+                        infoDiv.innerHTML = `👤 این کارکرد متعلق به <strong>${esc(shift.op_name)}</strong> است<br><small style="font-weight:normal; font-size:12px;">توجه: صاحب کارکرد با تغییر شیفت عوض نمی‌شود.</small>`;
                         infoDiv.style.display = 'block';
                     }
                     
@@ -2997,7 +3011,7 @@ function initSalarySettings() {
                 for (const [machineName, items] of Object.entries(grouped)) {
                     div.innerHTML += `<h3 style="text-align:right; color:#2c3e50; margin-top:20px; padding-bottom:5px; border-bottom:2px solid #bdc3c7;">🧵 چرخ: ${toPersianDigits(machineName)}</h3>`;
                     items.forEach(d => {
-                        div.innerHTML += `<div class="machine-row"><div>${formatDate(d.date)} (${d.day_name}) | ${d.op_name} | ${d.shift}</div><button style="background:#e74c3c; width:60px;" onclick="deleteAdminShiftFromList(${d.id})">حذف</button></div>`;
+                        div.innerHTML += `<div class="machine-row"><div>${formatDate(d.date)} (${d.day_name}) | ${esc(d.op_name)} | ${d.shift}</div><button style="background:#e74c3c; width:60px;" onclick="deleteAdminShiftFromList(${d.id})">حذف</button></div>`;
                     });
                 }
             } catch(e) {
@@ -3060,19 +3074,19 @@ function initSalarySettings() {
                     
                     if (d.zero_reason) {
                         div.innerHTML += `<div class="card">
-                            <div class="card-header"><strong>${formatDate(d.date)} (${d.day_name}) | ${d.shift} | ${d.op_name}</strong> ${statusBadge}</div>
-                            <div style="color:#e74c3c; font-size:14px; margin-bottom:10px;">⚠️ کارکرد صفر: ${d.zero_reason}</div>
+                            <div class="card-header"><strong>${formatDate(d.date)} (${d.day_name}) | ${d.shift} | ${esc(d.op_name)}</strong> ${statusBadge}</div>
+                            <div style="color:#e74c3c; font-size:14px; margin-bottom:10px;">⚠️ کارکرد صفر: ${esc(d.zero_reason)}</div>
                             <div style="font-size:13px;">چرخ: ${toPersianDigits(d.machine)}</div>
                         </div>`;
                     } else {
                         let workHtml = d.is_chador ? `<strong style="color:#2980b9;">🧵 چادر: ${toPersianDigits(d.chador_count)} عدد</strong>` :
                             (d.work !== null ? `<strong style="color:#2ecc71;">کارکرد: ${formatNum(d.work)}</strong>` : '<strong style="color:#e74c3c;">نامشخص</strong>');
                         div.innerHTML += `<div class="card">
-                            <div class="card-header"><strong>${formatDate(d.date)} (${d.day_name}) | ${d.shift} | ${d.op_name}</strong> ${statusBadge}</div>
+                            <div class="card-header"><strong>${formatDate(d.date)} (${d.day_name}) | ${d.shift} | ${esc(d.op_name)}</strong> ${statusBadge}</div>
                             ${d.photo ? `<img class="card-img" src="http://185.222.163.15:8000/${d.photo}" onclick="showImageZoom('http://185.222.163.15:8000/${d.photo}')">` : ''}
                             <div style="font-size:13px; line-height:1.6;">
                                 <strong>چرخ:</strong> ${toPersianDigits(d.machine)} | <strong>شمارنده:</strong> ${formatNum(d.counter)}<br>
-                                <strong>طرح:</strong> ${toPersianDigits(d.design)} | <strong>ست:</strong> ${toPersianDigits(d.set_num)} | <strong>تکه‌ها:</strong> ${d.parts || 'ثبت نشده'}<br>
+                                <strong>طرح:</strong> ${esc(toPersianDigits(d.design))} | <strong>ست:</strong> ${toPersianDigits(d.set_num)} | <strong>تکه‌ها:</strong> ${esc(d.parts || 'ثبت نشده')}<br>
                                 ${workHtml}
                             </div>
                         </div>`;
@@ -3365,65 +3379,4 @@ function initSalarySettings() {
 
 </body>
 </html>
-
-<!-- Restore Full UI: 1795025426 -->
-
-<!-- Recovery: 1795288801 -->
-
-<!-- Chador UI Fix: 1795289446.5273857 -->
-
-<!-- Chador Logic Fix: 1795290136 -->
-
-<!-- Chador Logic Fix: 1795290230 -->
-
-<!-- Fix 500 and Man Chador: 1795290743.1405842 -->
-
-<!-- Ultimate Fix: 1795375376 -->
-
-<!-- Final Polish: 1795376043 -->
-
-<!-- Ultimate Fix Applied: 1795376887.5564184 -->
-
-<!-- Definitive Fix: 1795378420 -->
-
-<!-- Definitive Fix: 1795380775 -->
-
-<!-- Absolute Final Fix: 1795381593 -->
-
-<!-- Absolute Final Fix v2: 1795454524 -->
-
-<!-- Absolute Final Fix v3: 1795455109 -->
-
-<!-- Chador Report Fix: 1795457633 -->
-
-<!-- Custom Chador UI: 1795458274 -->
-
-<!-- Custom Machine Boxes UI: 1795459076 -->
-
-<!-- Final Financial Fix: 1795460007 -->
-
-<!-- Rebuilt Manual Form: 1795542052 -->
-
-<!-- Change Password Feature: 1795543744 -->
-
-<!-- Fixed Change Pass: 1795544047 -->
-
-<!-- Shift Validation & Sorting Fix: 1795547487 -->
-
-<!-- Allow Submit with None Work: 1795549040 -->
-
-<!-- Toast & Logic Fix: 1795628640 -->
-
-<!-- Final Logic & Toast: 1795629084 -->
-
-<!-- Fix Undefined Error: 1795768848 -->
-
-<!-- Image Compression Fix: 1795773206 -->
-
-<!-- Defect Repair Feature: 1795970975 -->
-
-<!-- Shift Mins & Repair Fix: 1795971924 -->
-
-<!-- Operator Reports & Pass Move Fix: 1795975833 -->
-
-<!-- Repair Inputs Direct Fix: 1796330067 -->
+<!-- fix-all-applied -->
