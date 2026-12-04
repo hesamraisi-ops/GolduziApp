@@ -2,41 +2,53 @@ name: Build Android APK
 
 on:
   push:
-    branches: [ main ]
-  workflow_dispatch:
+    branches: [ "main", "master" ]
+  workflow_dispatch: # با این گزینه می‌تونی دستی هم از تب Actions دکمه Run رو بزنی
+
+permissions:
+  contents: write # نیاز برای ساخت Release در گیت‌هاب
 
 jobs:
   build:
     runs-on: ubuntu-latest
-    
+
     steps:
-    - uses: actions/checkout@v4
-    
-    - name: Set up Node.js
+    - name: Checkout Repository
+      uses: actions/checkout@v4
+
+    - name: Setup Node.js
       uses: actions/setup-node@v4
       with:
-        node-version: 20
-        
-    - name: Set up JDK 21
+        node-version: '18'
+
+    - name: Install Dependencies
+      run: npm install
+
+    - name: Setup Java JDK
       uses: actions/setup-java@v4
       with:
-        distribution: 'temurin'
-        java-version: '21'
-        
-    - name: Install dependencies
-      run: npm install
-      
+        distribution: 'zulu'
+        java-version: '17'
+
+    - name: Setup Android SDK
+      uses: android-actions/setup-android@v3
+
     - name: Sync Capacitor
       run: npx cap sync android
-      
-    - name: Build Debug APK
-      working-directory: ./android
+
+    - name: Build Android APK
       run: |
+        cd android
         chmod +x gradlew
         ./gradlew assembleDebug
-        
-    - name: Upload APK
-      uses: actions/upload-artifact@v4
+
+    - name: Create Release and Upload APK
+      uses: softprops/action-gh-release@v2
       with:
-        name: app-debug
-        path: android/app/build/outputs/apk/debug/app-debug.apk
+        tag_name: v1.0.${{ github.run_number }}
+        name: Release v1.0.${{ github.run_number }}
+        draft: false
+        prerelease: false
+        files: android/app/build/outputs/apk/debug/app-debug.apk
+      env:
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
