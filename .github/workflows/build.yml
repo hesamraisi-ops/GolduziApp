@@ -3,10 +3,10 @@ name: Build Android APK
 on:
   push:
     branches: [ "main", "master" ]
-  workflow_dispatch: # با این گزینه می‌تونی دستی هم از تب Actions دکمه Run رو بزنی
+  workflow_dispatch:
 
 permissions:
-  contents: write # نیاز برای ساخت Release در گیت‌هاب
+  contents: write
 
 jobs:
   build:
@@ -32,6 +32,8 @@ jobs:
 
     - name: Setup Android SDK
       uses: android-actions/setup-android@v3
+      with:
+        packages: 'platform-tools'   # ← فقط این خط اضافه شده
 
     - name: Sync Capacitor
       run: npx cap sync android
