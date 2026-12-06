@@ -1577,3 +1577,4 @@ async def get_operator_reports(start_date: str, end_date: str, machine: str = "a
 @app.get("/", response_class=HTMLResponse)
 async def read_root():
     return FileResponse("static/index.html")
+ 
