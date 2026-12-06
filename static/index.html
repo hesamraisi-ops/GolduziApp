@@ -98,7 +98,7 @@
     
 
 
-    <div id="appSplash" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 99999; background-image: url('main.jpg'); background-size: cover; background-position: center; display: flex; flex-direction: column; justify-content: flex-end; align-items: center;">
+    <div id="appSplash" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 99999; background-image: url('/static/main_high.jpg'); background-size: cover; background-position: center; display: flex; flex-direction: column; justify-content: flex-end; align-items: center;">
         <button onclick="document.getElementById('appSplash').style.display='none';" style="background: linear-gradient(90deg, #7b2cbf, #5a189a); color: white; border: none; border-radius: 12px; padding: 15px 50px; font-size: 18px; font-weight: bold; width: 80%; max-width: 300px; box-shadow: 0 5px 15px rgba(103, 58, 183, 0.4); cursor: pointer; font-family: 'Vazirmatn', sans-serif; margin-bottom: 22%; z-index: 100000;">شروع کنید</button>
     </div>
 
@@ -174,15 +174,15 @@
                 <div id="repairFields" style="display: none; background: #fff3cd; padding: 15px; border-radius: 8px; margin-bottom: 15px; border: 1px solid #ffc107;">
                     <p style="margin-top:0; color:#856404; font-size:13px; font-weight:bold;">اطلاعات خرابی‌های اصلاح شده:</p>
                     <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px;">
-                        <input type="text" id="repairPart1" placeholder="تکه خرابی ۱" oninput="formatPersianInput(this)" style="margin-bottom:5px;">
+                        <input type="text" id="repairPart1" placeholder="تکه خرابی ۱"  style="margin-bottom:5px;">
                         <input type="text" id="repairInvoice1" placeholder="شماره فاکتور ۱" oninput="formatPersianInput(this)" style="margin-bottom:5px;">
-                        <input type="text" id="repairPart2" placeholder="تکه خرابی ۲" oninput="formatPersianInput(this)" style="margin-bottom:5px;">
+                        <input type="text" id="repairPart2" placeholder="تکه خرابی ۲"  style="margin-bottom:5px;">
                         <input type="text" id="repairInvoice2" placeholder="شماره فاکتور ۲" oninput="formatPersianInput(this)" style="margin-bottom:5px;">
-                        <input type="text" id="repairPart3" placeholder="تکه خرابی ۳" oninput="formatPersianInput(this)" style="margin-bottom:5px;">
+                        <input type="text" id="repairPart3" placeholder="تکه خرابی ۳"  style="margin-bottom:5px;">
                         <input type="text" id="repairInvoice3" placeholder="شماره فاکتور ۳" oninput="formatPersianInput(this)" style="margin-bottom:5px;">
-                        <input type="text" id="repairPart4" placeholder="تکه خرابی ۴" oninput="formatPersianInput(this)" style="margin-bottom:5px;">
+                        <input type="text" id="repairPart4" placeholder="تکه خرابی ۴"  style="margin-bottom:5px;">
                         <input type="text" id="repairInvoice4" placeholder="شماره فاکتور ۴" oninput="formatPersianInput(this)" style="margin-bottom:5px;">
-                        <input type="text" id="repairPart5" placeholder="تکه خرابی ۵" oninput="formatPersianInput(this)" style="margin-bottom:5px;">
+                        <input type="text" id="repairPart5" placeholder="تکه خرابی ۵"  style="margin-bottom:5px;">
                         <input type="text" id="repairInvoice5" placeholder="شماره فاکتور ۵" oninput="formatPersianInput(this)" style="margin-bottom:5px;">
                     </div>
                 </div>
@@ -1800,7 +1800,7 @@ if (photoFile) {
 
             // بقیه کدها برای آپدیت باکس‌های اطلاعاتی
             try {
-                const res = await fetch(`/api/operator/check_shift?date=${date}&machine=${encodeURIComponent(machine)}&shift_type=${shift}&target_operator_id=${opId}`, { headers: { 'Authorization': `Bearer ${authToken}` } });
+                const res = await fetch(`/api/operator/check_shift?date=${date}&machine=${encodeURIComponent(machine)}&shift_type=${shift}&target_operator_id=${opId}&exclude_shift_id=${editingAdminShiftId || ''}`, { headers: { 'Authorization': `Bearer ${authToken}` } });
                 const data = await res.json();
                 const alertBox = document.getElementById('manCheckShiftAlert');
                 const btn = document.getElementById('manSubmitBtn');
