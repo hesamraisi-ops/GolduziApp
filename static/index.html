@@ -11,7 +11,7 @@
     <script src="https://cdn.jsdelivr.net/npm/persian-datepicker@1.2.0/dist/js/persian-datepicker.min.js"></script>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/persian-datepicker@1.2.0/dist/css/persian-datepicker.min.css">
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <title>سیستم گلدوزی (نسخه ۱.۲)</title>
+    <title>سیستم گلدوزی (نسخه ۱.۴)</title>
     <style>
         @import url('https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css');
         body { font-family: 'Vazirmatn', sans-serif; background-color: #ecf0f1; margin: 0; padding: 20px; color: #333; }
@@ -98,7 +98,7 @@
     
 
 
-    <div id="appSplash" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 99999; background-image: url('main.png'); background-size: cover; background-position: center; display: flex; flex-direction: column; justify-content: flex-end; align-items: center;">
+    <div id="appSplash" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 99999; background-image: url('main.jpg'); background-size: cover; background-position: center; display: flex; flex-direction: column; justify-content: flex-end; align-items: center;">
         <button onclick="document.getElementById('appSplash').style.display='none';" style="background: linear-gradient(90deg, #7b2cbf, #5a189a); color: white; border: none; border-radius: 12px; padding: 15px 50px; font-size: 18px; font-weight: bold; width: 80%; max-width: 300px; box-shadow: 0 5px 15px rgba(103, 58, 183, 0.4); cursor: pointer; font-family: 'Vazirmatn', sans-serif; margin-bottom: 22%; z-index: 100000;">شروع کنید</button>
     </div>
 
@@ -117,7 +117,7 @@
         <div style="text-align: center; margin-top: 25px; color: #888; font-size: 12px;">
             <p style="margin-bottom: 5px; font-weight: bold; color: #673ab7;">دقت در ثبت، نظم در تولید</p>
             <p style="margin-bottom: 10px; font-size: 10px; letter-spacing: 1px; color: #999;">MAHROCH STYLE | EMBROIDERY MANAGEMENT</p>
-            <p style="font-size: 11px;">نسخه ۱.۲</p>
+            <p style="font-size: 11px;">نسخه ۱.۴</p>
         </div>
 
     </div>
@@ -2906,7 +2906,7 @@ function initSalarySettings() {
                     }
                     
                     document.getElementById('manDate').value = toPersianDigits(shift.date);
-                    $('#manDate').persianDatepicker('setDate', shift.date);
+                    setTimeout(() => { try { $('#manDate').persianDatepicker('setDate', shift.date); document.getElementById('manDate').value = toPersianDigits(shift.date); } catch(e){} }, 100);
                     document.getElementById('manShift').value = shift.shift;
                     document.getElementById('manMachine').value = shift.machine;
                     document.getElementById('manCounter').value = formatNum(shift.counter);
@@ -3369,6 +3369,8 @@ function initSalarySettings() {
 <!-- Version 1.1 - Allow text in repair parts: 1796548169 -->
 
 <!-- Version 1.2 - High Quality Image & Repair Text Fix: 1796548187 -->
+
+<!-- Version 1.3 - Chador/Repair zero work, Fix Admin Edit, Fix Date: 1796550648 -->
 </body>
 </html>
 
