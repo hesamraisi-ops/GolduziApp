@@ -8,8 +8,6 @@
     <link rel="manifest" href="/static/manifest.json">
     <script src="https://cdn.jsdelivr.net/npm/jquery@3.6.0/dist/jquery.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/persian-date@1.1.0/dist/persian-date.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/persian-datepicker@1.2.0/dist/js/persian-datepicker.min.js"></script>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/persian-datepicker@1.2.0/dist/css/persian-datepicker.min.css">
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <title>سیستم گلدوزی (نسخه ۱.۵)</title>
     <style>
@@ -58,7 +56,6 @@
         .dashboard-btns .btn-full { grid-column: span 2; }
 
         .today-btn { background: #3498db; padding: 8px; font-size: 14px; margin-top: -10px; margin-bottom: 15px; }
-        .datepicker-plot-area { font-family: 'Vazirmatn', sans-serif !important; z-index: 99999 !important; }
         #editPhotoPreview { width: 100%; max-height: 150px; object-fit: contain; border-radius: 8px; margin-bottom: 15px; background: #000; display: none;}
         
         .zero-checkbox { display: flex; align-items: center; background: #fdf2f2; border: 1px solid #f5c6cb; padding: 10px; border-radius: 8px; margin-bottom: 15px; cursor: pointer;}
@@ -271,6 +268,49 @@ button:active{transform:translateY(1px)}button:focus-visible,summary:focus-visib
 #operatorDashboard .tracks{border-top:1px solid var(--line);margin-top:7px}
 #operatorDashboard .tracks .thread{padding:6px 0 1px}
 #operatorDashboard .thread small{line-height:1.5}
+</style><style>.pickField{display:block;position:relative;min-width:0;max-width:100%;cursor:pointer;isolation:isolate;line-height:1.6}
+.pickField:focus-visible{outline:3px solid #4ecbb0;outline-offset:2px;border-radius:13px}
+.pickField:after{content:"";position:absolute;left:15px;top:19px;width:7px;height:7px;border:solid #167769;border-width:0 2px 2px 0;transform:rotate(45deg);pointer-events:none}
+.pickField>select{pointer-events:none;appearance:none;-webkit-appearance:none;display:block;user-select:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+body .container .pickField>select,body .container.hub .head .pickField>select{width:100%!important;max-width:100%!important;border-radius:13px!important;padding:10px 10px 10px 35px!important;min-height:47px!important;background-color:#f5faf8!important;border:1px solid #c9dfd8!important;color:#124e46!important;line-height:1.7}
+.hub .head .pickField{max-width:55%}.pickField>select:disabled{opacity:.6}
+body .container:not(.hub) input.dateField{cursor:pointer;font-size:14px!important;text-align:center!important;direction:ltr;min-height:48px;background-color:white!important;border-color:#c7dcd8!important;font-weight:600;color:#07564e!important;font-variant-numeric:tabular-nums}
+.dateWrap{display:flex;flex-direction:column;flex:1;min-width:0;gap:4px}
+.dateWrap>span{font-size:12px;color:#42645f}.container .dates{align-items:end}
+.container .dates input{margin:0}.container .dates button{min-height:48px}
+body.pickerOpen{overflow:hidden}
+#fieldPicker{position:fixed;inset:auto 0 0;margin:0 auto;width:min(100%,460px);max-width:100%;max-height:92vh;max-height:92dvh;overflow:auto;box-sizing:border-box;z-index:999999;border:none;background:#fff;color:#163a38;padding:12px 16px calc(20px + env(safe-area-inset-bottom,0px));border-radius:26px 26px 0 0;box-shadow:0 -5px 45px #14373125;overscroll-behavior:contain}
+#fieldPicker:not([open]){display:none}
+#fieldPicker::backdrop{background:rgba(7,32,33,.46);backdrop-filter:blur(3px)}
+#fieldPicker:before{content:"";display:block;width:44px;height:4px;background:#d6e2df;border-radius:12px;margin:auto}
+#fieldPicker header,#fieldPicker .calNav,#fieldPicker .calFoot{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#fieldPicker header{padding:10px 0;border-bottom:1px solid #e5efec;margin-bottom:10px}
+#fieldPicker button{font:inherit;font-weight:600;display:flex;align-items:center;justify-content:center;color:#183f3c;background:none;border:0;cursor:pointer;margin:0;min-width:0;padding:0;min-height:44px;border-radius:12px;line-height:1.6;touch-action:manipulation}
+#fieldPicker header button,#fieldPicker .calNav button[data-step],#fieldPicker .calNav button[aria-label]{width:44px;flex:none;background:#eef6f3;color:#05695c}
+#fieldPicker .calGrid,#fieldPicker .pickMonths{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:12px 0}
+#fieldPicker .pickMonths{grid-template-columns:repeat(3,1fr);gap:8px}
+#fieldPicker .calGrid small{text-align:center;color:#68837c;font-weight:bold}
+#fieldPicker .calGrid button{height:clamp(40px,11vw,52px);min-height:40px;font-size:16px;position:relative}
+#fieldPicker button.friday,#fieldPicker .calGrid small:nth-child(7){color:#b04253}
+#fieldPicker .inside{background:#ecf7f3}
+#fieldPicker .other{box-shadow:inset 0 0 0 2px #72b7a1}
+#fieldPicker .now:after{content:"";width:5px;height:5px;background:currentColor;border-radius:50%;position:absolute;bottom:4px}
+#fieldPicker button[aria-pressed=true]{background:#006f61;color:white}
+#fieldPicker .calFoot{border-top:1px solid #e3eeeb;padding-top:12px}
+#fieldPicker .calFoot button{width:auto;color:#056958;background:#e9f6f0;padding:0 14px;font-size:14px}
+#fieldPicker .calFoot small{margin-right:auto;font-size:12px;color:#446260}
+#fieldPicker .pickSearch{background:#f6faf9;border:1px solid #cfe3de;border-radius:13px;font-size:16px;margin:0 0 10px}
+#fieldPicker .pickList{position:relative;overflow:auto;max-height:56vh;max-height:54dvh;overscroll-behavior:contain}
+#fieldPicker .pickList button{justify-content:space-between;text-align:right;min-height:50px;padding:10px 14px;margin-bottom:3px;font-size:15px;overflow-wrap:anywhere}
+#fieldPicker .pickList button[aria-pressed=true]{background:#e2f5ec;color:#006456}
+#fieldPicker .pickList button[aria-pressed=true]:after{content:"✓";margin-right:12px;font-size:18px}
+#fieldPicker button:disabled{opacity:.45}
+@media(min-width:650px){#fieldPicker{inset:0;margin:auto;border-radius:22px}}
+@media(max-width:360px){#fieldPicker{padding-inline:10px}#fieldPicker .calGrid{gap:2px}}
+body .container:not(.hub) input.dateField:focus{outline:2px solid #60c7af}
+body .container:not(.hub) input.dateField:disabled{opacity:.65}
+body .container:not(.hub) input.dateField{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23006e63' stroke-width='1.8' stroke-linecap='round'%3E%3Crect x='3' y='5' width='18' height='16' rx='4'/%3E%3Cpath d='M7 3v4m10-4v4M3 10h18M8 15h3'/%3E%3C/svg%3E")!important;background-position:right 10px center;background-size:19px;background-repeat:no-repeat;padding-right:32px!important}
+@media(max-width:360px){body .container:not(.hub) input.dateField{background-image:none!important;padding:7px!important;font-size:13px!important}}
 </style></head>
 <body>
 
@@ -281,7 +321,7 @@ button:active{transform:translateY(1px)}button:focus-visible,summary:focus-visib
 <div class="brand"><svg viewBox="0 0 80 80" fill="none" stroke="#e1fff1" stroke-width="2.5"><g id="petal"><path d="M40 40C2 12 56 -16 40 40ZM40 40C78 68 24 96 40 40Z"/></g><use href="#petal" transform="rotate(45 40 40)"/><use href="#petal" transform="rotate(90 40 40)"/><use href="#petal" transform="rotate(135 40 40)"/><circle cx="40" cy="40" r="6" fill="#fcd79f" stroke="none"/></svg><h1>ماه روچ استایل</h1><small>کارگاه گلدوزی</small></div>
 <form onsubmit="event.preventDefault();doLogin()"><label>شماره موبایل<input type="tel" dir="ltr" id="phone" autocomplete="username" placeholder="۰۹۱۲ ۰۰۰ ۰۰۰۰" required></label>
 <label>رمز عبور<input type="password" id="password" autocomplete="current-password" placeholder="رمز عبور" required></label>
-<button type="submit" class="loginBtn">ورود به کارگاه</button></form><div role="status" id="loginStatus"></div><footer>نسخه ۱.۵ · ۱۲۲</footer></div>
+<button type="submit" class="loginBtn">ورود به کارگاه</button></form><div role="status" id="loginStatus"></div><footer>نسخه ۱.۵ · ۱۲۳</footer></div>
 <div class="container" id="serviceSection"><div class="section-header"><h3>سرویس چرخ‌ها</h3><button class="back-btn" onclick="routeUser()">بازگشت</button></div><div id="serviceBody"></div></div>
 <div class="container" id="ordersSection"><div class="section-header"><h3>مدیریت سفارشات</h3><button class="back-btn" onclick="routeUser()">بازگشت</button></div><div id="ordersBody"></div></div>
 <div class="container hub" id="operatorDashboard" style="max-width:510px"><div class="bar"><div class="ident"><div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6l9-4 9 4-9 4zM3 11l9 4 9-4M3 16l9 5 9-5"/></svg></div><div><b id="opWelcomeName"></b><br><small>ماه روچ استایل · <span id="operatorShiftDisplay"></span></small></div></div><button class="smallbtn" onclick="doLogout()">خروج</button></div><div id="opNotifAlert" style="display:none;background:#ffeaec;color:#95253a;padding:12px;border-radius:12px;margin-bottom:12px;cursor:pointer;font-size:14px" onclick="goToRejectedShifts()"></div><button class="primary" onclick="editingShiftId=null;isEditingDateLoading=false;document.getElementById('date').disabled=false;showSection('registerSection')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>ثبت کارکرد</button><button class="" onclick="openOpShiftList()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14v18H5zM9 8h6M9 12h6M9 16h4"/></svg>مشاهده و ویرایش کارکردها</button><button class="serviceBtn" onclick="studio.service()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M14 6l4 4 4-4a6 6 0 0 1-8 8L6 22l-4-4 8-8a6 6 0 0 1 8-8Z"/></svg>سرویس چرخ‌ها<span id="opDue"></span></button><section class="progress" id="opProgress"></section><details><summary>گزارش‌ها و حساب من</summary><div class="grid"><button class="" onclick="showSection('weeklyReportSection'); initWeeklyReport()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V9m7 11V4m7 16v-7"/></svg>گزارش هفتگی</button><button class="" onclick="showSection('monthlyReportSection'); initMonthlyReport()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v15H4zM8 3v6m8-6v6M4 11h16"/></svg>گزارش ماهانه</button></div><button class="textbtn" onclick="showSection('changePasswordSection')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 10h12v11H6zM8 10V7a4 4 0 0 1 8 0v3"/></svg>تغییر رمز عبور</button></details></div>
@@ -300,7 +340,7 @@ button:active{transform:translateY(1px)}button:focus-visible,summary:focus-visib
             <select id="machine" onchange="handleMachineChange()"></select>
 
             <label>تاریخ (انتخاب از تقویم)</label>
-            <input type="text" id="date" required placeholder="۱۴۰۵-۰۷-۰۱" style="direction: ltr; text-align: right;" onchange="checkExistingShift(); loadImmediatePrev();">
+            <input type="text" id="date" class="dateField" aria-label="تاریخ کارکرد" readonly inputmode="none" required placeholder="۱۴۰۵-۰۷-۰۱" style="direction: ltr; text-align: right;" onchange="checkExistingShift(); loadImmediatePrev();">
             <button type="button" class="today-btn" onclick="setTodayDate()">📅 درج سریع تاریخ امروز</button>
             
             <div class="zero-checkbox">
@@ -412,13 +452,13 @@ button:active{transform:translateY(1px)}button:focus-visible,summary:focus-visib
             </select>
             <label style="font-weight:bold; margin-bottom:8px; display:block; color:#2c3e50; font-size:15px;">ترتیب</label>
             <select id="opListSortOrder" style="margin-bottom:0; background:white; font-weight:bold; border: 1px solid #95a5a6; padding: 10px; font-size:16px;">
+                <option value="asc" selected>قدیم به جدید</option>
                 <option value="desc">جدید به قدیم</option>
-                <option value="asc">قدیم به جدید</option>
             </select>
         </div>
         <div class="dates" style="display:flex; gap:10px; margin-bottom:15px;">
-            <input type="text" id="opListStartDate" placeholder="از تاریخ" style="font-size:14px; text-align:center;">
-            <input type="text" id="opListEndDate" placeholder="تا تاریخ" style="font-size:14px; text-align:center;">
+            <label class="dateWrap"><span>تاریخ شروع</span><input type="text" id="opListStartDate" class="dateField" aria-label="تاریخ شروع" readonly inputmode="none" placeholder="از تاریخ" style="font-size:14px; text-align:center;"></label>
+            <label class="dateWrap"><span>تاریخ پایان</span><input type="text" id="opListEndDate" class="dateField" aria-label="تاریخ پایان" readonly inputmode="none" placeholder="تا تاریخ" style="font-size:14px; text-align:center;"></label>
             <button style="margin:0; width:80px; background:#2980b9; font-size:14px;" onclick="loadOpShiftList()">جستجو</button>
         </div>
         <div id="opShiftListData"></div>
@@ -512,8 +552,8 @@ button:active{transform:translateY(1px)}button:focus-visible,summary:focus-visib
                 <div style="flex:1;">
                     <label style="font-weight:bold; font-size:14px; color:#2c3e50; margin-bottom:5px; display:block;">ترتیب:</label>
                     <select id="admSortOrder" onchange="loadPendingShifts()" style="margin-bottom:0; padding:8px; font-size:14px;">
+                        <option value="asc" selected>قدیم به جدید</option>
                         <option value="desc">جدید به قدیم</option>
-                        <option value="asc">قدیم به جدید</option>
                     </select>
                 </div>
             </div>
@@ -540,7 +580,7 @@ button:active{transform:translateY(1px)}button:focus-visible,summary:focus-visib
             <select id="manMachine" required onchange="handleManMachineChange(true)"></select>
 
             <label>تاریخ (انتخاب از تقویم)</label>
-            <input type="text" id="manDate" required placeholder="۱۴۰۵-۰۷-۰۱" style="direction: ltr; text-align: right;" onchange="triggerManFetch(false)">
+            <input type="text" id="manDate" class="dateField" aria-label="تاریخ کارکرد" readonly inputmode="none" required placeholder="۱۴۰۵-۰۷-۰۱" style="direction: ltr; text-align: right;" onchange="triggerManFetch(false)">
             <button type="button" class="today-btn" onclick="setManTodayDate()">📅 درج سریع تاریخ امروز</button>
             
             <div class="zero-checkbox" id="manZeroCheckboxContainer">
@@ -788,15 +828,15 @@ button:active{transform:translateY(1px)}button:focus-visible,summary:focus-visib
                 <div style="flex:1;">
                     <label style="font-weight:bold; font-size:14px; color:#2c3e50; margin-bottom:5px; display:block;">ترتیب:</label>
                     <select id="admViewSortOrder" onchange="loadAdminViewShifts()" style="margin-bottom:0; padding:8px; font-size:14px;">
+                        <option value="asc" selected>قدیم به جدید</option>
                         <option value="desc">جدید به قدیم</option>
-                        <option value="asc">قدیم به جدید</option>
                     </select>
                 </div>
             </div>
         </div>
         <div class="dates" style="display:flex; gap:10px; margin-bottom:15px;">
-            <input type="text" id="admViewStartDate" placeholder="از تاریخ" style="font-size:14px; text-align:center;">
-            <input type="text" id="admViewEndDate" placeholder="تا تاریخ" style="font-size:14px; text-align:center;">
+            <label class="dateWrap"><span>تاریخ شروع</span><input type="text" id="admViewStartDate" class="dateField" aria-label="تاریخ شروع" readonly inputmode="none" placeholder="از تاریخ" style="font-size:14px; text-align:center;"></label>
+            <label class="dateWrap"><span>تاریخ پایان</span><input type="text" id="admViewEndDate" class="dateField" aria-label="تاریخ پایان" readonly inputmode="none" placeholder="تا تاریخ" style="font-size:14px; text-align:center;"></label>
             <button style="margin:0; width:80px; background:#2980b9; font-size:14px;" onclick="loadAdminViewShifts()">جستجو</button>
         </div>
         <div id="adminViewShiftsList"></div>
@@ -845,17 +885,17 @@ button:active{transform:translateY(1px)}button:focus-visible,summary:focus-visib
                 <div>
                     <label style="font-weight:bold; font-size:14px; color:#2c3e50; margin-bottom:5px; display:block;">ترتیب:</label>
                     <select id="srchSortOrder" style="margin-bottom:0; padding:8px; font-size:14px;">
+                        <option value="asc" selected>قدیم به جدید</option>
                         <option value="desc">جدید به قدیم</option>
-                        <option value="asc">قدیم به جدید</option>
                     </select>
                 </div>
                 <div>
                     <label style="font-weight:bold; font-size:14px; color:#2c3e50; margin-bottom:5px; display:block;">از تاریخ:</label>
-                    <input type="text" id="srchStartDate" placeholder="۱۴۰۵-۰۱-۰۱" style="margin-bottom:0; padding:8px; font-size:14px; direction:ltr; text-align:right;">
+                    <input type="text" id="srchStartDate" class="dateField" aria-label="تاریخ شروع" readonly inputmode="none" placeholder="انتخاب تاریخ" style="margin-bottom:0; padding:8px; font-size:14px; direction:ltr; text-align:right;">
                 </div>
                 <div>
                     <label style="font-weight:bold; font-size:14px; color:#2c3e50; margin-bottom:5px; display:block;">تا تاریخ:</label>
-                    <input type="text" id="srchEndDate" placeholder="۱۴۰۵-۱۲-۲۹" style="margin-bottom:0; padding:8px; font-size:14px; direction:ltr; text-align:right;">
+                    <input type="text" id="srchEndDate" class="dateField" aria-label="تاریخ پایان" readonly inputmode="none" placeholder="انتخاب تاریخ" style="margin-bottom:0; padding:8px; font-size:14px; direction:ltr; text-align:right;">
                 </div>
             </div>
             <button style="margin-top:15px; margin-bottom:0; background:#9b59b6;" onclick="loadAdminSearch()">جستجو</button>
@@ -1082,16 +1122,6 @@ button:active{transform:translateY(1px)}button:focus-visible,summary:focus-visib
         }
 
         $(document).ready(function() {
-            try {
-                $('#date').persianDatepicker({ format: 'YYYY-MM-DD', autoClose: true, initialValue: false, persianDigit: true, onSelect: function() { checkExistingShift(); loadImmediatePrev(); } });
-                $('#opListStartDate, #opListEndDate').persianDatepicker({ format: 'YYYY-MM-DD', autoClose: true, initialValue: false, persianDigit: true });
-                $('#manDate').persianDatepicker({ format: 'YYYY-MM-DD', autoClose: true, initialValue: false, persianDigit: true, onSelect: function() { triggerManFetch(); } });
-                $('#admViewStartDate, #admViewEndDate').persianDatepicker({ format: 'YYYY-MM-DD', autoClose: true, initialValue: false, persianDigit: true });
-                $('#srchStartDate, #srchEndDate').persianDatepicker({ format: 'YYYY-MM-DD', autoClose: true, initialValue: false, persianDigit: true });
-                $('#srchStartDate, #srchEndDate').on('click', function() { $(this).persianDatepicker('show'); });
-                $('#date, #opListStartDate, #opListEndDate, #manDate, #admViewStartDate, #admViewEndDate').on('click', function() { $(this).persianDatepicker('show'); });
-            } catch (e) { console.log("Datepicker error", e); }
-
             const partsList = ["جیگ", "پشت بدن", "آستین", "تک", "شلوار", "پندول", "سریگ"];
             const partsContainer = document.getElementById('parts-container');
             const manPartsContainer = document.getElementById('manPartsContainer');
@@ -1200,7 +1230,6 @@ button:active{transform:translateY(1px)}button:focus-visible,summary:focus-visib
         function setTodayDate() {
             fetch('http://185.222.163.15:8000/api/today').then(r => r.json()).then(d => {
                 document.getElementById('date').value = toPersianDigits(d.date);
-                $('#date').persianDatepicker('setDate', d.date);
                 checkExistingShift();
                 loadImmediatePrev();
             });
@@ -1239,21 +1268,11 @@ button:active{transform:translateY(1px)}button:focus-visible,summary:focus-visib
                 if (data && data.date) {
                     const dateInput = document.getElementById('date');
                     dateInput.value = toPersianDigits(data.date);
-                    setTimeout(() => {
-                        try {
-                            $('#date').persianDatepicker('setDate', data.date);
-                            dateInput.value = toPersianDigits(data.date);
-                        } catch(e) { console.error(e); }
-                    }, 100);
                     checkExistingShift();
                     loadImmediatePrev();
                 } else {
                     // فال‌بک: اگر سرور تاریخ نداد، تاریخ امروز را بگذار
-                    const today = new Date();
-                    const y = today.getFullYear();
-                    const m = String(today.getMonth() + 1).padStart(2, '0');
-                    const d = String(today.getDate()).padStart(2, '0');
-                    document.getElementById('date').value = toPersianDigits(`${y}-${m}-${d}`);
+                    document.getElementById('date').value = toPersianDigits(pickUI.dateAt(Date.now()));
                 }
             } catch (e) { 
                 console.error("Date suggest failed", e); 
@@ -1390,8 +1409,6 @@ button:active{transform:translateY(1px)}button:focus-visible,summary:focus-visib
             if (lastRejectedDate) {
                 document.getElementById('opListStartDate').value = lastRejectedDate;
                 document.getElementById('opListEndDate').value = lastRejectedDate;
-                $('#opListStartDate').persianDatepicker('setDate', lastRejectedDate);
-                $('#opListEndDate').persianDatepicker('setDate', lastRejectedDate);
             }
             $('#opListMachine').off('change').on('change', function() { loadOpShiftList(); });
             $('#opListSortOrder').off('change').on('change', function() { loadOpShiftList(); });
@@ -1400,16 +1417,8 @@ button:active{transform:translateY(1px)}button:focus-visible,summary:focus-visib
 
         async function openOpShiftList() {
             showSection('opShiftListSection');
-            let today = new Date();
-            let tenDaysAgo = new Date(today.getTime() - 10 * 24 * 60 * 60 * 1000);
-            let startStr = new persianDate(tenDaysAgo).format('YYYY-MM-DD');
-            let endStr = new persianDate(today).format('YYYY-MM-DD');
-            
-            document.getElementById('opListStartDate').value = startStr;
-            document.getElementById('opListEndDate').value = endStr;
-            $('#opListStartDate').persianDatepicker('setDate', startStr);
-            $('#opListEndDate').persianDatepicker('setDate', endStr);
-            
+            document.getElementById('opListStartDate').value=toPersianDigits(pickUI.dateAt(Date.now()-10*86400000));
+            document.getElementById('opListEndDate').value=toPersianDigits(pickUI.dateAt(Date.now()));
             await loadMachines();
             $('#opListMachine').off('change').on('change', function() { loadOpShiftList(); });
             $('#opListSortOrder').off('change').on('change', function() { loadOpShiftList(); });
@@ -1417,28 +1426,14 @@ button:active{transform:translateY(1px)}button:focus-visible,summary:focus-visib
         }
 
         async function loadOpShiftList() {
-            let start = toEnglishDigits(document.getElementById('opListStartDate').value);
-            let end = toEnglishDigits(document.getElementById('opListEndDate').value);
+            const dates=pickUI.range('opList');if(!dates)return;const {start,end}=dates;
             let mach = document.getElementById('opListMachine').value;
-            let sortOrder = document.getElementById('opListSortOrder') ? document.getElementById('opListSortOrder').value : 'desc';
+            let sortOrder = document.getElementById('opListSortOrder') ? document.getElementById('opListSortOrder').value : 'asc';
             if (!start || !end) return;
             try {
                 const res = await fetch(`http://185.222.163.15:8000/api/operator/reports?start_date=${start}&end_date=${end}&machine=${encodeURIComponent(mach)}`, { headers: { 'Authorization': `Bearer ${authToken}` } });
                 const data = await res.json();
-                if (sortOrder === 'asc') {
-                    data.details.reverse();
-                    data.details.sort(function(a,b){
-                        var da=(a.date||'').replace(/\//g,'-'), db=(b.date||'').replace(/\//g,'-');
-                        if (da !== db) return da.localeCompare(db);
-                        return ((a.shift_type === 'صبح') ? 1 : 2) - ((b.shift_type === 'صبح') ? 1 : 2);
-                    });
-                } else {
-                    data.details.sort(function(a,b){
-                        var da=(a.date||'').replace(/\//g,'-'), db=(b.date||'').replace(/\//g,'-');
-                        if (da !== db) return db.localeCompare(da);
-                        return ((a.shift_type === 'صبح') ? 1 : 2) - ((b.shift_type === 'صبح') ? 1 : 2);
-                    });
-                }
+                pickUI.sort(data.details,sortOrder);
                 const div = document.getElementById('opShiftListData'); div.innerHTML = '';
                 if (data.details.length === 0) {
                     div.innerHTML = '<p style="text-align:center; color:#7f8c8d;">هیچ کارکردی در این بازه یافت نشد.</p>'; return;
@@ -1550,10 +1545,6 @@ button:active{transform:translateY(1px)}button:focus-visible,summary:focus-visib
                     document.getElementById('date').value = toPersianDigits(enDate);
                     
                     setTimeout(() => {
-                        try {
-                            $('#date').persianDatepicker('setDate', enDate);
-                            document.getElementById('date').value = toPersianDigits(enDate);
-                        } catch(e) { console.error(e); }
                         isEditingDateLoading = false;
                     }, 100);
                     
@@ -1863,20 +1854,7 @@ if (photoFile) {
                 });
 
                 const sortOrder = document.getElementById('admSortOrder').value;
-                filteredShifts.sort(function(a,b){
-                    var da=(a.date||'').toString().replace(/[۰-۹]/g,function(x){return '۰۱۲۳۴۵۶۷۸۹'.indexOf(x);}).replace(/\//g,'-');
-                    var db=(b.date||'').toString().replace(/[۰-۹]/g,function(x){return '۰۱۲۳۴۵۶۷۸۹'.indexOf(x);}).replace(/\//g,'-');
-                    if (da !== db) return sortOrder === 'asc' ? da.localeCompare(db) : db.localeCompare(da);
-                    return ((a.shift === 'صبح') ? 1 : 2) - ((b.shift === 'صبح') ? 1 : 2);
-                });
-                const cleanD = (d) => d.toString().replace(/[۰-۹]/g, x => '۰۱۲۳۴۵۶۷۸۹'.indexOf(x)).replace(/\//g, '-');
-                filteredShifts.sort((a, b) => {
-                    let dateA = cleanD(a.date); let dateB = cleanD(b.date);
-                    if (dateA !== dateB) return sortOrder === 'desc' ? dateB.localeCompare(dateA) : dateA.localeCompare(dateB);
-                    let shiftA = a.shift === 'شب' ? 2 : 1; let shiftB = b.shift === 'شب' ? 2 : 1;
-                    return shiftA - shiftB; // همیشه صبح بالا باشه
-                });
-
+                pickUI.sort(filteredShifts,sortOrder);
                 if (filteredShifts.length === 0) {
                     div.innerHTML = '<p style="text-align:center;">هیچ کارکردی با این فیلتر یافت نشد.</p>';
                     return;
@@ -1979,7 +1957,6 @@ if (photoFile) {
                     if (dataSug.date) {
                         date = dataSug.date;
                         document.getElementById('manDate').value = toPersianDigits(date);
-                        try { $('#manDate').persianDatepicker('setDate', date); } catch(e){}
                     }
                 } catch(e) { console.error("Error fetching suggested date:", e); }
             }
@@ -2115,7 +2092,6 @@ if (photoFile) {
         function setManTodayDate() {
             fetch('http://185.222.163.15:8000/api/today').then(r => r.json()).then(d => {
                 document.getElementById('manDate').value = toPersianDigits(d.date);
-                $('#manDate').persianDatepicker('setDate', d.date);
                 triggerManFetch();
             });
         }
@@ -2954,17 +2930,9 @@ function initSalarySettings() {
         }
 
         function initAdminViewShifts() {
-            let today = new persianDate();
-            let currentYear = today.year();
-            let currentMonth = today.month();
-            let startStr = new persianDate([currentYear, currentMonth, 1]).format('YYYY-MM-DD');
-            let endStr = new persianDate().format('YYYY-MM-DD');
-            
-            document.getElementById('admViewStartDate').value = startStr;
-            document.getElementById('admViewEndDate').value = endStr;
-            $('#admViewStartDate').persianDatepicker('setDate', startStr);
-            $('#admViewEndDate').persianDatepicker('setDate', endStr);
-            
+            const today=pickUI.dateAt(Date.now());
+            document.getElementById('admViewStartDate').value=toPersianDigits(today.slice(0,8)+'01');
+            document.getElementById('admViewEndDate').value=toPersianDigits(today);
             loadAdminViewMachines();
         }
 
@@ -2981,11 +2949,10 @@ function initSalarySettings() {
         }
 
         async function loadAdminViewShifts() {
-            let start = toEnglishDigits(document.getElementById('admViewStartDate').value);
-            let end = toEnglishDigits(document.getElementById('admViewEndDate').value);
+            const dates=pickUI.range('admView');if(!dates)return;const {start,end}=dates;
             let mach = document.getElementById('admViewMachineFilter').value;
             let shiftFilter = document.getElementById('admViewShiftFilter') ? document.getElementById('admViewShiftFilter').value : 'all';
-            let sortOrder = document.getElementById('admViewSortOrder') ? document.getElementById('admViewSortOrder').value : 'desc';
+            let sortOrder = document.getElementById('admViewSortOrder') ? document.getElementById('admViewSortOrder').value : 'asc';
             if (!start || !end) return;
             
             const div = document.getElementById('adminViewShiftsList');
@@ -3000,20 +2967,7 @@ function initSalarySettings() {
                     (mach === 'all' || d.machine === mach) && 
                     (shiftFilter === 'all' || d.shift === shiftFilter)
                 );
-                if (sortOrder === 'asc') {
-                    filteredShifts.reverse();
-                    filteredShifts.sort(function(a,b){
-                        var da=(a.date||'').replace(/\//g,'-'), db=(b.date||'').replace(/\//g,'-');
-                        if (da !== db) return da.localeCompare(db);
-                        return ((a.shift === 'صبح') ? 1 : 2) - ((b.shift === 'صبح') ? 1 : 2);
-                    });
-                } else {
-                    filteredShifts.sort(function(a,b){
-                        var da=(a.date||'').replace(/\//g,'-'), db=(b.date||'').replace(/\//g,'-');
-                        if (da !== db) return db.localeCompare(da);
-                        return ((a.shift === 'صبح') ? 1 : 2) - ((b.shift === 'صبح') ? 1 : 2);
-                    });
-                }
+                pickUI.sort(filteredShifts,sortOrder);
                 if (filteredShifts.length === 0) {
                     div.innerHTML = '<p style="text-align:center; color:#7f8c8d;">هیچ کارکردی در این بازه یافت نشد.</p>'; return;
                 }
@@ -3086,7 +3040,6 @@ function initSalarySettings() {
                     }
                     
                     document.getElementById('manDate').value = toPersianDigits(shift.date);
-                    setTimeout(() => { try { $('#manDate').persianDatepicker('setDate', shift.date); document.getElementById('manDate').value = toPersianDigits(shift.date); } catch(e){} }, 100);
                     document.getElementById('manShift').value = shift.shift;
                     document.getElementById('manMachine').value = shift.machine;
                     document.getElementById('manCounter').value = formatNum(shift.counter);
@@ -3172,7 +3125,7 @@ function initSalarySettings() {
                 }
                 
                 let grouped = {};
-                filtered.forEach(d => {
+                pickUI.sort(filtered).forEach(d => {
                     if (!grouped[d.machine]) grouped[d.machine] = [];
                     grouped[d.machine].push(d);
                 });
@@ -3215,11 +3168,14 @@ function initSalarySettings() {
             const machine = document.getElementById('srchMachine').value;
             const shift = document.getElementById('srchShift').value;
             const sortOrder = document.getElementById('srchSortOrder').value;
+            const dates=pickUI.range('srch',true);if(!dates)return;
             
             const div = document.getElementById('adminSearchResults');
             div.innerHTML = '<p style="text-align:center;">در حال جستجو...</p>';
             
             let url = `http://185.222.163.15:8000/api/admin/search_shifts?sort_order=${sortOrder}`;
+            if (dates.start) url+='&start_date='+encodeURIComponent(dates.start);
+            if (dates.end) url+='&end_date='+encodeURIComponent(dates.end);
             if (design) url += `&design_code=${encodeURIComponent(design)}`;
             if (setNum) url += `&set_number=${encodeURIComponent(setNum)}`;
             if (parts) url += `&parts=${encodeURIComponent(parts)}`;
@@ -3238,7 +3194,7 @@ function initSalarySettings() {
                 
                 div.innerHTML += `<div style="background:#9b59b6; color:white; padding:10px; border-radius:8px; text-align:center; margin-bottom:15px; font-weight:bold;">${toPersianDigits(data.total)} نتیجه یافت شد</div>`;
                 
-                data.shifts.forEach(d => {
+                pickUI.sort(data.shifts,sortOrder).forEach(d => {
                     let statusBadge = d.status === 'pending' ? '<span style="color:#e67e22;">(در انتظار تایید)</span>' : (d.status === 'rejected' ? '<span style="color:#e74c3c;">(رد شده)</span>' : '<span style="color:#2ecc71;">(تایید شده)</span>');
                     
                     if (d.zero_reason) {
@@ -3682,7 +3638,7 @@ const studio=(()=>{
  async function service(){
   showSection('serviceSection');const el=get('serviceBody');el.innerHTML='دریافت گزارش‌ها…';
   try{
-   const res=await request('cycles?history=true'),ms=res.machines;history=res.logs;
+   const res=await request('cycles?history=true'),ms=res.machines;history=pickUI.sort(res.logs.slice().reverse());
    const options=ms.map(m=>'<option value="'+esc(m.machine)+'">'+fa(m.machine)+'</option>').join('');
    el.innerHTML=ms.map(m=>'<article class="cycle '+(due(m)?'due':'')+'">'+pair(fa(m.machine),!m.interval?'یادآور خاموش':due(m)?'موعد سرویس':n(m.interval-m.used)+' سوزن مانده')+
     (m.interval?'<progress max="'+m.interval+'" value="'+Math.min(m.interval,m.used)+'"></progress><small>'+n(m.used)+' از '+n(m.interval)+' سوزن</small>':'')+
@@ -3698,7 +3654,7 @@ const studio=(()=>{
   showSection('ordersSection');const el=get('ordersBody');el.innerHTML='دریافت سفارش‌ها…';
   try{const res=await request('admin/orders');
    el.innerHTML='<details class="panel" '+(!res.items.length?'open':'')+'><summary>＋ سفارش جدید</summary><form onsubmit="studio.order(event)"><label>عنوان یا کد سفارش<input name="title" required maxlength="120"></label><label>تعداد<input name="qty" type="number" min="1" max="10000000" required></label><button type="submit">ثبت سفارش</button></form></details>'+
-   res.items.map(o=>'<form class="card" data-id="'+o.id+'" onsubmit="studio.order(event)"><strong>'+esc(o.title)+' · '+n(o.qty)+' عدد</strong><small> '+fa(o.date)+'</small><div class="card-actions"><select aria-label="وضعیت سفارش" name="state">'+['جدید','در حال دوخت','آماده','تحویل شد'].map(t=>'<option '+(t===o.state?'selected':'')+'>'+t+'</option>').join('')+'</select><button type="submit">ذخیره</button></div></form>').join('')
+   pickUI.sort(res.items).map(o=>'<form class="card" data-id="'+o.id+'" onsubmit="studio.order(event)"><strong>'+esc(o.title)+' · '+n(o.qty)+' عدد</strong><small> '+fa(o.date)+'</small><div class="card-actions"><select aria-label="وضعیت سفارش" name="state">'+['جدید','در حال دوخت','آماده','تحویل شد'].map(t=>'<option '+(t===o.state?'selected':'')+'>'+t+'</option>').join('')+'</select><button type="submit">ذخیره</button></div></form>').join('')
   }catch(e){el.innerHTML='<button onclick="studio.orders()">تلاش دوباره</button>'}
  }
  function order(e){e.preventDefault();const f=e.target,o=Object.fromEntries(new FormData(f));if(f.dataset.id)o.id=Number(f.dataset.id);else o.qty=Number(o.qty);submit(e,'admin/orders',o,orders)}
@@ -3718,7 +3674,157 @@ document.addEventListener('DOMContentLoaded',()=>{
  }
 });
 </script>
-</body>
+<script>const pickUI=(()=>{
+ const get=id=>document.getElementById(id),fa=toPersianDigits;
+ const months='فروردین اردیبهشت خرداد تیر مرداد شهریور مهر آبان آذر دی بهمن اسفند'.split(' ');
+ const titles={machine:'چرخ',manMachine:'چرخ',manShift:'شیفت',zeroReason:'دلیل کارکرد صفر',manZeroReason:'دلیل کارکرد صفر',newRole:'نقش کاربر',newShift:'شیفت',srchParts:'تکه‌ها',reportWeek:'هفته',kind:'نوع سرویس',shift_type:'شیفت',state:'وضعیت سفارش'};
+ const normalize=s=>toEnglishDigits(s).replace(/[٠-٩]/g,v=>'٠١٢٣٤٥٦٧٨٩'.indexOf(v)).replace(/ي/g,'ی').replace(/ك/g,'ک').trim().toLowerCase();
+ const dayMs=86400000, fmt=new Intl.DateTimeFormat('en-US-u-ca-persian-nu-latn',{timeZone:'Asia/Tehran',year:'numeric',month:'2-digit',day:'2-digit'});
+ const pad=i=>String(i).padStart(2,'0'),key=(y,m,d)=>y+'-'+pad(m)+'-'+pad(d);
+ function dateAt(t){
+  const o={};for(const p of fmt.formatToParts(new Date(t)))o[p.type]=Number(p.value);
+  return key(o.year,o.month,o.day)
+ }
+ const firsts=new Map();
+ function first(y){
+  if(!firsts.has(y)){
+   for(let d=18;d<=24;d++){
+    const t=Date.UTC(y+621,2,d,12);
+    if(dateAt(t)===key(y,1,1)){firsts.set(y,t);break}
+   }
+  }
+  if(!firsts.has(y))throw Error('calendar');
+  return firsts.get(y)
+ }
+ function monthInfo(y,m){
+  const t=first(y)+dayMs*((Math.min(m,7)-1)*31+Math.max(m-7,0)*30);
+  return {offset:(new Date(t).getUTCDay()+1)%7,count:m<=6?31:m<=11?30:(first(y+1)-t)/dayMs};
+ }
+ const clean=s=>normalize(s).replace(/\//g,'-').split('-').map(p=>p?pad(p):'').join('-');
+ function range(prefix,optional=false){
+  const start=clean(get(prefix+'StartDate').value),end=clean(get(prefix+'EndDate').value);
+  if(!optional&&(!start||!end)){showToast('تاریخ شروع و پایان را انتخاب کنید','info');return null}
+  if(start&&end&&start>end){showToast('تاریخ شروع باید قبل از پایان یا برابر آن باشد','error');return null}
+  return {start,end}
+ }
+ function sort(list,order='asc'){
+  const shift=r=>(r.shift||r.shift_type)==='شب'?1:0;
+  return list.sort((a,b)=>(order==='desc'?-1:1)*clean(a.date).localeCompare(clean(b.date))||shift(a)-shift(b)||(Number(a.id)||0)-(Number(b.id)||0))
+ }
+ let dialog,body,title,active,returnFocus;
+ function close(){
+  if(!active)return;
+  const back=returnFocus;active=null;
+  if(dialog.open&&dialog.close)dialog.close();else dialog.removeAttribute('open');
+  document.body.classList.remove('pickerOpen');body.replaceChildren();
+  if(back&&back.isConnected)back.focus({preventScroll:true});
+ }
+ function open(field,heading){
+  if(active)close();
+  active=field;returnFocus=field.closest('.pickField')||field;
+  title.textContent=heading;
+  document.body.classList.add('pickerOpen');
+  if(dialog.showModal)dialog.showModal();else dialog.setAttribute('open','');dialog.scrollTop=0;
+  body.scrollTop=0;
+ }
+ function commit(field,value,index){
+  if(field!==active||!field.isConnected||field.disabled){close();return}
+  const prev=field.value;
+  if(index===undefined)field.value=value;else field.selectedIndex=index;
+  close();
+  if(field.value!==prev){
+   field.dispatchEvent(new Event('input',{bubbles:true}));
+   field.dispatchEvent(new Event('change',{bubbles:true}));
+  }
+ }
+ function selectName(el){
+  const id=el.id||el.name||'';
+  return el.getAttribute('aria-label')||titles[id]||(/sort/i.test(id)?'ترتیب نمایش':/month/i.test(id)?'ماه':/year/i.test(id)?'سال':/machine/i.test(id)?'چرخ':/shift/i.test(id)?'شیفت':'انتخاب گزینه')
+ }
+ function options(el){
+  if(el.disabled||active===el)return;
+  open(el,selectName(el));
+  const opts=Array.from(el.options),filter=opts.length>7;
+  body.innerHTML=(filter?'<input class="pickSearch" type="search" placeholder="جستجوی گزینه‌ها" aria-label="جستجوی گزینه‌ها" autocomplete="off">':'')+'<div class="pickList"></div>';
+  const list=body.querySelector('.pickList');
+  function draw(term=''){
+   list.replaceChildren();
+   opts.forEach((opt,i)=>{
+    if(opt.hidden||!normalize(opt.text).includes(normalize(term)))return;
+    const b=document.createElement('button');b.type='button';b.textContent=fa(opt.text);b.disabled=opt.disabled;
+    b.setAttribute('aria-pressed',String(opt.selected));b.onclick=()=>{if(el.options[i]===opt)commit(el,opt.value,i);else close()};list.append(b)
+   });
+   if(!list.childElementCount)list.textContent='گزینه‌ای پیدا نشد';
+  }
+  draw();
+  if(filter){body.querySelector('input').oninput=e=>draw(e.target.value);const sel=list.querySelector('[aria-pressed=true]');if(sel)list.scrollTop=sel.offsetTop-80}
+ }
+ function calendar(el){
+  if(el.disabled||active===el)return;
+  const match=el.id.match(/^(admView|srch|opList)(Start|End)Date$/),heading=match?(match[2]==='Start'?'تاریخ شروع':'تاریخ پایان'):'تاریخ کارکرد';
+  const today=dateAt(Date.now()),selected=clean(el.value),other=match?clean(get(match[1]+(match[2]==='Start'?'End':'Start')+'Date').value):'';
+  let [y,m]=(selected||other||today).split('-').map(Number);
+  if(!(y>=1300&&y<=1500&&m>=1&&m<=12))[y,m]=today.split('-').map(Number);
+  open(el,heading);
+  const choose=v=>commit(el,fa(v));
+  function draw(){
+   const info=monthInfo(y,m);
+   let days='<span></span>'.repeat(info.offset);
+   for(let d=1;d<=info.count;d++){
+    const v=key(y,m,d),between=selected&&other&&((v>selected&&v<other)||(v<selected&&v>other));
+    days+='<button type="button" data-date="'+v+'" aria-label="'+fa(d)+' '+months[m-1]+' '+fa(y)+'" aria-pressed="'+(v===selected)+'" class="'+[v===today?'now':'',v===other?'other':'',between?'inside':'',(info.offset+d)%7===0?'friday':''].join(' ')+'">'+fa(d)+'</button>'
+   }
+   body.innerHTML='<div class="calNav"><button type="button" data-step="-1" aria-label="ماه قبل">❯</button><button type="button" data-jump="1">'+months[m-1]+' '+fa(y)+' ⌄</button><button type="button" data-step="1" aria-label="ماه بعد">❮</button></div>'+
+    '<div class="calGrid">'+'ش ی د س چ پ ج'.split(' ').map(t=>'<small>'+t+'</small>').join('')+days+'</div>'+
+    '<div class="calFoot"><button type="button" data-date="'+today+'">امروز</button>'+(match&&match[1]==='srch'?'<button type="button" data-date="">پاک کردن</button>':'')+(other?'<small>'+(match[2]==='Start'?'پایان':'شروع')+' · '+fa(other)+'</small>':'')+'</div>';
+   body.querySelectorAll('[data-date]').forEach(b=>b.onclick=()=>choose(b.dataset.date));
+   body.querySelectorAll('[data-step]').forEach(b=>b.onclick=()=>{
+    const t=y*12+m-1+Number(b.dataset.step);if(t<1300*12||t>=1501*12)return;y=Math.floor(t/12);m=t%12+1;draw()
+   });
+   body.querySelector('[data-jump]').onclick=jump;
+  }
+  function jump(){
+   body.innerHTML='<div class="calNav"><button type="button" aria-label="سال پیش">❯</button><b>'+fa(y)+'</b><button type="button" aria-label="سال بعد">❮</button></div><div class="pickMonths">'+months.map((t,i)=>'<button type="button" aria-pressed="'+(i+1===m)+'">'+t+'</button>').join('')+'</div>';
+   body.querySelectorAll('.calNav button').forEach((b,i)=>b.onclick=()=>{y=Math.max(1300,Math.min(1500,y+(i?1:-1)));jump()});
+   body.querySelectorAll('.pickMonths button').forEach((b,i)=>b.onclick=()=>{m=i+1;draw()});
+  }
+  draw();
+ }
+ function wrap(el){
+  if(el.closest('.pickField')||!el.isConnected)return;
+  const box=document.createElement('span');box.className='pickField';box.tabIndex=0;box.setAttribute('role','button');box.setAttribute('aria-haspopup','dialog');
+  el.before(box);box.append(el);el.tabIndex=-1;
+  el.setAttribute('aria-hidden','true');
+  el.addEventListener('mousedown',e=>e.preventDefault());
+  const label=()=>box.setAttribute('aria-label',selectName(el)+'، '+(el.selectedOptions[0]?.text||''));
+  label();new MutationObserver(label).observe(el,{childList:true,subtree:true,characterData:true});box.onfocus=label;el.addEventListener('change',label);
+  box.onclick=e=>{e.preventDefault();options(el)};
+  box.onkeydown=e=>{if(['Enter',' ','ArrowDown','ArrowUp'].includes(e.key)){e.preventDefault();options(el)}};
+  el.addEventListener('invalid',e=>{if(!active){e.preventDefault();options(el)}});
+ }
+ function init(){
+  dialog=document.createElement('dialog');dialog.id='fieldPicker';dialog.dir='rtl';dialog.setAttribute('aria-labelledby','pickTitle');
+  dialog.innerHTML='<header><strong id="pickTitle"></strong><button type="button" aria-label="بستن">✕</button></header><div class="pickBody"></div>';
+  document.body.append(dialog);title=get('pickTitle');body=dialog.querySelector('.pickBody');
+  dialog.querySelector('header button').onclick=close;dialog.oncancel=e=>{e.preventDefault();close()};
+  dialog.onclick=e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)close()}};
+  document.querySelectorAll('select').forEach(wrap);
+  new MutationObserver(changes=>{
+   for(const change of changes)for(const node of change.addedNodes){
+    if(node.nodeType!==1||dialog.contains(node))continue;
+    if(node.matches('select'))wrap(node);else node.querySelectorAll('select').forEach(wrap);
+   }
+   if(active&&!active.isConnected)close()
+  }).observe(document.body,{childList:true,subtree:true});
+  document.querySelectorAll('.dateField').forEach(el=>{
+   el.readOnly=true;el.setAttribute('aria-haspopup','dialog');el.setAttribute('autocomplete','off');
+   el.onclick=()=>calendar(el);el.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();calendar(el)}};
+  });
+ }
+ document.addEventListener('DOMContentLoaded',init);
+ return {range,sort,dateAt,monthInfo,clean};
+})();
+</script></body>
 </html>
 
 <!-- Restore Full UI: 1795025426 -->
