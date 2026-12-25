@@ -60,6 +60,51 @@
     </style>
 
     <script>
+window.__returnCtx = window.__returnCtx || null;
+
+window.__captureReturnCtx = function() {
+    // از هر دو فرم فیلتر: adminAllShifts و deleteList
+    var ctx = { source: null, values: {} };
+    var allSec = document.getElementById('adminAllShiftsSection');
+    if (allSec && allSec.classList.contains('active')) {
+        ctx.source = 'adminAllShiftsSection';
+        ['admStartDate','admEndDate','admFilterMachine','admFilterShift','admSortOrder'].forEach(function(id){
+            var el = document.getElementById(id);
+            if (el) ctx.values[id] = el.value;
+        });
+    }
+    var delSec = document.getElementById('adminDeleteSection');
+    if (delSec && delSec.classList.contains('active')) {
+        ctx.source = 'adminDeleteSection';
+        ['delFilterMachine','delFilterShift'].forEach(function(id){
+            var el = document.getElementById(id);
+            if (el) ctx.values[id] = el.value;
+        });
+    }
+    window.__returnCtx = ctx;
+};
+
+window.__goBackToCtx = function() {
+    var ctx = window.__returnCtx;
+    if (!ctx || !ctx.source) { showSection('adminScreen'); return; }
+    // برگرداندن مقادیر فیلترها
+    Object.keys(ctx.values || {}).forEach(function(id){
+        var el = document.getElementById(id);
+        if (el) el.value = ctx.values[id];
+    });
+    // نمایش همان بخش و رفرش لیست
+    showSection(ctx.source);
+    if (ctx.source === 'adminAllShiftsSection') {
+        if (typeof loadAllShifts === 'function') {
+            setTimeout(function(){ try { loadAllShifts(); } catch(e){} }, 100);
+        }
+    } else if (ctx.source === 'adminDeleteSection') {
+        if (typeof loadDeleteList === 'function') {
+            setTimeout(function(){ try { loadDeleteList(); } catch(e){} }, 100);
+        }
+    }
+};
+
         const realFetch = window.fetch.bind(window);
         window.fetch = function(url, options) {
             if (typeof url === 'string' && url.startsWith('/api/')) {
@@ -226,6 +271,15 @@
                     <div style="font-size:12px; color:#7f8c8d; margin-top:5px; margin-right: 25px;">(درخواست ۶۰,۰۰۰ سوزن پاداش - پس از تایید مدیر)</div>
                 </div>
 
+                <div class="zero-checkbox" style="background:#e8f8f5; border-color:#1abc9c; margin-top:10px; flex-direction:column; align-items:flex-start; padding:12px;" id="requestSerigContainer">
+                    <div style="display:flex; align-items:center; width:100%;">
+                        <input type="checkbox" id="requestSerig" style="margin-left:10px; margin-bottom:0; scale:1.5;">
+                        <label for="requestSerig" style="color:#16a085; font-weight:bold; cursor:pointer; margin:0; font-size:16px;">دوخت سریگ</label>
+                    </div>
+                    <div style="font-size:12px; color:#7f8c8d; margin-top:5px; margin-right:25px;">(درخواست ۳۰,۰۰۰ سوزن پاداش - پس از تایید مدیر)</div>
+                </div>
+                <label for="workNote">توضیحات (اختیاری)</label>
+                <textarea id="workNote" rows="3" maxlength="1000" placeholder="توضیحات کارکرد" style="width:100%; box-sizing:border-box; margin-bottom:10px;"></textarea>
                 <label>عکس صفحه دستگاه (دوربین یا گالری)</label>
                 <input type="file" id="photo" accept="image/*" style="border:2px dashed #ccc;">
             </div>
@@ -395,7 +449,7 @@
     </div>
 
     <div class="container" id="adminManualSection" style="max-width: 500px;">
-        <div class="section-header"><h3 id="manFormTitle">📝 ثبت دستی / ویرایش</h3><button class="back-btn" onclick="showSection('adminScreen')">بازگشت</button></div>
+        <div class="section-header"><h3 id="manFormTitle">📝 ثبت دستی / ویرایش</h3><button class="back-btn" onclick="if(window.__returnCtx){window.__goBackToCtx();}else{showSection('adminScreen');}">بازگشت</button></div>
         
         <div id="manLastShiftDisplay" style="margin-bottom: 15px;"></div>
         <div id="manImmediatePrevDisplay" style="margin-bottom: 15px;"></div>
@@ -485,6 +539,15 @@
                     <div style="font-size:12px; color:#7f8c8d; margin-top:5px; margin-right: 25px;">(درخواست ۶۰,۰۰۰ سوزن پاداش - پس از تایید مدیر)</div>
                 </div>
 
+                <div class="zero-checkbox" style="background:#e8f8f5; border-color:#1abc9c; margin-top:10px; flex-direction:column; align-items:flex-start; padding:12px;" id="manRequestSerigContainer">
+                    <div style="display:flex; align-items:center; width:100%;">
+                        <input type="checkbox" id="manRequestSerig" style="margin-left:10px; margin-bottom:0; scale:1.5;">
+                        <label for="manRequestSerig" style="color:#16a085; font-weight:bold; cursor:pointer; margin:0; font-size:16px;">دوخت سریگ</label>
+                    </div>
+                    <div style="font-size:12px; color:#7f8c8d; margin-top:5px; margin-right:25px;">(درخواست ۳۰,۰۰۰ سوزن پاداش - پس از تایید مدیر)</div>
+                </div>
+                <label for="manWorkNote">توضیحات (اختیاری)</label>
+                <textarea id="manWorkNote" rows="3" maxlength="1000" placeholder="توضیحات کارکرد" style="width:100%; box-sizing:border-box; margin-bottom:10px;"></textarea>
                 <label>عکس صفحه دستگاه (دوربین یا گالری)</label>
                 <input type="file" id="manPhoto" accept="image/*" style="border:2px dashed #ccc;">
             </div>
@@ -851,13 +914,16 @@
                 document.getElementById('setNumberWrapper').style.display = 'none';
                 document.getElementById('partsWrapper').style.display = 'none';
                 document.getElementById('bonusContainer').style.display = 'none';
+                document.getElementById('requestSerigContainer').style.display = 'none';
                 document.getElementById('chadorFields').style.display = 'block';
                 document.getElementById('requestBonus').checked = false;
+                document.getElementById('requestSerig').checked = false;
             } else {
                 document.getElementById('designWrapper').style.display = 'block';
                 document.getElementById('setNumberWrapper').style.display = 'block';
                 document.getElementById('partsWrapper').style.display = 'block';
                 document.getElementById('bonusContainer').style.display = 'flex';
+                document.getElementById('requestSerigContainer').style.display = 'flex';
                 document.getElementById('chadorFields').style.display = 'none';
             }
         }
@@ -1070,10 +1136,12 @@
             document.getElementById('set_number').value = '';
             document.querySelectorAll('#parts-container input').forEach(cb => cb.checked = false);
             document.getElementById('photo').value = '';
+            document.getElementById('workNote').value = '';
             document.getElementById('isZeroWork').checked = false;
             document.getElementById('zeroReason').value = 'غیبت';
             document.getElementById('zeroNote').value = '';
             document.getElementById('requestBonus').checked = false;
+                document.getElementById('requestSerig').checked = false;
             document.getElementById('isChadorWork').checked = false;
             document.getElementById('chadorCount').value = '';
             for (let i = 1; i <= 6; i++) document.getElementById('chadorInvoice' + i).value = '';
@@ -1279,7 +1347,20 @@
             try {
                 const res = await fetch(`http://185.222.163.15:8000/api/operator/reports?start_date=${start}&end_date=${end}&machine=${encodeURIComponent(mach)}`, { headers: { 'Authorization': `Bearer ${authToken}` } });
                 const data = await res.json();
-                if (sortOrder === 'asc') data.details.reverse();
+                if (sortOrder === 'asc') {
+                    data.details.reverse();
+                    data.details.sort(function(a,b){
+                        var da=(a.date||'').replace(/\//g,'-'), db=(b.date||'').replace(/\//g,'-');
+                        if (da !== db) return da.localeCompare(db);
+                        return ((a.shift_type === 'صبح') ? 1 : 2) - ((b.shift_type === 'صبح') ? 1 : 2);
+                    });
+                } else {
+                    data.details.sort(function(a,b){
+                        var da=(a.date||'').replace(/\//g,'-'), db=(b.date||'').replace(/\//g,'-');
+                        if (da !== db) return db.localeCompare(da);
+                        return ((a.shift_type === 'صبح') ? 1 : 2) - ((b.shift_type === 'صبح') ? 1 : 2);
+                    });
+                }
                 const div = document.getElementById('opShiftListData'); div.innerHTML = '';
                 if (data.details.length === 0) {
                     div.innerHTML = '<p style="text-align:center; color:#7f8c8d;">هیچ کارکردی در این بازه یافت نشد.</p>'; return;
@@ -1314,6 +1395,8 @@
                                     return `<strong style="font-size:14px; color:${color};">کارکرد: ${formatNum(d.work)} (${label})</strong>`;
                                 })() : '<strong style="font-size:14px; color:#e74c3c;">کارکرد: نامشخص</strong>')}
                                 ${d.jig_bonus > 0 ? `<br><span style="color:#27ae60; font-size:12px;">🎁 پاداش ${formatNum(d.jig_bonus)} بابت شروع ست جدید.</span>` : ''}
+                                ${d.serig_bonus > 0 ? `<br><span style="color:#27ae60;">🎁 پاداش دوخت سریگ: ${formatNum(d.serig_bonus)}</span>` : (d.request_serig_bonus > 0 && d.status !== 'approved' ? '<br>درخواست پاداش سریگ (تایید نشده)' : '')}
+                                ${workNoteHtml(d.work_note)}
                                 ${d.work === null ? `<br><span style="color:#e74c3c; font-size:12px;">⚠️ اخطار: شیفت ${d.shift_type === 'صبح' ? 'شب' : 'صبح'} ثبت/تایید نشده است.</span>` : ''}
                                 ${prevWorkHtml}
                             </div>${editBtn}
@@ -1407,6 +1490,8 @@
                     } else {
                         document.getElementById('isZeroWork').checked = false;
                         document.getElementById('requestBonus').checked = (data.data.request_bonus > 0);
+                        document.getElementById('requestSerig').checked = (data.data.request_serig_bonus > 0);
+                        document.getElementById('workNote').value = data.data.work_note || '';
                         
                         if (document.getElementById('machine').value.includes('چادر')) {
                             document.getElementById('chadorCheckboxContainer').style.display = 'flex';
@@ -1486,6 +1571,8 @@
                     const partsStr = isChador ? "" : Array.from(checkboxes).map(cb => cb.value).join(",");
                     fd.append("parts", partsStr);
                     fd.append("request_bonus", document.getElementById('requestBonus').checked ? 'true' : 'false');
+                    fd.append("request_serig_bonus", document.getElementById('requestSerig').checked ? 'true' : 'false');
+                    fd.append("work_note", document.getElementById('workNote').value.trim());
                     fd.append("is_chador", isChador ? 'true' : 'false');
                     fd.append("chador_count", isChador ? toEnglishDigits(document.getElementById('chadorCount').value) : 0);
                     
@@ -1555,6 +1642,7 @@ if (photoFile) {
                     }
 
                     let bonusHtml = document.getElementById('requestBonus').checked ? `<br><span style="color:#856404; background:#fff3cd; padding:5px; border-radius:5px; display:inline-block; margin-top:10px;">🎁 شما درخواست <strong>ست جدید</strong> را ثبت کرده‌اید. (${formatNum(60000)} سوزن پس از تایید مدیر اضافه می‌شود)</span>` : "";
+                    if (document.getElementById('requestSerig').checked) bonusHtml += `<br><span style="color:#856404;">🎁 درخواست دوخت سریگ (۳۰,۰۰۰ سوزن پس از تایید مدیر)</span>`;
                     let pendingHtml = "";
                     if (pvData.missing_prev_error) {
                         pendingHtml = `<br><span style="color:#e74c3c; background:#f8d7da; padding:5px; border-radius:5px; display:inline-block; margin-top:10px;">⚠️ اخطار: شیفت قبلی شما ثبت نشده است. کارکرد شما نامشخص خواهد بود اما رکورد ثبت می‌شود.</span>`;
@@ -1592,7 +1680,7 @@ if (photoFile) {
                             ${warningHtml}
                         `;
                     }
-                    document.getElementById('previewContent').innerHTML = detailsHtml;
+                    document.getElementById('previewContent').innerHTML = detailsHtml + workNoteHtml(document.getElementById('workNote').value.trim());
                     
                     shiftToSubmit = { fd, url: editingShiftId ? `http://185.222.163.15:8000/api/operator/edit_shift/${editingShiftId}` : '/api/submit_shift', method: editingShiftId ? 'PUT' : 'POST' };
                     document.getElementById('previewModal').style.display = 'flex';
@@ -1647,10 +1735,21 @@ if (photoFile) {
             checkAdminNotifications();
         }
 
-        function approveShift(id) {
+        function escapeWorkNote(value) {
+            return String(value || '').replace(/[&<>"']/g, ch => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[ch]));
+        }
+        function workNoteHtml(value) {
+            return value ? '<br><strong>توضیحات:</strong> <span style="white-space:pre-wrap;overflow-wrap:anywhere;">'+escapeWorkNote(value)+'</span>' : '';
+        }
+        async function approveShift(id) {
             const cb = document.getElementById(`bonus_${id}`);
             const apply = cb ? cb.checked : false;
-            fetch(`http://185.222.163.15:8000/api/admin/approve_shift/${id}?apply_bonus=${apply}`, {method:'POST', headers:{'Authorization':'Bearer ' + authToken}}).then(() => loadPendingShifts());
+            const serig = document.getElementById(`serig_${id}`);
+            try {
+                const res = await fetch(`http://185.222.163.15:8000/api/admin/approve_shift/${id}?apply_bonus=${apply}&apply_serig_bonus=${!!(serig && serig.checked)}`, {method:'POST', headers:{'Authorization':'Bearer ' + authToken}});
+                if (!res.ok) { const d=await res.json().catch(()=>({})); showToast("❌ "+parseError(d.detail), "error"); return; }
+                loadPendingShifts();
+            } catch(e) { showToast("❌ خطای شبکه", "error"); }
         }
 
         async function loadPendingShifts() {
@@ -1687,6 +1786,12 @@ if (photoFile) {
                 });
 
                 const sortOrder = document.getElementById('admSortOrder').value;
+                filteredShifts.sort(function(a,b){
+                    var da=(a.date||'').toString().replace(/[۰-۹]/g,function(x){return '۰۱۲۳۴۵۶۷۸۹'.indexOf(x);}).replace(/\//g,'-');
+                    var db=(b.date||'').toString().replace(/[۰-۹]/g,function(x){return '۰۱۲۳۴۵۶۷۸۹'.indexOf(x);}).replace(/\//g,'-');
+                    if (da !== db) return sortOrder === 'asc' ? da.localeCompare(db) : db.localeCompare(da);
+                    return ((a.shift === 'صبح') ? 1 : 2) - ((b.shift === 'صبح') ? 1 : 2);
+                });
                 const cleanD = (d) => d.toString().replace(/[۰-۹]/g, x => '۰۱۲۳۴۵۶۷۸۹'.indexOf(x)).replace(/\//g, '-');
                 filteredShifts.sort((a, b) => {
                     let dateA = cleanD(a.date); let dateB = cleanD(b.date);
@@ -1719,6 +1824,9 @@ if (photoFile) {
                         if (s.potential_bonus > 0) {
                             bonusHtml = `<div style="margin-top:10px; background:#fff3cd; padding:10px; border-radius:5px; border:1px solid #ffeeba;"><label style="display:flex; align-items:center; cursor:pointer; margin:0; color:#856404;"><input type="checkbox" id="bonus_${s.id}" checked style="width:20px; height:20px; margin-left:10px; margin-bottom:0;">اعمال پاداش (تایید ست جدید)</label></div>`;
                         }
+                        if (s.potential_serig_bonus > 0) {
+                            bonusHtml += `<div style="margin-top:10px;background:#fff3cd;padding:10px;border-radius:5px;border:1px solid #ffeeba;"><label style="display:flex;align-items:center;cursor:pointer;color:#856404;"><input type="checkbox" id="serig_${s.id}" checked style="width:20px;height:20px;margin-left:10px;">تایید پاداش دوخت سریگ (۳۰,۰۰۰ سوزن)</label></div>`;
+                        }
                         let workHtml = s.is_chador ? `<br>کارکرد: <strong style="color:#2980b9;">🧵 دوخت چادر: ${toPersianDigits(s.chador_count)} عدد</strong>` : 
                             (s.work !== null ? `<br>کارکرد: <strong style="color:#2ecc71;">${formatNum(s.work)}</strong>` : '<br>کارکرد: <strong style="color:#e74c3c;">نامشخص</strong>');
                         let imgHtml = "";
@@ -1726,7 +1834,7 @@ if (photoFile) {
                             const photoSrc = s.photo.startsWith('http') ? s.photo : 'http://185.222.163.15:8000/' + s.photo;
                             imgHtml = `<img class="card-img" src="${photoSrc}" onclick="showImageZoom('${photoSrc}')" style="cursor:pointer; max-height:200px; object-fit:contain; width:100%; border-radius:8px; margin-bottom:10px; background:#000;">`;
                         }
-                        content = `${imgHtml}<div style="font-size:14px; line-height: 1.6;">چرخ: <strong>${toPersianDigits(s.machine)}</strong> | شمارنده: ${formatNum(s.counter)}<br>طرح: ${toPersianDigits(s.design)} | ست: ${toPersianDigits(s.set_num)}<br>تکه‌ها: <strong>${s.parts || 'ثبت نشده'}</strong>${workHtml}</div>${prevHtml}${bonusHtml}`;
+                        content = `${imgHtml}<div style="font-size:14px; line-height: 1.6;">چرخ: <strong>${toPersianDigits(s.machine)}</strong> | شمارنده: ${formatNum(s.counter)}<br>طرح: ${toPersianDigits(s.design)} | ست: ${toPersianDigits(s.set_num)}<br>تکه‌ها: <strong>${s.parts || 'ثبت نشده'}</strong>${workHtml}${workNoteHtml(s.work_note)}</div>${prevHtml}${bonusHtml}`;
                     }
                     div.innerHTML += `<div class="card"><div class="card-header"><strong>${s.op_name}</strong><span>${formatDate(s.date)} | ${s.shift}</span></div>${content}<div class="card-actions"><button style="background:#2ecc71;" onclick="approveShift(${s.id})">✅ تایید</button><button style="background:#e74c3c;" onclick="fetch('/api/admin/reject_shift/${s.id}',{method:'POST',headers:{'Authorization':'Bearer ' + authToken}}).then(()=>loadPendingShifts())">❌ رد</button></div></div>`;
                 });
@@ -1750,7 +1858,9 @@ if (photoFile) {
                 document.getElementById('modalPhoto').onclick = function() { showImageZoom(this.src); };
                 const missingShift = d.shift_type === 'صبح' ? 'شب' : 'صبح';
                 const workDisplay = d.work !== null ? formatNum(d.work) : `<span style="color:#e74c3c;">نامشخص (شیفت ${missingShift} ثبت نشده)</span>`;
-                const bonusDisplay = d.jig_bonus > 0 ? `<br><strong style="color:#27ae60;">🎁 پاداش شروع ست جدید:</strong> ${formatNum(d.jig_bonus)}` : '';
+                let bonusDisplay = d.jig_bonus > 0 ? `<br><strong style="color:#27ae60;">🎁 پاداش شروع ست جدید:</strong> ${formatNum(d.jig_bonus)}` : '';
+                if(d.serig_bonus > 0) bonusDisplay += `<br>🎁 پاداش دوخت سریگ: ${formatNum(d.serig_bonus)}`;
+                bonusDisplay += workNoteHtml(d.work_note);
                 document.getElementById('modalDetails').innerHTML = `<strong>تاریخ:</strong> ${formatDate(d.date)} (${d.day_name}) | ${d.shift_type}<br><strong>چرخ:</strong> ${toPersianDigits(d.machine)}<br><strong>کارکرد:</strong> ${workDisplay}${bonusDisplay}<br><strong>شمارنده:</strong> ${formatNum(d.counter)}<br><strong>طرح/ست:</strong> ${toPersianDigits(d.design_code)} / ${toPersianDigits(d.set_number)}<br><strong>تکه‌ها:</strong> ${d.parts || 'ثبت نشده'}`;
             }
             document.getElementById('detailModal').style.display = 'flex';
@@ -1901,13 +2011,16 @@ if (photoFile) {
                 document.getElementById('manSetNumberWrapper').style.display = 'none';
                 document.getElementById('manPartsWrapper').style.display = 'none';
                 document.getElementById('manBonusContainer').style.display = 'none';
+                document.getElementById('manRequestSerigContainer').style.display = 'none';
                 document.getElementById('manChadorFields').style.display = 'block';
                 document.getElementById('manRequestBonus').checked = false;
+                document.getElementById('manRequestSerig').checked = false;
             } else {
                 document.getElementById('manDesignWrapper').style.display = 'block';
                 document.getElementById('manSetNumberWrapper').style.display = 'block';
                 document.getElementById('manPartsWrapper').style.display = 'block';
                 document.getElementById('manBonusContainer').style.display = 'flex';
+                document.getElementById('manRequestSerigContainer').style.display = 'flex';
                 document.getElementById('manChadorFields').style.display = 'none';
             }
         }
@@ -1982,6 +2095,8 @@ if (photoFile) {
             fd.append("zero_reason", zeroReason || "");
             fd.append("zero_note", zeroNote || "");
             fd.append("request_bonus", document.getElementById('manRequestBonus').checked ? 'true' : 'false');
+                    fd.append("request_serig_bonus", document.getElementById('manRequestSerig').checked ? 'true' : 'false');
+                    fd.append("work_note", document.getElementById('manWorkNote').value.trim());
             const isRepair = document.getElementById('manIsRepairWork').checked;
             let repairData = [];
             if (isRepair) {
@@ -1993,25 +2108,6 @@ if (photoFile) {
             }
             fd.append("is_repair", isRepair ? 'true' : 'false');
             fd.append("repair_data", JSON.stringify(repairData));
-            fd.append("is_chador", document.getElementById('manIsChadorWork').checked ? 'true' : 'false');
-            fd.append("chador_count", document.getElementById('manIsChadorWork').checked ? toEnglishDigits(document.getElementById('manChadorCount').value) : 0);
-            fd.append("chador_invoice", document.getElementById('manIsChadorWork').checked ? toEnglishDigits(document.getElementById('manChadorInvoice').value) : "");
-            
-            fd.append("is_chador", document.getElementById('manIsChadorWork').checked ? 'true' : 'false');
-            fd.append("chador_count", document.getElementById('manIsChadorWork').checked ? toEnglishDigits(document.getElementById('manChadorCount').value) : 0);
-            fd.append("chador_invoice", document.getElementById('manIsChadorWork').checked ? toEnglishDigits(document.getElementById('manChadorInvoice').value) : "");
-            
-            fd.append("is_chador", document.getElementById('manIsChadorWork').checked ? 'true' : 'false');
-            fd.append("chador_count", document.getElementById('manIsChadorWork').checked ? toEnglishDigits(document.getElementById('manChadorCount').value) : 0);
-            fd.append("chador_invoice", document.getElementById('manIsChadorWork').checked ? toEnglishDigits(document.getElementById('manChadorInvoice').value) : "");
-            
-            fd.append("is_chador", document.getElementById('manIsChadorWork').checked ? 'true' : 'false');
-            fd.append("chador_count", document.getElementById('manIsChadorWork').checked ? toEnglishDigits(document.getElementById('manChadorCount').value) : 0);
-            fd.append("chador_invoice", document.getElementById('manIsChadorWork').checked ? toEnglishDigits(document.getElementById('manChadorInvoice').value) : "");
-            
-            fd.append("is_chador", document.getElementById('manIsChadorWork').checked ? 'true' : 'false');
-            fd.append("chador_count", document.getElementById('manIsChadorWork').checked ? toEnglishDigits(document.getElementById('manChadorCount').value) : 0);
-            fd.append("chador_invoice", document.getElementById('manIsChadorWork').checked ? toEnglishDigits(document.getElementById('manChadorInvoice').value) : "");
             
             
             const photoFile = document.getElementById('manPhoto').files[0];
@@ -2032,7 +2128,7 @@ if (photoFile) {
             
             try {
                 const res = await fetch(url, { method, headers: { 'Authorization': `Bearer ${authToken}` }, body: fd });
-                if(res.ok) { showToast("✅ ثبت شد", 'success'); editingAdminShiftId = null; window.currentEditingOpId = null; window.currentEditingOpName = null; showSection('adminScreen'); }
+                if(res.ok) { showToast("✅ ثبت شد", 'success'); editingAdminShiftId = null; window.currentEditingOpId = null; window.currentEditingOpName = null; if (window.__returnCtx) { window.__goBackToCtx(); } else { showSection('adminScreen'); } }
                 else { const d = await res.json(); showToast("❌ خطا: " + parseError(d.detail), "error"); }
             } catch(e) { showToast("❌ خطای شبکه.", 'error'); }
         });
@@ -2836,7 +2932,20 @@ function initSalarySettings() {
                     (mach === 'all' || d.machine === mach) && 
                     (shiftFilter === 'all' || d.shift === shiftFilter)
                 );
-                if (sortOrder === 'asc') filteredShifts.reverse();
+                if (sortOrder === 'asc') {
+                    filteredShifts.reverse();
+                    filteredShifts.sort(function(a,b){
+                        var da=(a.date||'').replace(/\//g,'-'), db=(b.date||'').replace(/\//g,'-');
+                        if (da !== db) return da.localeCompare(db);
+                        return ((a.shift === 'صبح') ? 1 : 2) - ((b.shift === 'صبح') ? 1 : 2);
+                    });
+                } else {
+                    filteredShifts.sort(function(a,b){
+                        var da=(a.date||'').replace(/\//g,'-'), db=(b.date||'').replace(/\//g,'-');
+                        if (da !== db) return db.localeCompare(da);
+                        return ((a.shift === 'صبح') ? 1 : 2) - ((b.shift === 'صبح') ? 1 : 2);
+                    });
+                }
                 if (filteredShifts.length === 0) {
                     div.innerHTML = '<p style="text-align:center; color:#7f8c8d;">هیچ کارکردی در این بازه یافت نشد.</p>'; return;
                 }
@@ -2855,7 +2964,7 @@ function initSalarySettings() {
                             <div class="card-header"><strong>${formatDate(d.date)} (${d.day_name}) | ${d.shift} | ${d.op_name}</strong> ${statusBadge}</div>
                             <div style="color:#e74c3c; font-size:14px; margin-bottom:10px;">⚠️ کارکرد صفر: ${d.zero_reason}</div>
                             <div class="card-actions">
-                                <button style="background:#f39c12;" onclick="editAdminShift(${d.id})">✏️ ویرایش</button>
+                                <button style="background:#f39c12;" onclick="window.__captureReturnCtx(); editAdminShift(${d.id})">✏️ ویرایش</button>
                                 <button style="background:#e74c3c;" onclick="deleteAdminShift(${d.id})">🗑 حذف</button>
                             </div>
                         </div>`;
@@ -2869,9 +2978,11 @@ function initSalarySettings() {
                                 شمارنده: ${formatNum(d.counter)}<br>طرح: ${toPersianDigits(d.design)} | ست: ${toPersianDigits(d.set_num)}<br>تکه‌ها: ${d.parts || 'ثبت نشده'}<br>
                                 ${d.is_chador ? `<strong style="font-size:14px; color:#2980b9;">🧵 دوخت چادر: ${toPersianDigits(d.chador_count)} عدد</strong>` : 
                                 (d.work !== null ? `<strong style="font-size:14px; color:#2ecc71;">کارکرد: ${formatNum(d.work)}</strong>` : '<strong style="font-size:14px; color:#e74c3c;">کارکرد: نامشخص</strong>')}
+                                ${d.serig_bonus > 0 ? `<br>🎁 پاداش دوخت سریگ: ${formatNum(d.serig_bonus)}` : ''}
+                                ${workNoteHtml(d.work_note)}
                             </div>
                             <div class="card-actions">
-                                <button style="background:#f39c12;" onclick="editAdminShift(${d.id})">✏️ ویرایش</button>
+                                <button style="background:#f39c12;" onclick="window.__captureReturnCtx(); editAdminShift(${d.id})">✏️ ویرایش</button>
                                 <button style="background:#e74c3c;" onclick="deleteAdminShift(${d.id})">🗑 حذف</button>
                             </div>
                         </div>`;
@@ -2883,6 +2994,7 @@ function initSalarySettings() {
         }
 
         async function editAdminShift(id) {
+            window.__captureReturnCtx();
             editingAdminShiftId = id;
             window.currentEditingOpId = null;
             window.currentEditingOpName = null;
@@ -2910,6 +3022,9 @@ function initSalarySettings() {
                     document.getElementById('manShift').value = shift.shift;
                     document.getElementById('manMachine').value = shift.machine;
                     document.getElementById('manCounter').value = formatNum(shift.counter);
+                    document.getElementById('manRequestBonus').checked = shift.jig_bonus > 0;
+                    document.getElementById('manRequestSerig').checked = shift.request_serig_bonus > 0;
+                    document.getElementById('manWorkNote').value = shift.work_note || '';
                     
                     if (shift.is_chador) {
                         document.getElementById('manChadorCheckboxContainer').style.display = 'flex';
@@ -3328,7 +3443,7 @@ function initSalarySettings() {
     <script>
         function toggleRepairMode() {
             const isRepair = document.getElementById('isRepairWork').checked;
-            const wrappers = ['designWrapper', 'setNumberWrapper', 'partsWrapper', 'bonusContainer'];
+            const wrappers = ['designWrapper', 'setNumberWrapper', 'partsWrapper', 'bonusContainer', 'requestSerigContainer'];
             
             if (isRepair) {
                 wrappers.forEach(id => { const el = document.getElementById(id); if(el) el.style.display = 'none'; });
@@ -3337,16 +3452,19 @@ function initSalarySettings() {
                 if(chk && chk.checked) { chk.checked = false; toggleChadorMode(); }
                 const bns = document.getElementById('requestBonus');
                 if(bns) bns.checked = false;
+                document.getElementById('requestSerig').checked = false;
+                document.getElementById('requestSerigContainer').style.display = 'none';
             } else {
                 wrappers.forEach(id => { const el = document.getElementById(id); if(el) el.style.display = 'block'; });
                 if(document.getElementById('bonusContainer')) document.getElementById('bonusContainer').style.display = 'flex';
+                document.getElementById('requestSerigContainer').style.display = 'flex';
                 document.getElementById('repairFields').style.display = 'none';
             }
         }
 
         function toggleManRepairMode() {
             const isRepair = document.getElementById('manIsRepairWork').checked;
-            const wrappers = ['manDesignWrapper', 'manSetNumberWrapper', 'manPartsWrapper', 'manBonusContainer'];
+            const wrappers = ['manDesignWrapper', 'manSetNumberWrapper', 'manPartsWrapper', 'manBonusContainer', 'manRequestSerigContainer'];
             
             if (isRepair) {
                 wrappers.forEach(id => { const el = document.getElementById(id); if(el) el.style.display = 'none'; });
@@ -3355,9 +3473,12 @@ function initSalarySettings() {
                 if(chk && chk.checked) { chk.checked = false; toggleManChadorMode(); }
                 const bns = document.getElementById('manRequestBonus');
                 if(bns) bns.checked = false;
+                document.getElementById('manRequestSerig').checked = false;
+                document.getElementById('manRequestSerigContainer').style.display = 'none';
             } else {
                 wrappers.forEach(id => { const el = document.getElementById(id); if(el) el.style.display = 'block'; });
                 if(document.getElementById('manBonusContainer')) document.getElementById('manBonusContainer').style.display = 'flex';
+                document.getElementById('manRequestSerigContainer').style.display = 'flex';
                 document.getElementById('manRepairFields').style.display = 'none';
             }
         }
@@ -3434,3 +3555,4 @@ function initSalarySettings() {
 
 <!-- Operator Reports & Pass Move Fix: 1795975833 -->
  
+
