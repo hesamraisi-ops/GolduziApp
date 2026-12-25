@@ -2,8 +2,8 @@
 <html lang="fa" dir="rtl">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <meta name="theme-color" content="#2c3e50">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#075b55">
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
     <link rel="manifest" href="/static/manifest.json">
     <script src="https://cdn.jsdelivr.net/npm/jquery@3.6.0/dist/jquery.min.js"></script>
@@ -198,63 +198,96 @@ button:active{transform:translateY(1px)}button:focus-visible,summary:focus-visib
 @media(min-width:720px){.hub .columns{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}.hub .grid.four{grid-template-columns:repeat(4,1fr)}.hub .hero{padding:24px}.hub .hero .big{font-size:37px}}
 @media(max-width:365px){.hub .grid button{font-size:12px;padding:8px;gap:5px}.hub .hero{padding:15px}.hub .hero .big{font-size:27px}.hub .bar b{font-size:15px}.hub .plot button{font-size:10px}}
 </style>
-<style>.hub .progress{margin:14px 0;font-size:13px;line-height:1.9;overflow-wrap:anywhere}
-.hub .progress .pair{flex-wrap:wrap;gap:2px 8px;margin:4px 0}
-.hub .progress .box{margin-top:9px;padding:13px 15px}
-.hub .progress summary{font-size:14px;line-height:2.2}
-.hub .pace{padding:10px 0}
-.hub .pace+.pace,.hub .wage{border-top:1px solid var(--line);padding-top:10px;margin-top:5px}
-.hub .pace strong{font-size:15px}
-.hub .delta{background:#dcf7e9;color:#05653f;padding:3px 9px;border-radius:20px;font-size:12px}
-.hub .lag,.hub .alarm{color:#9c2337;background:#fff0f1}
-.hub .alarm{padding:9px 13px;border-radius:13px;margin:6px 0;font-weight:bold}
-.hub .alarm small{font-weight:400}
-.hub .rails{direction:rtl;position:relative;margin:10px 0;background:linear-gradient(#eaf0f1 0 40%,transparent 40% 60%,#eaf0f1 60%);border-radius:5px}
-.hub .rails i{display:block;border-radius:6px;height:8px;background:#007567}
-.hub .rails i+i{margin-top:4px}
-.hub .rails s{position:absolute;top:-3px;height:26px;border-right:2px solid #163f46}
-.hub .ticks{display:flex;justify-content:space-between;gap:2px;color:var(--muted);font-size:11px}
-.hub .ticks b{display:block;font-size:clamp(12px,3.5vw,15px);color:var(--ink);direction:ltr}
-.hub .ticks span:last-child{text-align:left}
-.hub .progress .range{margin:10px 0 0}.hub .progress .range button{flex:1}
-.hub .progress form{margin-top:15px}.hub .progress form :is(input,select,textarea){display:block;width:100%;padding:10px;background:#f6f9fa;color:var(--ink);border:1px solid var(--line);border-radius:12px;font:inherit;margin:4px 0 12px}
-.hub .progress form button{margin-top:12px}
-.hub .serviceLog{max-height:380px;overflow:auto}
-@media(min-width:750px){.hub #adminProgress .subtracks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 22px}.hub #adminProgress .subtracks .range{grid-column:1/-1}}
+<style>body{background:#f1f6f5;color:#183839;line-height:1.8;padding:16px 12px 44px}
+.container,.container *,.modal-content{box-sizing:border-box}
+.container:not(.hub){background:#fff;border:1px solid #dce8e5;border-radius:23px;padding:18px;box-shadow:0 8px 32px #193c3c08;font-size:14px;overflow-wrap:anywhere}
+.container:not(.hub) :is(input:not([type=checkbox]):not([type=radio]),select,textarea),.hub .head select{min-width:0;max-width:100%;min-height:46px;border:1px solid #cededb!important;border-radius:12px!important;background-color:#f7faf9!important;color:#173d40!important;font:inherit;padding:10px!important;line-height:1.6}
+.container input[type=checkbox]{accent-color:#007466;flex-shrink:0}
+.container label{color:#395657;font-size:13px;font-weight:600}
+.container:not(.hub) button,.modal-content button{min-height:44px;line-height:1.6;font-size:14px;font-weight:650;border-radius:12px!important;background:#006e63!important;color:white!important;padding:10px 12px;box-shadow:none}
+.container button:disabled{opacity:.55}
+.container:not(.hub) :is(.back-btn,.today-btn,button[onclick*="edit"],button[onclick*="Edit"],button[onclick*="changePassword"]){background:#e6f3ef!important;color:#075c56!important}
+.container:not(.hub) :is(button[onclick*="reject"],button[onclick*="delete"],button[onclick*="Delete"]),.modal-content .close-modal{background:#fce8e8!important;color:#992639!important}
+.section-header{position:sticky;top:0;background:#fff;z-index:5;padding:10px 0 13px;margin:0 0 16px;border-bottom:1px solid #e0ece9;gap:8px}
+.section-header .back-btn{flex:none}.section-header h3{font-size:17px;color:#143c3c;border-right:4px solid #18a18a;padding-right:10px}
+.container .card,.container .panel,.cycle,.container .filters,.modal-content{padding:15px!important;border:1px solid #dbe8e5!important;background:#fff!important;border-radius:17px!important;margin:12px 0;box-shadow:0 3px 10px #0b423607}
+.container .filters,.container .zero-checkbox{background:#f1f7f6!important;border-color:#d9e9e4!important;border-radius:14px}
+.container .filters div,.container .card-actions>*{min-width:0}
+.container .filters label{color:#436564!important;font-size:12px!important}
+.container .filters>div[style*="flex"]{flex-wrap:wrap}
+.container .filters>div[style*="flex"]>div{flex:1 1 110px!important}
+.container .card-header{color:#0c5852;flex-wrap:wrap;align-items:center;font-size:13px;gap:6px;background:#eef8f5!important;border:0;padding:9px 10px;border-radius:11px!important;line-height:1.85}
+.card-header strong{font-size:14px}.card-img{background:#f3f7f6;max-height:185px;border-radius:12px}
+.card-actions{gap:8px;align-items:center;flex-wrap:wrap}.card-actions>*{flex:1 1 80px;margin:0}
+.container .card p{margin:5px 0}.container .shift-extra{border-radius:11px}
+.container .panel summary,.advanced summary{cursor:pointer;color:#0c5b53;font-weight:700;font-size:15px}
+.panel summary small{display:block;color:#567271;font-size:12px;font-weight:400;margin-right:17px}
+.panel[open] summary{margin-bottom:12px}.advanced{padding:10px;background:#f3f8f7;margin:10px 0;border-radius:12px}
+.panel button,.container button[type=submit]{margin:10px 0 0}
+.container .tabs{padding:4px;background:#edf4f3;border:0;border-radius:14px;gap:4px}.container .tab{padding:9px;flex:1;text-align:center;font-size:13px;border:none;margin:0}.container .tab.active{background:white;color:#006f60;border-radius:11px;box-shadow:0 2px 6px #173d4012}
+:is(#monthlyReportContent,#weeklyReportContent,#analysisData,#monthlyFinancialsList) :is(div[style*="border-radius"],.report-item){border-radius:14px!important;overflow-wrap:anywhere}
+:is(#monthlyReportContent,#weeklyReportContent,#analysisData) div[style*="justify-content"]{flex-wrap:wrap;gap:4px}
+:is(#monthlyReportContent,#weeklyReportContent) div[style*="border: 1px"]{background:#f7fbfa!important;border-color:#dfebe7!important;color:#173d40}
+:is(#monthlyReportContent,#weeklyReportContent,#analysisData,#adminSalarySection) :is(h3,h4){color:#115952!important;font-size:16px}
+.container .status-good{background:#0c7566}.container .status-low{background:#9e4e4b}.container .status-high{background:#315d79}
+.container .parts-container label{background:#f4f8f7}.container .parts-container label:has(input:checked){background:#d7f4e9}
+#loginScreen{max-width:400px;padding:0 22px 20px;overflow:hidden;margin:6vh auto 0}
+#loginScreen .brand{margin:0 -22px 22px;padding:30px 22px 24px;position:relative;isolation:isolate;text-align:center;color:#fff;background:linear-gradient(130deg,#064c50,#007968);overflow:hidden}
+.brand svg{display:block;margin:auto;width:66px;height:66px}.brand h1{font-size:24px;margin:10px 0 0}.brand small{color:#d2f8f1}
+.brand:before,.brand:after{content:"";position:absolute;border-radius:42%;width:285px;height:235px;transform:rotate(40deg);background:repeating-radial-gradient(ellipse,#ffffff33 0 1px,transparent 1px 8px);z-index:-1}
+.brand:before{left:-180px;bottom:-45px}.brand:after{right:-180px;top:-70px}
+#loginScreen .loginBtn{min-height:51px;font-size:16px;width:100%;margin:6px 0}
+#loginScreen footer{font-size:11px;text-align:center;color:#577474;margin-top:10px}
+#loginScreen input{text-align:right;margin-top:5px}
+.hub button.serviceBtn,.hub button.ordersBtn{margin-top:10px;color:var(--sea)}
+.hub button.serviceBtn span{font-size:12px;color:#985819}
+.hub .head select{width:auto;max-width:53%;margin:0!important;font-size:13px;min-height:40px;padding:6px 9px!important;background:white!important}
+.hub .progress{margin:12px 0;font-size:13px}
+.hub .thread{padding:9px 0 4px}.hub .thread .pair{flex-wrap:wrap;gap:3px}
+.hub .thread .pair b{font-size:15px}.hub .thread small{font-size:11px;font-weight:400}
+.hub .spool{position:relative;background:#ebf1f1;height:10px;border-radius:10px;margin:6px 0 2px}
+.spool i{position:absolute;background:#96d9c1;right:0;height:100%;border-radius:inherit}.spool i+i{background:#006857}
+.spool em{position:absolute;top:-2px;width:2px;height:14px;background:#183f41;box-shadow:0 0 0 1px white;border-radius:2px}
+.hub .tracks .range{margin:8px 0 0}.hub .tracks .range button{font-size:12px}
+.hub .outlook .pair,.cycle .pair{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;margin:7px 0}
+.hub .compareRow{border-top:1px solid var(--line);padding:10px 0}
+.hub .counts table{width:100%;text-align:right;border-collapse:collapse}.counts td,.counts th{padding:8px 3px;border-bottom:1px solid #e5eeeb}
+.hub .hero .pair{align-items:center;flex-wrap:wrap;margin-top:7px;padding-top:8px;font-size:14px}
+.hub .hero .pair span{font-size:12px;color:#ebfff9}.hub .hero .pair b{font-size:16px}
+.cycle progress{display:block;width:100%;height:9px;accent-color:#097764;margin:8px 0}
+.cycle.due{background:#fffaed!important;color:#844a03}.cycle.due progress{accent-color:#bd751d}
+.memo{white-space:pre-wrap}.cycle small{display:block;color:#486464}
+.container .resultCount{display:block;color:#43645f;font-size:13px;margin:14px 0}
+@media(min-width:740px){#pendingList,#adminViewShiftsList,#adminSearchResults,#opShiftListData,#serviceHistory{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}.hub #adminProgress .tracks{display:grid;grid-template-columns:1fr 1fr;column-gap:22px}.hub .tracks .range{grid-column:1/-1}}
+@media(max-width:480px){.container:not(.hub):not(#loginScreen){padding:13px}.container .card{padding:11px!important}.container .dates{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px!important}.dates button{grid-column:1/-1;width:100%!important}.dates input{margin:0}.container .filters{padding:10px!important}}
+#adminSalarySection .card>div[style*="border:1px"]{border:1px solid #d3e5df!important;border-radius:15px!important;background:#f4faf8!important}
+#adminSalarySection .card>div>div[style*="flex"]>div{min-width:0}
+#adminSalarySection input[id^=min]{font-size:15px!important;text-align:center!important;letter-spacing:0}
+@media(max-width:550px){#adminSalarySection .card>div>div[style*="flex"]{display:grid!important;grid-template-columns:1fr 1fr}#adminSalarySection .card>div>div[style*="flex"]>div:last-child{grid-column:1/-1}#adminSalarySection input[id^=min]{margin:3px 0}}
+.container:not(.hub) .filters select{font-size:14px!important}
+.container .card button[onclick*="reject"]{background:#ffedf0!important;color:#a0273d!important}
+.container .card button[onclick*="approve"]{background:#006e63!important;color:white!important}
+.hub .thread .pair strong{font-size:14px}
+#operatorDashboard .tracks{border-top:1px solid var(--line);margin-top:7px}
+#operatorDashboard .tracks .thread{padding:6px 0 1px}
+#operatorDashboard .thread small{line-height:1.5}
 </style></head>
 <body>
 
     
 
 
-    <div id="appSplash" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 99999; background-image: url('/static/main_high.jpg'); background-size: cover; background-position: center; display: flex; flex-direction: column; justify-content: flex-end; align-items: center;">
-        <button onclick="document.getElementById('appSplash').style.display='none';" style="background: linear-gradient(90deg, #7b2cbf, #5a189a); color: white; border: none; border-radius: 12px; padding: 15px 50px; font-size: 18px; font-weight: bold; width: 80%; max-width: 300px; box-shadow: 0 5px 15px rgba(103, 58, 183, 0.4); cursor: pointer; font-family: 'Vazirmatn', sans-serif; margin-bottom: 22%; z-index: 100000;">شروع کنید</button>
-    </div>
-
-
-    <div class="container active" id="loginScreen" style="max-width: 400px;">
-        
-        <div style="text-align: center; margin-bottom: 25px;">
-            <h3 style="color: #4a148c; font-size: 15px; margin-bottom: 8px; font-weight: bold;">سامانه مدیریت و محاسبه کارکرد سوزن‌های گلدوزی</h3>
-            <p style="color: #666; font-size: 12px; line-height: 1.6;">ثبت کارکرد، محاسبه تولید و گزارش عملکرد شیفت‌های ماه روچ استایل</p>
-        </div>
-
-        <input type="tel" id="phone" autocomplete="username" placeholder="شماره موبایل">
-        <input type="password" id="password" autocomplete="current-password" placeholder="رمز عبور">
-        <button onclick="doLogin()">ورود</button>
-        <div id="loginStatus" style="color: red; text-align:center;"></div>
-        <div style="text-align: center; margin-top: 25px; color: #888; font-size: 12px;">
-            <p style="margin-bottom: 5px; font-weight: bold; color: #673ab7;">دقت در ثبت، نظم در تولید</p>
-            <p style="margin-bottom: 10px; font-size: 10px; letter-spacing: 1px; color: #999;">MAHROCH STYLE | EMBROIDERY MANAGEMENT</p>
-            <p style="font-size: 11px;">نسخه ۱.۵ · ۱۲۱</p>
-        </div>
-
-    </div>
-
-<div class="container hub" id="operatorDashboard" style="max-width:510px"><div class="bar"><div class="ident"><div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6l9-4 9 4-9 4zM3 11l9 4 9-4M3 16l9 5 9-5"/></svg></div><div><b id="opWelcomeName"></b><br><small>ماه روچ استایل · <span id="operatorShiftDisplay"></span></small></div></div><button class="smallbtn" onclick="doLogout()">خروج</button></div><div id="opNotifAlert" style="display:none;background:#ffeaec;color:#95253a;padding:12px;border-radius:12px;margin-bottom:12px;cursor:pointer;font-size:14px" onclick="goToRejectedShifts()"></div><button class="primary" onclick="editingShiftId=null;isEditingDateLoading=false;document.getElementById('date').disabled=false;showSection('registerSection')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>ثبت کارکرد</button><button class="" onclick="openOpShiftList()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14v18H5zM9 8h6M9 12h6M9 16h4"/></svg>مشاهده و ویرایش کارکردها</button><section class="progress" id="opProgress"></section><div class="head"><h3>خلاصهٔ کارکرد من</h3><button class="textbtn" aria-label="به‌روزرسانی" onclick="progressBoard.load();workshop.load()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8a8 8 0 1 1 0 8M5 3v5h5"/></svg></button></div><div id="personalData"></div><div class="head"><h3>گزارش‌ها</h3></div><div class="grid"><button class="" onclick="showSection('weeklyReportSection'); initWeeklyReport()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V9m7 11V4m7 16v-7"/></svg>گزارش هفتگی</button><button class="" onclick="showSection('monthlyReportSection'); initMonthlyReport()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v15H4zM8 3v6m8-6v6M4 11h16"/></svg>گزارش ماهانه</button></div><button class="textbtn" onclick="showSection('changePasswordSection')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 10h12v11H6zM8 10V7a4 4 0 0 1 8 0v3"/></svg>تغییر رمز عبور</button></div>
+    <div class="container active" id="loginScreen">
+<div class="brand"><svg viewBox="0 0 80 80" fill="none" stroke="#e1fff1" stroke-width="2.5"><g id="petal"><path d="M40 40C2 12 56 -16 40 40ZM40 40C78 68 24 96 40 40Z"/></g><use href="#petal" transform="rotate(45 40 40)"/><use href="#petal" transform="rotate(90 40 40)"/><use href="#petal" transform="rotate(135 40 40)"/><circle cx="40" cy="40" r="6" fill="#fcd79f" stroke="none"/></svg><h1>ماه روچ استایل</h1><small>کارگاه گلدوزی</small></div>
+<form onsubmit="event.preventDefault();doLogin()"><label>شماره موبایل<input type="tel" dir="ltr" id="phone" autocomplete="username" placeholder="۰۹۱۲ ۰۰۰ ۰۰۰۰" required></label>
+<label>رمز عبور<input type="password" id="password" autocomplete="current-password" placeholder="رمز عبور" required></label>
+<button type="submit" class="loginBtn">ورود به کارگاه</button></form><div role="status" id="loginStatus"></div><footer>نسخه ۱.۵ · ۱۲۲</footer></div>
+<div class="container" id="serviceSection"><div class="section-header"><h3>سرویس چرخ‌ها</h3><button class="back-btn" onclick="routeUser()">بازگشت</button></div><div id="serviceBody"></div></div>
+<div class="container" id="ordersSection"><div class="section-header"><h3>مدیریت سفارشات</h3><button class="back-btn" onclick="routeUser()">بازگشت</button></div><div id="ordersBody"></div></div>
+<div class="container hub" id="operatorDashboard" style="max-width:510px"><div class="bar"><div class="ident"><div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6l9-4 9 4-9 4zM3 11l9 4 9-4M3 16l9 5 9-5"/></svg></div><div><b id="opWelcomeName"></b><br><small>ماه روچ استایل · <span id="operatorShiftDisplay"></span></small></div></div><button class="smallbtn" onclick="doLogout()">خروج</button></div><div id="opNotifAlert" style="display:none;background:#ffeaec;color:#95253a;padding:12px;border-radius:12px;margin-bottom:12px;cursor:pointer;font-size:14px" onclick="goToRejectedShifts()"></div><button class="primary" onclick="editingShiftId=null;isEditingDateLoading=false;document.getElementById('date').disabled=false;showSection('registerSection')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>ثبت کارکرد</button><button class="" onclick="openOpShiftList()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14v18H5zM9 8h6M9 12h6M9 16h4"/></svg>مشاهده و ویرایش کارکردها</button><button class="serviceBtn" onclick="studio.service()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M14 6l4 4 4-4a6 6 0 0 1-8 8L6 22l-4-4 8-8a6 6 0 0 1 8-8Z"/></svg>سرویس چرخ‌ها<span id="opDue"></span></button><section class="progress" id="opProgress"></section><details><summary>گزارش‌ها و حساب من</summary><div class="grid"><button class="" onclick="showSection('weeklyReportSection'); initWeeklyReport()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V9m7 11V4m7 16v-7"/></svg>گزارش هفتگی</button><button class="" onclick="showSection('monthlyReportSection'); initMonthlyReport()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v15H4zM8 3v6m8-6v6M4 11h16"/></svg>گزارش ماهانه</button></div><button class="textbtn" onclick="showSection('changePasswordSection')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 10h12v11H6zM8 10V7a4 4 0 0 1 8 0v3"/></svg>تغییر رمز عبور</button></details></div>
     <div class="container" id="registerSection" style="max-width: 500px;">
         <div class="section-header">
-            <h3 id="formTitle">📝 ثبت کارکرد</h3>
+            <h3 id="formTitle">ثبت کارکرد</h3>
             <button class="back-btn" onclick="showSection('operatorDashboard')">بازگشت</button>
         </div>
         <details><summary>سوابق چرخ و شیفت قبلی</summary><div id="lastShiftDisplay" style="margin-bottom: 15px;"></div></details>
@@ -371,19 +404,19 @@ button:active{transform:translateY(1px)}button:focus-visible,summary:focus-visib
     </div>
 
     <div class="container" id="opShiftListSection">
-        <div class="section-header"><h3>📋 کارکردهای من</h3><button class="back-btn" onclick="showSection('operatorDashboard')">بازگشت</button></div>
-        <div style="margin-bottom:15px; background:#ecf0f1; padding:12px; border-radius:8px; border: 1px solid #bdc3c7;">
-            <label style="font-weight:bold; margin-bottom:8px; display:block; color:#2c3e50; font-size:15px;">🔍 انتخاب چرخ برای مشاهده:</label>
+        <div class="section-header"><h3>کارکردهای من</h3><button class="back-btn" onclick="showSection('operatorDashboard')">بازگشت</button></div>
+        <div class="filters" style="margin-bottom:15px; background:#ecf0f1; padding:12px; border-radius:8px; border: 1px solid #bdc3c7;">
+            <label style="font-weight:bold; margin-bottom:8px; display:block; color:#2c3e50; font-size:15px;">چرخ:</label>
             <select id="opListMachine" style="margin-bottom:10px; background:white; font-weight:bold; border: 1px solid #95a5a6; padding: 10px; font-size:16px;">
                 <option value="all">همه چرخ‌ها</option>
             </select>
-            <label style="font-weight:bold; margin-bottom:8px; display:block; color:#2c3e50; font-size:15px;">↕ ترتیب:</label>
+            <label style="font-weight:bold; margin-bottom:8px; display:block; color:#2c3e50; font-size:15px;">ترتیب</label>
             <select id="opListSortOrder" style="margin-bottom:0; background:white; font-weight:bold; border: 1px solid #95a5a6; padding: 10px; font-size:16px;">
                 <option value="desc">جدید به قدیم</option>
                 <option value="asc">قدیم به جدید</option>
             </select>
         </div>
-        <div style="display:flex; gap:10px; margin-bottom:15px;">
+        <div class="dates" style="display:flex; gap:10px; margin-bottom:15px;">
             <input type="text" id="opListStartDate" placeholder="از تاریخ" style="font-size:14px; text-align:center;">
             <input type="text" id="opListEndDate" placeholder="تا تاریخ" style="font-size:14px; text-align:center;">
             <button style="margin:0; width:80px; background:#2980b9; font-size:14px;" onclick="loadOpShiftList()">جستجو</button>
@@ -392,9 +425,9 @@ button:active{transform:translateY(1px)}button:focus-visible,summary:focus-visib
     </div>
 
     <div class="container" id="monthlyReportSection">
-        <div class="section-header"><h3>📅 گزارش ماهانه</h3><button class="back-btn" onclick="backFromMonthly()">بازگشت</button></div>
+        <div class="section-header"><h3>گزارش ماهانه</h3><button class="back-btn" onclick="backFromMonthly()">بازگشت</button></div>
         
-        <div style="display:flex; gap:10px; margin-bottom:20px; background:#ecf0f1; padding:15px; border-radius:8px; border:1px solid #bdc3c7;">
+        <div class="filters" style="display:flex; gap:10px; margin-bottom:20px; background:#ecf0f1; padding:15px; border-radius:8px; border:1px solid #bdc3c7;">
             <div style="flex:1;">
                 <label style="font-weight:bold; font-size:14px; margin-bottom:5px; display:block;">سال:</label>
                 <select id="monthlyYear" onchange="loadMonthlyReport()" style="margin-bottom:0; padding:8px; font-size:14px;"></select>
@@ -421,9 +454,9 @@ button:active{transform:translateY(1px)}button:focus-visible,summary:focus-visib
     </div>
 
     <div class="container" id="weeklyReportSection">
-        <div class="section-header"><h3>📅 گزارش هفتگی</h3><button class="back-btn" onclick="backFromWeekly()">بازگشت</button></div>
+        <div class="section-header"><h3>گزارش هفتگی</h3><button class="back-btn" onclick="backFromWeekly()">بازگشت</button></div>
         
-        <div style="display:flex; gap:10px; margin-bottom:20px; background:#ecf0f1; padding:15px; border-radius:8px; border:1px solid #bdc3c7;">
+        <div class="filters" style="display:flex; gap:10px; margin-bottom:20px; background:#ecf0f1; padding:15px; border-radius:8px; border:1px solid #bdc3c7;">
             <div style="flex:1;">
                 <label style="font-weight:bold; font-size:14px; margin-bottom:5px; display:block;">سال:</label>
                 <select id="reportYear" onchange="updateWeekDropdown()" style="margin-bottom:0; padding:8px; font-size:14px;"></select>
@@ -456,11 +489,11 @@ button:active{transform:translateY(1px)}button:focus-visible,summary:focus-visib
         <div id="weeklyReportContent" style="line-height: 2; font-size: 15px;"></div>
     </div>
 
-<div class="container hub" id="adminScreen"><div class="bar"><div class="ident"><div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6l9-4 9 4-9 4zM3 11l9 4 9-4M3 16l9 5 9-5"/></svg></div><div><b id="adminWelcomeName"></b><br><small>ماه روچ استایل · مدیریت</small></div></div><button class="smallbtn" onclick="doLogout()">خروج</button></div><div class="grid four"><button class="" onclick="showSection('adminConfirmSection'); loadPendingShifts()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>تأیید کارکرد</button><button class="" onclick="showSection('adminManualSection')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>ثبت دستی</button><button class="" onclick="showSection('adminViewShiftsSection'); initAdminViewShifts()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14v18H5zM9 8h6M9 12h6M9 16h4"/></svg>مشاهده کارکرد</button><button class="" onclick="showSection('adminSearchSection'); initAdminSearch()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3a7 7 0 1 0 .01 0M15 15l6 6"/></svg>جستجوی کارکرد</button></div><section class="progress" id="adminProgress"></section><div class="head"><h3>نمای کلی کارگاه</h3><button class="textbtn" aria-label="به‌روزرسانی" onclick="progressBoard.load();workshop.load()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8a8 8 0 1 1 0 8M5 3v5h5"/></svg></button></div><div id="managerData"></div><div class="head"><h3>گزارش و مالی</h3></div><div class="grid four"><button class="" onclick="showSection('weeklyReportSection'); initWeeklyReport()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V9m7 11V4m7 16v-7"/></svg>گزارش هفتگی</button><button class="" onclick="showSection('monthlyReportSection'); initMonthlyReport()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v15H4zM8 3v6m8-6v6M4 11h16"/></svg>گزارش ماهانه</button><button class="" onclick="showSection('adminAnalysisSection'); initAdminAnalysis()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19l5-6 4 3 7-11m-6 0h6v6"/></svg>تحلیل زمان دوخت</button><button class="" onclick="showSection('adminMonthlyFinancialsSection'); initMonthlyFinancials()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18v13H3zM3 10h18M7 15h3"/></svg>مالی ماهانه</button></div><details><summary>تنظیمات و مدیریت</summary><div class="grid four"><button class="" onclick="showSection('adminSalarySection'); initSalarySettings()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h14M5 17h14M8 4v6m8 4v6"/></svg>تنظیمات حقوق</button><button class="" onclick="showSection('adminMachineSection'); loadAdminMachines()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h18v9H3zM7 10V4h10v6M8 14h8"/></svg>تنظیمات چرخ</button><button class="" onclick="showSection('adminUserSection'); loadUsers()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a4 4 0 1 0 .01 0M4 21v-2a8 6 0 0 1 16 0v2"/></svg>مدیریت کاربران</button><button class="" onclick="showSection('adminDeleteSection'); initAdminDelete()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M9 6V3h6v3M6 6l1 15h10l1-15"/></svg>حذف کارکرد</button></div></details></div>
+<div class="container hub" id="adminScreen"><div class="bar"><div class="ident"><div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6l9-4 9 4-9 4zM3 11l9 4 9-4M3 16l9 5 9-5"/></svg></div><div><b id="adminWelcomeName"></b><br><small>ماه روچ استایل · مدیریت</small></div></div><button class="smallbtn" onclick="doLogout()">خروج</button></div><div class="grid four"><button class="" onclick="showSection('adminConfirmSection'); loadPendingShifts()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>تأیید کارکرد</button><button class="" onclick="showSection('adminManualSection')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>ثبت دستی</button><button class="" onclick="showSection('adminViewShiftsSection'); initAdminViewShifts()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14v18H5zM9 8h6M9 12h6M9 16h4"/></svg>مشاهده کارکرد</button><button class="" onclick="showSection('adminSearchSection'); initAdminSearch()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3a7 7 0 1 0 .01 0M15 15l6 6"/></svg>جستجوی کارکرد</button></div><button class="serviceBtn" onclick="studio.service()">سرویس چرخ‌ها<span id="admDue"></span></button><section class="progress" id="adminProgress"></section><div class="head"><h3>نمای کلی کارگاه</h3><button class="textbtn" aria-label="به‌روزرسانی" onclick="studio.load();studio.badge();workshop.load()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8a8 8 0 1 1 0 8M5 3v5h5"/></svg></button></div><div id="managerData"></div><div class="head"><h3>گزارش و مالی</h3></div><div class="grid four"><button class="" onclick="showSection('weeklyReportSection'); initWeeklyReport()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V9m7 11V4m7 16v-7"/></svg>گزارش هفتگی</button><button class="" onclick="showSection('monthlyReportSection'); initMonthlyReport()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v15H4zM8 3v6m8-6v6M4 11h16"/></svg>گزارش ماهانه</button><button class="" onclick="showSection('adminAnalysisSection'); initAdminAnalysis()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19l5-6 4 3 7-11m-6 0h6v6"/></svg>تحلیل زمان دوخت</button><button class="" onclick="showSection('adminMonthlyFinancialsSection'); initMonthlyFinancials()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18v13H3zM3 10h18M7 15h3"/></svg>مالی ماهانه</button></div><details><summary>تنظیمات و مدیریت</summary><div class="grid four"><button class="" onclick="showSection('adminSalarySection'); initSalarySettings()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h14M5 17h14M8 4v6m8 4v6"/></svg>تنظیمات حقوق</button><button class="" onclick="showSection('adminMachineSection'); loadAdminMachines()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h18v9H3zM7 10V4h10v6M8 14h8"/></svg>تنظیمات چرخ</button><button class="" onclick="showSection('adminUserSection'); loadUsers()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a4 4 0 1 0 .01 0M4 21v-2a8 6 0 0 1 16 0v2"/></svg>مدیریت کاربران</button><button class="" onclick="showSection('adminDeleteSection'); initAdminDelete()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M9 6V3h6v3M6 6l1 15h10l1-15"/></svg>حذف کارکرد</button></div></details><button class="ordersBtn" onclick="studio.orders()">مدیریت سفارشات</button></div>
     <div class="container" id="adminConfirmSection">
-        <div class="section-header"><h3>✅ تایید کارکرد</h3><button class="back-btn" onclick="showSection('adminScreen')">بازگشت</button></div>
+        <div class="section-header"><h3>تأیید کارکرد</h3><button class="back-btn" onclick="showSection('adminScreen')">بازگشت</button></div>
         
-        <div style="margin-bottom:15px; background:#ecf0f1; padding:12px; border-radius:8px; border: 1px solid #bdc3c7;">
+        <div class="filters" style="margin-bottom:15px; background:#ecf0f1; padding:12px; border-radius:8px; border: 1px solid #bdc3c7;">
             <div style="display:flex; gap:10px;">
                 <div style="flex:1;">
                     <label style="font-weight:bold; font-size:14px; color:#2c3e50; margin-bottom:5px; display:block;">چرخ:</label>
@@ -490,7 +523,7 @@ button:active{transform:translateY(1px)}button:focus-visible,summary:focus-visib
     </div>
 
     <div class="container" id="adminManualSection" style="max-width: 500px;">
-        <div class="section-header"><h3 id="manFormTitle">📝 ثبت دستی / ویرایش</h3><button class="back-btn" onclick="if(window.__returnCtx){window.__goBackToCtx();}else{showSection('adminScreen');}">بازگشت</button></div>
+        <div class="section-header"><h3 id="manFormTitle">ثبت دستی / ویرایش</h3><button class="back-btn" onclick="if(window.__returnCtx){window.__goBackToCtx();}else{showSection('adminScreen');}">بازگشت</button></div>
         
         <div id="manLastShiftDisplay" style="margin-bottom: 15px;"></div>
         <div id="manImmediatePrevDisplay" style="margin-bottom: 15px;"></div>
@@ -610,9 +643,9 @@ button:active{transform:translateY(1px)}button:focus-visible,summary:focus-visib
     </div>
 
 <div class="container" id="adminSalarySection">
-        <div class="section-header"><h3>💰 تنظیمات حقوق</h3><button class="back-btn" onclick="showSection('adminScreen')">بازگشت</button></div>
+        <div class="section-header"><h3>تنظیمات حقوق</h3><button class="back-btn" onclick="showSection('adminScreen')">بازگشت</button></div>
         
-        <div style="display:flex; gap:10px; margin-bottom:20px; background:#ecf0f1; padding:15px; border-radius:8px; border:1px solid #bdc3c7;">
+        <div class="filters" style="display:flex; gap:10px; margin-bottom:20px; background:#ecf0f1; padding:15px; border-radius:8px; border:1px solid #bdc3c7;">
             <div style="flex:1;">
                 <label style="font-weight:bold; font-size:14px; margin-bottom:5px; display:block;">سال:</label>
                 <select id="salaryYear" onchange="loadSalarySettings()" style="margin-bottom:0; padding:8px; font-size:14px;"></select>
@@ -639,19 +672,19 @@ button:active{transform:translateY(1px)}button:focus-visible,summary:focus-visib
         <div class="card">
             
             <div style="background:#e3f2fd; padding:10px; border-radius:8px; margin-bottom:15px; border:1px solid #90caf9;">
-                <h4 style="margin-top:0; color:#1565c0; font-size:14px; margin-bottom:10px;">☀️ شیفت صبح</h4>
+                <h4 style="margin-top:0; color:#1565c0; font-size:14px; margin-bottom:10px;">هدف هر چرخ · شیفت صبح</h4>
                 <div style="display:flex; gap:10px; margin-bottom:5px;">
-                    <div style="flex:1;"><label style="font-size:12px;">روزانه:</label><input type="text" id="minDailyMorning" oninput="formatCounterInput(this)" dir="ltr" style="text-align:right;"></div>
-                    <div style="flex:1;"><label style="font-size:12px;">هفتگی:</label><input type="text" id="minWeeklyMorning" oninput="formatCounterInput(this)" dir="ltr" style="text-align:right;"></div>
-                    <div style="flex:1;"><label style="font-size:12px;">ماهانه:</label><input type="text" id="minMonthlyMorning" oninput="formatCounterInput(this)" dir="ltr" style="text-align:right;"></div>
+                    <div style="flex:1;"><label style="font-size:12px;">روزانه:</label><input type="text" inputmode="numeric" id="minDailyMorning" oninput="formatCounterInput(this)" dir="ltr" style="text-align:right;"></div>
+                    <div style="flex:1;"><label style="font-size:12px;">هفتگی:</label><input type="text" inputmode="numeric" id="minWeeklyMorning" oninput="formatCounterInput(this)" dir="ltr" style="text-align:right;"></div>
+                    <div style="flex:1;"><label style="font-size:12px;">ماهانه:</label><input type="text" inputmode="numeric" id="minMonthlyMorning" oninput="formatCounterInput(this)" dir="ltr" style="text-align:right;"></div>
                 </div>
             </div>
             <div style="background:#f3e5f5; padding:10px; border-radius:8px; margin-bottom:15px; border:1px solid #ce93d8;">
-                <h4 style="margin-top:0; color:#8e44ad; font-size:14px; margin-bottom:10px;">🌙 شیفت شب</h4>
+                <h4 style="margin-top:0; color:#8e44ad; font-size:14px; margin-bottom:10px;">هدف هر چرخ · شیفت شب</h4>
                 <div style="display:flex; gap:10px; margin-bottom:5px;">
-                    <div style="flex:1;"><label style="font-size:12px;">روزانه:</label><input type="text" id="minDailyNight" oninput="formatCounterInput(this)" dir="ltr" style="text-align:right;"></div>
-                    <div style="flex:1;"><label style="font-size:12px;">هفتگی:</label><input type="text" id="minWeeklyNight" oninput="formatCounterInput(this)" dir="ltr" style="text-align:right;"></div>
-                    <div style="flex:1;"><label style="font-size:12px;">ماهانه:</label><input type="text" id="minMonthlyNight" oninput="formatCounterInput(this)" dir="ltr" style="text-align:right;"></div>
+                    <div style="flex:1;"><label style="font-size:12px;">روزانه:</label><input type="text" inputmode="numeric" id="minDailyNight" oninput="formatCounterInput(this)" dir="ltr" style="text-align:right;"></div>
+                    <div style="flex:1;"><label style="font-size:12px;">هفتگی:</label><input type="text" inputmode="numeric" id="minWeeklyNight" oninput="formatCounterInput(this)" dir="ltr" style="text-align:right;"></div>
+                    <div style="flex:1;"><label style="font-size:12px;">ماهانه:</label><input type="text" inputmode="numeric" id="minMonthlyNight" oninput="formatCounterInput(this)" dir="ltr" style="text-align:right;"></div>
                 </div>
             </div>
     <label style="font-weight:bold; font-size:14px; margin-bottom:5px; display:block;">قیمت هر سوزن (تومان):</label>
@@ -675,9 +708,9 @@ button:active{transform:translateY(1px)}button:focus-visible,summary:focus-visib
     </div>
 
     <div class="container" id="adminMonthlyFinancialsSection">
-        <div class="section-header"><h3>💵 مالی ماهانه (پاداش و جریمه)</h3><button class="back-btn" onclick="showSection('adminScreen')">بازگشت</button></div>
+        <div class="section-header"><h3>مالی ماهانه (پاداش و جریمه)</h3><button class="back-btn" onclick="showSection('adminScreen')">بازگشت</button></div>
         
-        <div style="display:flex; gap:10px; margin-bottom:20px; background:#ecf0f1; padding:15px; border-radius:8px; border:1px solid #bdc3c7;">
+        <div class="filters" style="display:flex; gap:10px; margin-bottom:20px; background:#ecf0f1; padding:15px; border-radius:8px; border:1px solid #bdc3c7;">
             <div style="flex:1;">
                 <label style="font-weight:bold; font-size:14px; margin-bottom:5px; display:block;">سال:</label>
                 <select id="finYear" onchange="loadMonthlyFinancials()" style="margin-bottom:0; padding:8px; font-size:14px;"></select>
@@ -705,9 +738,9 @@ button:active{transform:translateY(1px)}button:focus-visible,summary:focus-visib
     </div>
 
     <div class="container" id="adminAnalysisSection">
-        <div class="section-header"><h3>⏱ تحلیل زمان دوخت</h3><button class="back-btn" onclick="showSection('adminScreen')">بازگشت</button></div>
+        <div class="section-header"><h3>تحلیل زمان دوخت</h3><button class="back-btn" onclick="showSection('adminScreen')">بازگشت</button></div>
         
-        <div style="display:flex; gap:10px; margin-bottom:20px; background:#ecf0f1; padding:15px; border-radius:8px; border:1px solid #bdc3c7;">
+        <div class="filters" style="display:flex; gap:10px; margin-bottom:20px; background:#ecf0f1; padding:15px; border-radius:8px; border:1px solid #bdc3c7;">
             <div style="flex:1;">
                 <label style="font-weight:bold; font-size:14px; margin-bottom:5px; display:block;">سال:</label>
                 <select id="analysisYear" onchange="loadAnalysis()" style="margin-bottom:0; padding:8px; font-size:14px;"></select>
@@ -734,9 +767,9 @@ button:active{transform:translateY(1px)}button:focus-visible,summary:focus-visib
     </div>
 
     <div class="container" id="adminViewShiftsSection">
-        <div class="section-header"><h3>📋 مشاهده کل کارکردها</h3><button class="back-btn" onclick="showSection('adminScreen')">بازگشت</button></div>
+        <div class="section-header"><h3>مشاهده کل کارکردها</h3><button class="back-btn" onclick="showSection('adminScreen')">بازگشت</button></div>
         
-        <div style="margin-bottom:15px; background:#ecf0f1; padding:12px; border-radius:8px; border: 1px solid #bdc3c7;">
+        <div class="filters" style="margin-bottom:15px; background:#ecf0f1; padding:12px; border-radius:8px; border: 1px solid #bdc3c7;">
             <div style="display:flex; gap:10px; margin-bottom:10px;">
                 <div style="flex:1;">
                     <label style="font-weight:bold; font-size:14px; color:#2c3e50; margin-bottom:5px; display:block;">چرخ:</label>
@@ -761,7 +794,7 @@ button:active{transform:translateY(1px)}button:focus-visible,summary:focus-visib
                 </div>
             </div>
         </div>
-        <div style="display:flex; gap:10px; margin-bottom:15px;">
+        <div class="dates" style="display:flex; gap:10px; margin-bottom:15px;">
             <input type="text" id="admViewStartDate" placeholder="از تاریخ" style="font-size:14px; text-align:center;">
             <input type="text" id="admViewEndDate" placeholder="تا تاریخ" style="font-size:14px; text-align:center;">
             <button style="margin:0; width:80px; background:#2980b9; font-size:14px;" onclick="loadAdminViewShifts()">جستجو</button>
@@ -770,9 +803,9 @@ button:active{transform:translateY(1px)}button:focus-visible,summary:focus-visib
     </div>
 
     <div class="container" id="adminSearchSection">
-        <div class="section-header"><h3>🔍 جستجوی کارکرد</h3><button class="back-btn" onclick="showSection('adminScreen')">بازگشت</button></div>
+        <div class="section-header"><h3>جستجوی کارکرد</h3><button class="back-btn" onclick="showSection('adminScreen')">بازگشت</button></div>
         
-        <div style="margin-bottom:15px; background:#ecf0f1; padding:15px; border-radius:8px; border: 1px solid #bdc3c7;">
+        <div class="filters" style="margin-bottom:15px; background:#ecf0f1; padding:15px; border-radius:8px; border: 1px solid #bdc3c7;">
             <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px;">
                 <div>
                     <label style="font-weight:bold; font-size:14px; color:#2c3e50; margin-bottom:5px; display:block;">کد طرح:</label>
@@ -825,14 +858,14 @@ button:active{transform:translateY(1px)}button:focus-visible,summary:focus-visib
                     <input type="text" id="srchEndDate" placeholder="۱۴۰۵-۱۲-۲۹" style="margin-bottom:0; padding:8px; font-size:14px; direction:ltr; text-align:right;">
                 </div>
             </div>
-            <button style="margin-top:15px; margin-bottom:0; background:#9b59b6;" onclick="loadAdminSearch()">🔍 جستجو</button>
+            <button style="margin-top:15px; margin-bottom:0; background:#9b59b6;" onclick="loadAdminSearch()">جستجو</button>
         </div>
         
         <div id="adminSearchResults"></div>
     </div>
 
     <div class="container" id="adminMachineSection">
-        <div class="section-header"><h3>⚙️ چرخ‌ها</h3><button class="back-btn" onclick="showSection('adminScreen')">بازگشت</button></div>
+        <div class="section-header"><h3>چرخ‌ها</h3><button class="back-btn" onclick="showSection('adminScreen')">بازگشت</button></div>
         <div style="display:flex; gap:10px; margin-bottom:15px;">
             <input type="text" id="newMachineName" placeholder="نام چرخ" style="margin:0;">
             <button style="margin:0; width:100px;" onclick="addMachine()">افزودن</button>
@@ -841,23 +874,23 @@ button:active{transform:translateY(1px)}button:focus-visible,summary:focus-visib
     </div>
 
     <div class="container" id="adminUserSection">
-        <div class="section-header"><h3>👥 کاربران</h3><button class="back-btn" onclick="showSection('adminScreen')">بازگشت</button></div>
-        <div class="card" style="background:#e8f8f5;">
+        <div class="section-header"><h3>کاربران</h3><button class="back-btn" onclick="showSection('adminScreen')">بازگشت</button></div>
+        <details class="panel"><summary>＋ افزودن کاربر</summary>
             <input type="text" id="newName" placeholder="نام">
             <input type="tel" id="newPhone" placeholder="شماره">
-            <input type="password" id="newPassword" placeholder="رمز">
+            <input type="password" id="createPassword" placeholder="رمز ورود">
             <select id="newRole" onchange="toggleCreateShift()"><option value="operator">اپراتور</option><option value="admin">مدیر</option></select>
             <div id="createShiftDiv"><select id="newShift"><option value="صبح">صبح</option><option value="شب">شب</option></select></div>
-            <button style="background:#2c3e50;" onclick="createUser()">ایجاد</button>
-        </div>
+            <button style="background:#2c3e50;" onclick="createUser()">ایجاد کاربر</button>
+        </details>
         <button class="btn-analysis" style="background: #e74c3c; margin-top: 15px;" onclick="showSection('changePasswordSection')"><span>🔐</span> تغییر رمز عبور (مدیر)</button>
         <div id="usersList"></div>
     </div>
 
     <div class="container" id="adminDeleteSection">
-        <div class="section-header"><h3>🗑 حذف</h3><button class="back-btn" onclick="showSection('adminScreen')">بازگشت</button></div>
+        <div class="section-header"><h3>حذف</h3><button class="back-btn" onclick="showSection('adminScreen')">بازگشت</button></div>
         
-        <div style="margin-bottom:15px; background:#ecf0f1; padding:12px; border-radius:8px; border: 1px solid #bdc3c7;">
+        <div class="filters" style="margin-bottom:15px; background:#ecf0f1; padding:12px; border-radius:8px; border: 1px solid #bdc3c7;">
             <div style="display:flex; gap:10px;">
                 <div style="flex:1;">
                     <label style="font-weight:bold; font-size:14px; color:#2c3e50; margin-bottom:5px; display:block;">چرخ:</label>
@@ -881,7 +914,7 @@ button:active{transform:translateY(1px)}button:focus-visible,summary:focus-visib
 
     
     <div class="container" id="changePasswordSection" style="max-width: 400px;">
-        <div class="section-header"><h3>🔐 تغییر رمز عبور</h3><button class="back-btn" onclick="backFromChangePass()">بازگشت</button></div>
+        <div class="section-header"><h3>تغییر رمز عبور</h3><button class="back-btn" onclick="backFromChangePass()">بازگشت</button></div>
         
         <div class="card" style="background:#f9f9f9;">
             <label style="font-weight:bold; font-size:14px; margin-bottom:5px; display:block;">رمز عبور فعلی:</label>
@@ -906,7 +939,7 @@ button:active{transform:translateY(1px)}button:focus-visible,summary:focus-visib
 
     <div class="modal" id="previewModal">
         <div class="modal-content">
-            <h3 style="text-align:center; color:#2c3e50;">🔍 پیش‌نمایش ثبت کارکرد</h3>
+            <h3 style="text-align:center; color:#2c3e50;">پیش‌نمایش ثبت کارکرد</h3>
             <div id="previewContent" style="margin: 20px 0; font-size: 16px; line-height: 2;"></div>
             <button style="background:#2ecc71;" onclick="confirmSubmitShift()">✅ تایید و ارسال به مدیر</button>
             <button class="close-modal" onclick="document.getElementById('previewModal').style.display='none'">✏️ ویرایش اطلاعات</button>
@@ -1076,9 +1109,10 @@ button:active{transform:translateY(1px)}button:focus-visible,summary:focus-visib
         });
 
         function showSection(id) {
+            if(id==='ordersSection'&&userRole!=='admin')return;
             document.querySelectorAll('.container').forEach(c => c.classList.remove('active'));
             document.getElementById(id).classList.add('active');
-            if(id==='adminScreen'||id==='operatorDashboard'){progressBoard.load();workshop.load();if(id==='operatorDashboard')checkOperatorNotifications()}
+            if(id==='adminScreen'||id==='operatorDashboard'){studio.load();studio.badge();if(id==='operatorDashboard')checkOperatorNotifications();else workshop.load()}
             window.scrollTo(0,0);
             if(id === 'registerSection') {
                 if (!editingShiftId) {
@@ -1427,7 +1461,7 @@ button:active{transform:translateY(1px)}button:focus-visible,summary:focus-visib
                         div.innerHTML += `
                         <div class="card">
                             <div class="card-header"><strong>${formatDate(d.date)} (${d.day_name}) | ${d.shift_type}</strong> ${statusBadge}</div>
-                            <img class="card-img" src="http://185.222.163.15:8000/${d.photo_path || 'static/placeholder.png'}" onclick="showImageZoom('http://185.222.163.15:8000/${d.photo_path || 'static/placeholder.png'}')">
+                            <img loading="lazy" class="card-img" src="http://185.222.163.15:8000/${d.photo_path || 'static/placeholder.png'}" onclick="showImageZoom('http://185.222.163.15:8000/${d.photo_path || 'static/placeholder.png'}')">
                             <div style="font-size:13px; line-height:1.6; margin-top:10px; margin-bottom:5px;">
                                 ${mach === 'all' ? `<strong>چرخ: ${toPersianDigits(d.machine)}</strong><br>` : ''}
                                 شمارنده: ${formatNum(d.counter)}<br>طرح: ${toPersianDigits(d.design_code)} | ست: ${toPersianDigits(d.set_number)}<br>تکه‌ها: ${d.parts || 'ثبت نشده'}<br>
@@ -1875,11 +1909,11 @@ if (photoFile) {
                         let imgHtml = "";
                         if (s.photo) {
                             const photoSrc = s.photo.startsWith('http') ? s.photo : 'http://185.222.163.15:8000/' + s.photo;
-                            imgHtml = `<img class="card-img" src="${photoSrc}" onclick="showImageZoom('${photoSrc}')" style="cursor:pointer; max-height:200px; object-fit:contain; width:100%; border-radius:8px; margin-bottom:10px; background:#000;">`;
+                            imgHtml = `<img loading="lazy" class="card-img" src="${photoSrc}" onclick="showImageZoom('${photoSrc}')" style="cursor:pointer; max-height:200px; object-fit:contain; width:100%; border-radius:8px; margin-bottom:10px; background:#000;">`;
                         }
                         content = `${imgHtml}<div style="font-size:14px; line-height: 1.6;">چرخ: <strong>${toPersianDigits(s.machine)}</strong> | شمارنده: ${formatNum(s.counter)}<br>طرح: ${toPersianDigits(s.design)} | ست: ${toPersianDigits(s.set_num)}<br>تکه‌ها: <strong>${s.parts || 'ثبت نشده'}</strong>${workHtml}</div>${shiftNoteHtml(s)}${prevHtml}${bonusHtml}`;
                     }
-                    div.innerHTML += `<div class="card"><div class="card-header"><strong>${s.op_name}</strong><span>${formatDate(s.date)} | ${s.shift}</span></div>${content}<div class="card-actions"><button style="background:#2ecc71;" onclick="approveShift(${s.id})">✅ تایید</button><button style="background:#e74c3c;" onclick="fetch('/api/admin/reject_shift/${s.id}',{method:'POST',headers:{'Authorization':'Bearer ' + authToken}}).then(()=>loadPendingShifts())">❌ رد</button></div></div>`;
+                    div.innerHTML += `<div class="card"><div class="card-header"><strong>${s.op_name}</strong><span>${formatDate(s.date)} | ${s.shift}</span></div>${content}<div class="card-actions"><button style="background:#2ecc71;" onclick="approveShift(${s.id})">تأیید</button><button style="background:#e74c3c;" onclick="fetch('/api/admin/reject_shift/${s.id}',{method:'POST',headers:{'Authorization':'Bearer ' + authToken}}).then(()=>loadPendingShifts())">رد</button></div></div>`;
                 });
             } catch(e) {
                 if(div) div.innerHTML = `<p style="text-align:center; color:#e74c3c; padding: 20px;">خطا در دریافت لیست: ${e.message}</p>`;
@@ -2177,38 +2211,19 @@ if (photoFile) {
 
         function toggleCreateShift() { document.getElementById('createShiftDiv').style.display = document.getElementById('newRole').value === 'operator' ? 'block' : 'none'; }
         
-        async function loadUsers() {
-            try {
-                const res = await fetch('http://185.222.163.15:8000/api/admin/users', { headers: { 'Authorization': `Bearer ${authToken}` } });
-                const data = await res.json();
-                const div = document.getElementById('usersList'); div.innerHTML = '';
-                data.users.forEach(u => {
-                    div.innerHTML += `<div class="machine-row"><div><strong>${u.name}</strong><br>${toPersianDigits(u.phone)} | ${u.role} ${u.shift_type ? '| '+u.shift_type : ''}</div><button style="background:#f39c12; width:60px;" onclick="editUser(${u.id},'${u.name}','${u.shift_type}','${u.role}')">ویرایش</button></div>`;
-                });
-            } catch(e) {}
-        }
-
-        function editUser(id, name, shift, role) {
-            const newName = prompt("نام جدید را وارد کنید:", name);
-            if (newName) {
-                const newShift = role === 'operator' ? prompt("شیفت جدید (صبح یا شب):", shift) : null;
-                if (role !== 'operator' || (newShift === 'صبح' || newShift === 'شب')) {
-                    fetch(`http://185.222.163.15:8000/api/admin/users/${id}`, {method:'PUT', headers:{'Content-Type':'application/json', 'Authorization':'Bearer ' + authToken}, body: JSON.stringify({name: newName, shift_type: newShift})}).then(()=>loadUsers());
-                }
-            }
-        }
-
+        async function loadUsers(){await studio.users()}
         async function createUser() {
             const body = {
                 name: document.getElementById('newName').value,
                 phone_number: toEnglishDigits(document.getElementById('newPhone').value),
-                password: toEnglishDigits(document.getElementById('newPassword').value),
+                password: toEnglishDigits(document.getElementById('createPassword').value),
                 role: document.getElementById('newRole').value,
                 shift_type: document.getElementById('createShiftDiv').style.display !== 'none' ? document.getElementById('newShift').value : null
             };
             try {
                 const res = await fetch('http://185.222.163.15:8000/api/admin/create_user', {method:'POST', headers:{'Content-Type':'application/json', 'Authorization':'Bearer ' + authToken}, body: JSON.stringify(body)});
-                if(res.ok) loadUsers(); else showToast("خطا در ساخت", 'error');
+                if(res.ok){for(const id of ['createPassword','newName','newPhone'])document.getElementById(id).value='';
+                document.querySelector('#adminUserSection details').open=false;loadUsers();showToast('کاربر ایجاد شد','success')} else showToast("خطا در ساخت", 'error');
             } catch(e) {}
         }
 
@@ -2275,7 +2290,7 @@ if (photoFile) {
                 const data = await res.json();
                 
                 if (data.status === 'empty') {
-                    div.innerHTML = `<div style="text-align:center; padding:20px;"><h3>${data.week_title || ''}</h3><p>هیچ کارکردی در این هفته ثبت نشده است.</p></div>`;
+                    div.innerHTML = `<div style="text-align:center; padding:20px;"><h3>data.week_title || ''}</h3><p>هیچ کارکردی در این هفته ثبت نشده است.</p></div>`;
                     return;
                 }
                 
@@ -2456,7 +2471,7 @@ function backFromMonthly() {
                 const data = await res.json();
                 
                 if (data.status === 'empty') {
-                    div.innerHTML = `<div style="text-align:center; padding:20px;"><h3>${data.month_title}</h3><p>هیچ کارکردی در این ماه ثبت نشده است.</p></div>`;
+                    div.innerHTML = `<div style="text-align:center; padding:20px;"><h3>data.month_title}</h3><p>هیچ کارکردی در این ماه ثبت نشده است.</p></div>`;
                     return;
                 }
                 
@@ -3026,7 +3041,7 @@ function initSalarySettings() {
                         div.innerHTML += `
                         <div class="card">
                             <div class="card-header"><strong>${formatDate(d.date)} (${d.day_name}) | ${d.shift} | ${d.op_name}</strong> ${statusBadge}</div>
-                            <img class="card-img" src="http://185.222.163.15:8000/${d.photo || 'static/placeholder.png'}" onclick="showImageZoom('http://185.222.163.15:8000/${d.photo || 'static/placeholder.png'}')">
+                            <img loading="lazy" class="card-img" src="http://185.222.163.15:8000/${d.photo || 'static/placeholder.png'}" onclick="showImageZoom('http://185.222.163.15:8000/${d.photo || 'static/placeholder.png'}')">
                             <div style="font-size:13px; line-height:1.6; margin-top:10px; margin-bottom:5px;">
                                 ${mach === 'all' ? `<strong>چرخ: ${toPersianDigits(d.machine)}</strong><br>` : ''}
                                 شمارنده: ${formatNum(d.counter)}<br>طرح: ${toPersianDigits(d.design)} | ست: ${toPersianDigits(d.set_num)}<br>تکه‌ها: ${d.parts || 'ثبت نشده'}<br>
@@ -3221,7 +3236,7 @@ function initSalarySettings() {
                     return;
                 }
                 
-                div.innerHTML += `<div style="background:#9b59b6; color:white; padding:10px; border-radius:8px; text-align:center; margin-bottom:15px; font-weight:bold;">🔍 ${toPersianDigits(data.total)} نتیجه یافت شد</div>`;
+                div.innerHTML += `<div style="background:#9b59b6; color:white; padding:10px; border-radius:8px; text-align:center; margin-bottom:15px; font-weight:bold;">${toPersianDigits(data.total)} نتیجه یافت شد</div>`;
                 
                 data.shifts.forEach(d => {
                     let statusBadge = d.status === 'pending' ? '<span style="color:#e67e22;">(در انتظار تایید)</span>' : (d.status === 'rejected' ? '<span style="color:#e74c3c;">(رد شده)</span>' : '<span style="color:#2ecc71;">(تایید شده)</span>');
@@ -3238,7 +3253,7 @@ function initSalarySettings() {
                             (d.work !== null ? `<strong style="color:#2ecc71;">کارکرد: ${formatNum(d.work)}</strong>` : '<strong style="color:#e74c3c;">نامشخص</strong>');
                         div.innerHTML += `<div class="card">
                             <div class="card-header"><strong>${formatDate(d.date)} (${d.day_name}) | ${d.shift} | ${d.op_name}</strong> ${statusBadge}</div>
-                            ${d.photo ? `<img class="card-img" src="http://185.222.163.15:8000/${d.photo}" onclick="showImageZoom('http://185.222.163.15:8000/${d.photo}')">` : ''}
+                            ${d.photo ? `<img loading="lazy" class="card-img" src="http://185.222.163.15:8000/${d.photo}" onclick="showImageZoom('http://185.222.163.15:8000/${d.photo}')">` : ''}
                             <div style="font-size:13px; line-height:1.6;">
                                 <strong>چرخ:</strong> ${toPersianDigits(d.machine)} | <strong>شمارنده:</strong> ${formatNum(d.counter)}<br>
                                 <strong>طرح:</strong> ${toPersianDigits(d.design)} | <strong>ست:</strong> ${toPersianDigits(d.set_num)} | <strong>تکه‌ها:</strong> ${d.parts || 'ثبت نشده'}<br>
@@ -3254,34 +3269,7 @@ function initSalarySettings() {
         }
 
         // ── v16.6: Machine Management (Force Injected) ──
-        async function loadAdminMachines() {
-            const div = document.getElementById('machineList');
-            if (!div) return;
-            div.innerHTML = '<p style="text-align:center;">در حال دریافت...</p>';
-            try {
-                const res = await fetch('http://185.222.163.15:8000/api/admin/machines', { headers: { 'Authorization': `Bearer ${authToken}` } });
-                if (!res.ok) throw new Error("HTTP " + res.status);
-                const data = await res.json();
-                div.innerHTML = '';
-                if (!data.machines || data.machines.length === 0) {
-                    div.innerHTML = '<p style="text-align:center; color:#7f8c8d;">هیچ چرخی ثبت نشده است.</p>';
-                    return;
-                }
-                data.machines.forEach(m => {
-                    div.innerHTML += `<div class="machine-row">
-                        <div>
-                            <strong style="font-size:16px; color:#2c3e50;">${toPersianDigits(m.name)}</strong><br>
-                            <small style="color:#7f8c8d;">ریست: ${formatNum(m.reset_period)} | شروع: ${formatNum(m.start_counter)}</small>
-                        </div>
-                        <button style="background:#f39c12; width:70px; margin:0;" onclick="editMachine('${m.name}', ${m.reset_period}, ${m.start_counter})">ویرایش</button>
-                    </div>`;
-                });
-            } catch(e) {
-                div.innerHTML = '<p style="text-align:center; color:#e74c3c;">خطا در دریافت اطلاعات چرخ‌ها.</p>';
-                console.error(e);
-            }
-        }
-
+        async function loadAdminMachines(){await studio.machines()}
         async function addMachine() {
             const input = document.getElementById('newMachineName');
             const name = input.value.trim();
@@ -3295,18 +3283,6 @@ function initSalarySettings() {
             else { showToast('خطا (شاید نام تکراری است)', 'error'); }
         }
 
-        async function editMachine(name, reset, start) {
-            const newReset = prompt(`ریست پریود (فعلی ${reset}):`, reset);
-            if (newReset === null) return;
-            const newStart = prompt(`شمارنده شروع (فعلی ${start}):`, start);
-            if (newStart === null) return;
-            const res = await fetch(`http://185.222.163.15:8000/api/admin/machines/${encodeURIComponent(name)}`, {
-                method: 'PUT',
-                headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${authToken}` },
-                body: JSON.stringify({ reset_period: parseInt(newReset) || 5000000, start_counter: parseInt(newStart) || 0 })
-            });
-            if (res.ok) loadAdminMachines(); else showToast('خطا در ذخیره', 'error');
-        }
     </script>
 
     <script>
@@ -3569,12 +3545,6 @@ function initSalarySettings() {
   const max=Math.max(1,...data.map(d=>d[1]));
   return data.map(([k,n,c,z,f,sets])=>'<div class="metric"><div class="pair"><b>'+esc(toPersianDigits(k))+'</b><span>'+num(n)+' سوزن</span></div><div class="meter"><i style="width:'+Math.max(0,n*100/max)+'%"></i></div><small>'+[num(sets)+' ست',num(c)+' چادر',z?num(z)+' کارکرد صفر':'',f?num(f)+' اصلاح خرابی':''].filter(Boolean).join(' · ')+'</small></div>').join('')||hint('در این بازه کارکرد تأییدشده‌ای نیست.');
  }
- function log(rs){
-  return rs.slice(0,4).map(r=>{
-   const extra=r.zero_reason?'توقف · '+esc(r.zero_reason):r.is_repair?'اصلاح خرابی':r.is_chador?num(r.chador_count||0)+' چادر':countable(r)?num(r.work)+' سوزن با پاداش':r.status==='approved'?'کارکرد نامشخص':'شمارنده '+num(r.counter||0);
-   return '<div class="logrow"><div><b>'+esc(toPersianDigits(r.machine))+' · '+esc(formatDate(r.date).split(' ').slice(0,2).join(' '))+'</b><br><small>'+extra+'</small></div><span class="pill '+(r.status==='approved'?'':r.status==='pending'?'pending':'rejected')+'">'+(statuses[r.status]||'نامشخص')+'</span></div>';
-  }).join('')||hint('در ۷ روز اخیر کارکردی ثبت نشده است.');
- }
  function render(){
   const filtered=rows.filter(r=>!shift||r.shift===shift);
   const list=filtered.filter(r=>chosen<0||dateOf(r)===days[chosen]);
@@ -3582,132 +3552,171 @@ function initSalarySettings() {
   const rejected=list.filter(r=>r.status==='rejected').length, unknown=list.filter(r=>moneyless(r)&&!countable(r)).length;
   const total=production(list), extra=sum(ok,bonus), clothes=sum(confirmed,r=>r.is_chador&&!r.zero_reason?Number(r.chador_count||0):0);
   const period=chosen<0?'۷ روز اخیر':chosen===6?'امروز':formatDate(days[chosen]);
-  const hero='<div class="hero"><small>'+(admin?'تولید تأییدشده':'کارکرد تأییدشده من')+' · '+period+'</small><span class="big">'+(ok.length?num(admin?total:total+extra):'—')+' <em>سوزن'+(admin?' بدون پاداش':' با پاداش')+'</em></span><div class="pair">'+metric(admin?'پاداش سوزنی':'تولید خالص',num(admin?extra:total))+metric(admin?'با پاداش':'پاداش سوزنی',num(admin?total+extra:extra))+metric('دوخت چادر',num(clothes)+' عدد')+'</div></div>';
+  const wheelNames=Array.from(new Set(rows.map(r=>r.machine))).sort();
+  const hero='<div class="hero"><small>خلاصهٔ چرخ‌ها · '+period+'</small>'+wheelNames.map(m=>{
+    const rs=confirmed.filter(r=>r.machine===m),sets=rs.filter(r=>!r.zero_reason&&!r.is_repair&&!r.is_chador&&r.jig_bonus>0).length,cloth=sum(rs,r=>r.is_chador&&!r.zero_reason?Number(r.chador_count||0):0);
+    return '<div class="pair"><b>'+esc(toPersianDigits(m))+'</b><span>'+num(production(rs))+' سوزن</span><span>'+num(sets)+' ست · '+num(cloth)+' چادر</span></div>';
+  }).join('')+(wheelNames.length?'':'<p>کارکردی ثبت نشده است.</p>')+'</div>';
   const caution=unknown?'<p class="fine">'+num(unknown)+' کارکرد نامشخص در جمع سوزن‌ها لحاظ نشده است.</p>':'';
-  if(!admin){view().innerHTML=hero+caution+'<div class="box"><h3>به تفکیک چرخ · سوزن خالص</h3>'+levels(list)+'</div><div class="box"><div class="pair"><h3>آخرین ثبت‌ها</h3><button class="textbtn" onclick="openOpShiftList()">مشاهده همه ‹</button></div>'+log(rows)+'</div>';return}
   const tabs=(items,sel,action)=>'<div class="range">'+items.map(([k,v])=>'<button aria-pressed="'+(k===sel)+'" onclick="workshop.'+action+'(\''+k+'\')">'+v+'</button>').join('')+'</div>';
   const vals=days.map(d=>production(filtered.filter(r=>dateOf(r)===d))),max=Math.max(1,...vals);
   const plot=days.map((d,i)=>'<button aria-pressed="'+(chosen===i)+'" aria-label="'+formatDate(d)+'، '+num(vals[i])+' سوزن" onclick="workshop.day('+i+')"><span>'+num(Math.round(vals[i]/1000))+'</span><i style="height:'+Math.max(3,vals[i]*80/max)+'px"></i><span>'+formatDate(d).split(' ')[0]+'</span></button>').join('');
-  const causes=new Map();confirmed.filter(r=>r.zero_reason).forEach(r=>causes.set(r.zero_reason,(causes.get(r.zero_reason)||0)+1));
-  const stops=Array.from(causes,([k,v])=>esc(k)+' × '+num(v)).join(' · ');
   const byShift=shift?'': '<div class="pair fine"><span>صبح '+num(production(list.filter(r=>r.shift==='صبح')))+'</span><span>شب '+num(production(list.filter(r=>r.shift==='شب')))+'</span></div>';
   view().innerHTML=tabs([['','هر دو شیفت'],['صبح','صبح'],['شب','شب']],shift,'filter')+hero+caution+
    '<div class="numbers">'+metric('تأیید شده',num(confirmed.length))+metric('در انتظار',num(pending))+metric('رد شده',num(rejected))+'</div>'+
    '<div class="columns"><div class="box"><div class="pair"><h3>تولید ۷ روز اخیر</h3><button class="textbtn" onclick="workshop.day(-1)">کل هفته</button></div><small>هزار سوزن · برای جزئیات، روز را انتخاب کن</small><div class="plot">'+plot+'</div><div class="fine">'+formatDate(days[0])+' تا '+formatDate(days[6])+'</div></div>'+
    '<div class="box"><h3>عملکرد · '+period+'</h3>'+tabs([['machine','چرخ‌ها'],['op_name','اپراتورها']],group,'by')+byShift+levels(list)+'</div></div>'+
-   '<div class="box"><h3>توقف و اصلاح · '+period+'</h3><div class="pair fine"><span>کارکرد صفر '+num(confirmed.filter(r=>r.zero_reason).length)+'</span><span>اصلاح خرابی '+num(confirmed.filter(r=>r.is_repair&&!r.zero_reason).length)+'</span></div>'+(stops?'<div class="fine">'+stops+'</div>':'')+'</div>';
+   '';
  }
  async function load(){
-  admin=userRole==='admin';const seq=++generation, target=view();chosen=-1;shift='';group='machine';
+  if(userRole!=='admin')return;admin=true;const seq=++generation, target=view();chosen=-1;shift='';group='machine';
   target.innerHTML=hint('در حال دریافت کارکردها…');
   const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),15000);
   try{
    endTime=Date.now();days=Array.from({length:7},(_,i)=>key(endTime-(6-i)*86400000));
-   const path=admin?'admin/all_shifts':'operator/reports';
+   const path='admin/all_shifts';
    const res=await fetch('/api/'+path+'?start_date='+days[0]+'&end_date='+days[6],{headers:{Authorization:'Bearer '+authToken},signal:ctrl.signal,cache:'no-store'});
    if(!res.ok)throw Error();const data=await res.json();if(seq!==generation)return;
-   const rs=admin?data.shifts:data.details;if(!Array.isArray(rs))throw Error();
+   const rs=data.shifts;if(!Array.isArray(rs))throw Error();
    rows=rs.filter(r=>days.includes(dateOf(r))).sort((a,b)=>dateOf(b).localeCompare(dateOf(a))||b.id-a.id);
    render();
-  }catch(e){if(seq===generation)target.innerHTML=hint('دریافت خلاصه ممکن نشد.')+'<button onclick="progressBoard.load();workshop.load()">تلاش دوباره</button>'}
+  }catch(e){if(seq===generation)target.innerHTML=hint('دریافت خلاصه ممکن نشد.')+'<button onclick="studio.load();studio.badge();workshop.load()">تلاش دوباره</button>'}
   finally{clearTimeout(timer)}
  }
  return {load,day:i=>{chosen=i;render()},filter:s=>{shift=s;render()},by:k=>{group=k;render()}};
 })();
-const progressBoard=(()=>{
- let data,admin,root,tab,serial=0;
- const esc=escapeWorkNote,n=x=>Number(x).toLocaleString('fa-IR'),fa=x=>esc(toPersianDigits(x));
- const sum=(rows,key)=>rows.reduce((a,r)=>a+(r[key]||0),0);
- const totals=rows=>Object.fromEntries(['actual','goal','target','daily','pending','unknown','sets','cloth','personal'].map(k=>[k,sum(rows,k)]));
+const studio=(()=>{
+ const get=id=>document.getElementById(id),esc=escapeWorkNote,fa=v=>esc(toPersianDigits(v)),n=v=>Number(v).toLocaleString('fa-IR'),admin=()=>userRole==='admin';
  const pair=(a,b)=>'<div class="pair"><span>'+a+'</span><b>'+b+'</b></div>';
- const box=(t,b,open=false)=>'<details class="box" '+(open?'open':'')+'><summary>'+t+'</summary>'+b+'</details>';
- const count=r=>n(r.sets)+' ست · '+n(r.cloth)+' چادر';
- const group=(rows,key)=>Array.from(new Set(rows.map(r=>r[key])),v=>[v,totals(rows.filter(r=>r[key]===v))]);
- function track(label,r){
-  const diff=r.actual-r.target,den=Math.max(1,r.goal,r.actual),pct=v=>100*v/den+'%';
-  const state=!r.goal?'بدون هدف':diff<0?n(-diff)+' عقب':diff>0?n(diff)+' جلو':'طبق برنامه';
-  const need=Math.max(0,r.goal-r.actual),left=data.total-data.elapsed;
-  return '<article class="pace">'+pair('<strong>'+fa(label)+'</strong>','<span class="delta '+(diff<0?'lag':'')+'">'+state+'</span>')+
-    '<div class="fine">'+count(r)+(r.pending?' · '+n(r.pending)+' در انتظار':'')+(r.unknown?' · '+n(r.unknown)+' نامشخص':'')+'</div>'+
-    '<div class="rails"><i style="width:'+pct(r.target)+'"></i><i style="width:'+pct(r.actual)+';background:'+(diff<0?'#cf4156':diff>0?'#64c997':'#007567')+'"></i><s style="right:'+pct(r.target)+'"></s></div>'+
-    '<div class="ticks"><span>دوخت <b>'+n(r.actual)+'</b></span><span>تا امروز <b>'+n(r.target)+'</b></span><span>هدف ماه <b>'+n(r.goal)+'</b></span></div>'+
-    (!admin&&r.personal!==r.actual?'<small>سهم من از شیفت '+n(r.personal)+' سوزن</small>':'')+
-    (need&&left&&diff<0?'<div class="fine">برای رسیدن به هدف، روزی '+n(Math.ceil(need/left))+' سوزن از فردا</div>':'')+'</article>';
+ const months='فروردین اردیبهشت خرداد تیر مرداد شهریور مهر آبان آذر دی بهمن اسفند'.split(' ');
+ const title=p=>months[Number(p.slice(5))-1]+' '+fa(p.slice(0,4));
+ const sum=rows=>Object.fromEntries(['goal','target','actual','unknown','entries','previous','priorUnknown','priorRows','full'].map(k=>[k,rows.reduce((v,r)=>v+r[k],0)]));
+ const grouped=(rows,k)=>Array.from(new Set(rows.map(r=>r[k])),label=>[label,sum(rows.filter(r=>r[k]===label))]);
+ let seq=0,root,data,tab=0;
+ async function request(path,body,method='POST'){
+  const options={headers:{Authorization:'Bearer '+authToken},cache:'no-store'};
+  if(body){options.method=method;options.headers['Content-Type']='application/json';options.body=JSON.stringify(body)}
+  const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),18000);
+  try{const res=await fetch('/api/'+path,{...options,signal:ctrl.signal});if(!res.ok)throw Error();return await res.json()}finally{clearTimeout(timer)}
+ }
+ function bar(label,r){
+  const pct=x=>100*Math.min(1,x/Math.max(1,r.goal))+'%';
+  return '<div class="thread">'+pair('<strong>'+fa(label)+'</strong>',n(r.actual)+' <small>از '+n(r.goal)+'</small>')+
+    '<div class="spool" role="img" aria-label="دوخت '+n(r.actual)+'، هدف تا این روز '+n(r.target)+'، هدف ماه '+n(r.goal)+'"><i style="width:'+pct(r.target)+'"></i><i style="width:'+pct(r.actual)+'"></i><em style="right:'+pct(r.target)+'"></em></div>'+
+    '<small>تا این روز '+n(r.target)+(r.unknown?' · '+n(r.unknown)+' ثبت نامشخص':'')+'</small></div>';
  }
  function lines(i){
   tab=i;
-  const rows=data.cells, shifts=group(rows,'shift'),machines=group(rows,'machine');
-  const choices=['شیفت‌ها','چرخ‌ها','چرخ و شیفت'];
-  const nav=admin?'<div class="range">'+choices.map((t,k)=>'<button type="button" aria-pressed="'+(k===i)+'" onclick="progressBoard.lines('+k+')">'+t+'</button>').join('')+'</div>':'';
-  const items=i===2?rows.map(r=>[r.machine+' · '+r.shift,r]):i===0?shifts:machines;
-  root.querySelector('.subtracks').innerHTML=nav+items.map(([t,r])=>track(i===0?'شیفت '+t:t,r)).join('');
+  const choices=['شیفت‌ها','چرخ‌ها','چرخ و شیفت'],rows=data.cells;
+  const nav=admin()?'<div class="range">'+choices.map((t,k)=>'<button aria-pressed="'+(k===i)+'" onclick="studio.lines('+k+')">'+t+'</button>').join('')+'</div>':'';
+  const groups=i===2?rows.map(r=>[r.machine+' · '+r.shift,r]):grouped(rows,i?'machine':'shift');
+  root.querySelector('.tracks').innerHTML=nav+groups.map(([label,r])=>bar(i?label:'شیفت '+label,r)).join('');
  }
- function report(){
-  const today=data.today,ok=today.filter(r=>r.status==='approved'),a=totals(ok);
-  const missed=data.cells.filter(r=>!today.some(t=>t.machine===r.machine&&t.shift===r.shift)).map(r=>fa(r.machine)+' '+esc(r.shift));
-  const worst=data.cells.filter(r=>r.target>r.actual).sort((a,b)=>(b.target-b.actual)-(a.target-a.actual))[0];
-  const best=group(ok,'machine').sort((a,b)=>b[1].actual-a[1].actual)[0];
-  const pending=today.filter(r=>r.status==='pending').length, rejected=today.filter(r=>r.status==='rejected').length;
-  return box('گزارش امروز · '+n(a.actual)+' سوزن',pair('تأییدشده',count(a))+
-   pair('در انتظار / رد شده',n(pending)+' / '+n(rejected))+pair('توقف / اصلاح',n(ok.filter(r=>r.stop).length)+' / '+n(ok.filter(r=>r.repair).length))+
-   (best&&best[1].actual?pair('بیشترین دوخت امروز',fa(best[0])+' · '+n(best[1].actual)):'')+
-   (ok.some(r=>r.actual===null)?'<p>کارکرد نامشخص در جمع امروز نیامده است.</p>':'')+
-   (missed.length?'<p>هنوز ثبت نشده · '+missed.join('، ')+'</p>':'')+
-   (worst?'<p>اولویت بررسی ماه · '+fa(worst.machine)+' '+esc(worst.shift)+' با '+n(worst.target-worst.actual)+' سوزن فاصله تا برنامه</p>':'')+
-   (pending?'<small>بعد از تأیید موارد در انتظار، فاصله را دوباره بررسی کنید.</small>':''));
+ function compare(r){
+  const diff=r.actual-r.previous;
+  if(r.priorUnknown||r.unknown||!r.priorRows||!r.entries)return 'دادهٔ کافی نیست';
+  if(!diff)return 'بدون تغییر';
+  return (r.previous?n(Math.round(1000*Math.abs(diff)/r.previous)/10)+'٪':n(Math.abs(diff))+' سوزن')+(diff>0?' بیشتر':' کمتر');
  }
- function salary(){
-  const p=data.pay;if(!p)return '';
-  const total=p.length&&p.every(r=>r.estimate!=null)?n(sum(p,'estimate'))+' تومان':'';
-  return box('پیش‌بینی حقوق ماه '+(total?'· '+total:''),(p.map(r=>'<div class="wage"><b>'+esc(r.name)+' · '+esc(r.shift)+'</b>'+
-    (r.earned==null?'<p>نرخ یا کارکرد ناقص است.</p>':pair('تا امروز',n(r.earned)+' تومان')+pair('پایان ماه',r.estimate==null?'داده کافی نیست':n(r.estimate)+' تومان'))+'</div>').join('')||'هنوز کارکرد تأییدشده‌ای نیست.')+
-    '<small>برآورد بر اساس میانگین روزهای کاری، با پاداش سوزنی و نرخ چادر است. پاداش و جریمهٔ مالی ثبت‌شده فقط یک‌بار اعمال می‌شود.</small>');
+ function insights(rows){
+  const r=sum(rows);
+  const forecast=x=>x.unknown||!x.entries||!data.elapsed?'—':n(Math.round(x.actual*data.total/data.elapsed));
+  const label=data.current?'تا روز '+n(data.cutoff)+' ماه قبل':'ماه قبل';
+  return '<div class="box outlook"><h3>تولید کارگاه · سوزن خالص</h3>'+
+    (data.current?pair('پیش‌بینی پایان ماه',forecast(r)):'')+pair(label,r.priorRows&&!r.priorUnknown?n(r.previous):'—')+pair('تغییر تولید',compare(r))+
+    '<details><summary>مقایسهٔ چرخ‌ها</summary>'+grouped(rows,'machine').map(([m,x])=>'<div class="compareRow"><b>'+fa(m)+'</b>'+pair('این ماه / قبل',n(x.actual)+' / '+(x.priorRows?n(x.previous):'—'))+pair('تغییر',compare(x))+(data.current?pair('پیش‌بینی',forecast(x)):'')+'</div>').join('')+
+    (data.current?'<small>برآورد از میانگین سوزن تأییدشده در روزهای کاری، بدون جمعه و پاداش</small>':'')+'</details></div>'+
+    '<details class="counts"><summary>توقف و اصلاح · '+title(data.period)+'</summary><table><thead><tr><th>چرخ</th><th>شیفت</th><th>توقف</th><th>اصلاح</th></tr></thead><tbody>'+rows.map(r=>'<tr><td>'+fa(r.machine)+'</td><td>'+esc(r.shift)+'</td><td>'+n(r.stops)+'</td><td>'+n(r.repairs)+'</td></tr>').join('')+'</tbody></table><small>تعداد ثبت‌های تأییدشده</small></details>';
  }
- function maintenance(){
-  const m=data.services,due=m.filter(r=>r.due&&r.due<=data.date),kinds=['روغن‌کاری','نظافت','بازبینی','تعمیر'];
-  if(admin)kinds.push('برنامه‌ریزی');
-  return box((admin?'گزارش و برنامهٔ سرویس':'سرویس چرخ‌ها')+(due.length?' · '+n(due.length)+' سررسید':''),
-    m.map(r=>pair(fa(r.machine),!r.due?'بدون برنامه':'<span class="'+(r.due<=data.date?'lag':'')+'">'+(r.due<data.date?'عقب‌افتاده':r.due===data.date?'امروز':'نوبت بعد')+' · '+fa(r.due)+'</span>')+(r.date?'<small>'+esc(r.kind)+' · '+fa(r.date)+'</small>':'')).join('')+
-    '<form onsubmit="progressBoard.save(event)"><label>چرخ<select name="machine">'+m.map(r=>'<option value="'+esc(r.machine)+'">'+fa(r.machine)+'</option>').join('')+'</select></label><label>نوع ثبت<select name="kind">'+kinds.map(k=>'<option>'+k+'</option>').join('')+'</select></label>'+
-    '<label>سرویس بعدی چند روز دیگر است؟<input name="days" type="number" inputmode="numeric" required min="1" max="365" placeholder="۱ تا ۳۶۵ روز"></label><label>شرح کار<textarea name="note" maxlength="400" rows="2"></textarea></label>'+
-    '<small>هر ثبت، موعد بعدی این چرخ را جایگزین می‌کند. فاصله را طبق دستور سرویس چرخ وارد کنید.</small><button class="primary">ذخیره</button><output></output></form>'+
-    (admin?'<div class="serviceLog"><b>سوابق · '+n(data.historyCount)+' ثبت</b>'+(data.historyCount>200?' · ۲۰۰ مورد آخر':'')+data.history.map(r=>'<div class="wage">'+pair(fa(r.machine)+' · '+esc(r.kind),fa(r.date))+'<small>'+esc(r.author)+' '+esc(r.shift)+' · موعد '+fa(r.due)+'</small><div>'+esc(r.note)+'</div></div>').join('')+'</div>':''));
- }
- function draw(){
-  const rows=data.cells,lag=rows.filter(r=>r.actual<r.target),due=data.services.filter(r=>r.due&&r.due<=data.date);
-  const notice=(due.length?'<div class="alarm">موعد سرویس · '+due.map(r=>fa(r.machine)).join('، ')+'</div>':'')+
-   (lag.length?'<div class="alarm">هشدار افت عملکرد · '+lag.map(r=>fa(r.machine)+(admin?' '+esc(r.shift):'')).join('، ')+'<br><small>مقایسه با هدف پایان امروز، فقط بر اساس ثبت‌های تأییدشده</small></div>':'');
-  root.innerHTML='<div class="head"><h3>عملکرد ماهانه</h3><small>'+fa(data.date)+' · '+n(data.elapsed)+' از '+n(data.total)+' روز کاری</small></div>'+notice+
-    (data.configured?'':'<div class="fine">تنظیمات این ماه ذخیره نشده است. هدف‌های پیش‌فرض نمایش داده می‌شوند.</div>')+
-    (rows.length?'<div class="box"><small>سوزن خالص · خط بالا برنامه تا امروز، خط پایین دوخت واقعی</small>'+track(admin?'کل کارگاه':'کل شیفت '+rows[0].shift,totals(rows))+'<div class="subtracks"></div></div>':'شیفت را در تنظیمات کاربر مشخص کنید.')+
-    report()+salary()+maintenance();
-  if(rows.length)lines(admin?0:1);
- }
- async function load(){
-  const id=++serial;admin=userRole==='admin';root=document.getElementById(admin?'adminProgress':'opProgress');
-  root.innerHTML='<small>در حال محاسبهٔ عملکرد ماه…</small>';
-  const abort=new AbortController(),timer=setTimeout(()=>abort.abort(),15000);
+ async function load(p=''){
+  const id=++seq;root=get(admin()?'adminProgress':'opProgress');
+  if(!p)tab=admin()?0:1;
+  root.innerHTML='<small>دریافت عملکرد ماه…</small>';
   try{
-   const res=await fetch('/api/progress',{headers:{Authorization:'Bearer '+authToken},signal:abort.signal,cache:'no-store'});
-   if(!res.ok)throw Error();
-   const result=await res.json();if(id!==serial)return;data=result;draw();
-  }catch(e){if(id===serial)root.innerHTML='<button onclick="progressBoard.load()">دریافت دوبارهٔ گزارش ماه و سرویس</button>'}
-  finally{clearTimeout(timer)}
+   const result=await request('overview'+(p?'?period='+encodeURIComponent(p):''));if(id!==seq)return;
+   data=result;const rows=data.cells;
+   root.innerHTML='<div class="head"><h3>عملکرد ماهانه</h3><select aria-label="ماه عملکرد" onchange="studio.load(this.value)">'+data.periods.map(k=>'<option value="'+k+'" '+(data.period===k?'selected':'')+'>'+title(k)+'</option>').join('')+'</select></div>'+
+    '<div class="box"><small>'+n(data.elapsed)+' روز کاری · سوزن خالص'+(data.configured?'':' · هدف پیش‌فرض')+'</small>'+
+    (rows.length?bar(admin()?'کل کارگاه':'شیفت '+rows[0].shift,sum(rows))+'<div class="tracks"></div>':'شیفت کاربر تعیین نشده است.')+'</div>'+(admin()?insights(rows):'');
+   if(rows.length)lines(tab);
+  }catch(e){if(id===seq)root.innerHTML='<button onclick="studio.load()">دریافت دوبارهٔ عملکرد ماه</button>'}
  }
- async function save(e){
-  e.preventDefault();const f=e.target,b=f.querySelector('button'),out=f.querySelector('output'),id=serial;
+ const due=m=>m.interval&&m.used>=m.interval;
+ async function badge(){
+  const b=get(admin()?'admDue':'opDue');b.textContent='';
+  try{const list=(await request('cycles')).machines.filter(due);b.textContent=list.length?' · '+n(list.length)+' سررسید':''}catch(e){b.textContent=' · بررسی مجدد'}
+ }
+ const ticket=()=>Date.now()+'-'+Math.random().toString(36).slice(2);
+ function digits(value){return toEnglishDigits(value).replace(/[،٬,\s]/g,'')}
+ async function submit(e,path,body,done,method){
+  e.preventDefault();const f=e.target,b=f.querySelector('button[type=submit]');
   if(b.disabled)return;
-  const rec=Object.fromEntries(new FormData(f));rec.days=Number(rec.days);
-  if(f.dataset.value!==JSON.stringify(rec)){f.dataset.value=JSON.stringify(rec);f.dataset.ticket=Date.now()+'-'+Math.random().toString(36).slice(2)}
-  rec.ticket=f.dataset.ticket;b.disabled=true;out.textContent='در حال ذخیره…';
-  try{
-   const res=await fetch('/api/maintenance',{method:'POST',headers:{Authorization:'Bearer '+authToken,'Content-Type':'application/json'},body:JSON.stringify(rec)});
-   if(!res.ok)throw Error();if(id!==serial)return;
-   showToast('اطلاعات سرویس ذخیره شد','success');await load();
-  }catch(err){out.textContent='ذخیره تأیید نشد. دوباره تلاش کنید.';b.disabled=false}
+  if(f.dataset.original!==JSON.stringify(body)){f.dataset.original=JSON.stringify(body);f.dataset.ticket=ticket()}
+  if(method!=='PUT')body.ticket=f.dataset.ticket;
+  b.disabled=true;
+  try{await request(path,body,method);showToast('ذخیره شد','success');done()}
+  catch(err){showToast('ذخیره تأیید نشد. اطلاعات و اتصال را بررسی کنید.','error')}
+  finally{b.disabled=false}
  }
- return {load,lines,save};
+ function field(label,key,value){return '<label>'+label+'<input name="'+key+'" type="text" inputmode="numeric" dir="ltr" oninput="formatCounterInput(this)" required value="'+formatNum(value)+'"></label>'}
+ async function machines(){
+  const el=get('machineList');el.innerHTML='دریافت چرخ‌ها…';
+  try{const [m,c]=await Promise.all([request('admin/machines'),request('cycles')]);
+   el.innerHTML=m.machines.map(r=>{
+    const item=c.machines.find(x=>x.machine===r.name);
+    return '<details class="panel"><summary>'+fa(r.name)+'<small>یادآور '+(item.interval?n(item.interval)+' سوزن':'خاموش')+'</small></summary><form data-wheel="'+esc(r.name)+'" onsubmit="studio.update(event)">'+field('فاصلهٔ سرویس به سوزن','service_interval',item.interval)+'<small>صفر یعنی خاموش. مبنا آخرین سرویس یا زمان فعال‌سازی است.</small><details class="advanced"><summary>تنظیمات شمارنده</summary>'+field('دورهٔ صفر شدن','reset_period',r.reset_period)+field('شمارندهٔ شروع','start_counter',r.start_counter)+'</details><button type="submit">ذخیره تنظیمات چرخ</button></form></details>'
+   }).join('')
+  }catch(e){el.innerHTML='<button onclick="studio.machines()">دریافت مجدد چرخ‌ها</button>'}
+ }
+ function update(e){
+  e.preventDefault();const f=e.target,o={};
+  for(const [k,v] of new FormData(f)){const s=digits(v);if(!/^\d+$/.test(s))return showToast('عدد معتبر وارد کنید','error');o[k]=Number(s)}
+  if(o.reset_period<=o.start_counter||o.service_interval>1e10)return showToast('فاصلهٔ سرویس و دورهٔ شمارنده را بررسی کنید','error');
+  submit(e,'admin/machines/'+encodeURIComponent(f.dataset.wheel),o,machines,'PUT')
+ }
+ let history=[];
+ function filter(m){
+  const list=history.filter(r=>!m||r.machine===m);
+  get('serviceHistory').innerHTML=list.map(r=>'<article class="card"><div class="card-header"><b>'+fa(r.machine)+' · '+esc(r.kind)+'</b><small>'+fa(r.date)+'</small></div>'+esc(r.author)+' '+esc(r.shift)+'<div class="memo">'+esc(r.note)+'</div></article>').join('')||'سابقه‌ای ثبت نشده است.'
+ }
+ async function service(){
+  showSection('serviceSection');const el=get('serviceBody');el.innerHTML='دریافت گزارش‌ها…';
+  try{
+   const res=await request('cycles?history=true'),ms=res.machines;history=res.logs;
+   const options=ms.map(m=>'<option value="'+esc(m.machine)+'">'+fa(m.machine)+'</option>').join('');
+   el.innerHTML=ms.map(m=>'<article class="cycle '+(due(m)?'due':'')+'">'+pair(fa(m.machine),!m.interval?'یادآور خاموش':due(m)?'موعد سرویس':n(m.interval-m.used)+' سوزن مانده')+
+    (m.interval?'<progress max="'+m.interval+'" value="'+Math.min(m.interval,m.used)+'"></progress><small>'+n(m.used)+' از '+n(m.interval)+' سوزن</small>':'')+
+    (m.last?' <small>آخرین سرویس '+fa(m.last)+'</small>':'')+(m.unknown?'<div>شمارندهٔ '+n(m.unknown)+' کارکرد نیاز به بررسی دارد.</div>':'')+'</article>').join('')+
+    '<details class="panel"><summary>＋ ثبت سرویس انجام‌شده</summary><form onsubmit="studio.log(event)"><label>چرخ<select required name="machine"><option value="">انتخاب چرخ</option>'+options+'</select></label><label>نوع سرویس<select required name="kind"><option value="">انتخاب سرویس</option>'+['روغن‌کاری','نظافت','بازبینی','تعمیر','سرویس کامل'].map(k=>'<option>'+k+'</option>').join('')+'</select></label><label>توضیحات<textarea name="note" rows="3" maxlength="400"></textarea></label><small>با ثبت سرویس، شمارش از آخرین کارکرد تأییدشدهٔ چرخ آغاز می‌شود.</small><button type="submit">ثبت و شروع دورهٔ بعد</button></form></details>'+
+    '<h3>سوابق سرویس</h3><select aria-label="فیلتر چرخ" onchange="studio.filter(this.value)"><option value="">همه چرخ‌ها</option>'+options+'</select><div id="serviceHistory"></div>';
+   filter('')
+  }catch(e){el.innerHTML='<button onclick="studio.service()">دریافت دوباره</button>'}
+ }
+ function log(e){e.preventDefault();submit(e,'cycles',Object.fromEntries(new FormData(e.target)),service)}
+ async function orders(){
+  if(!admin())return;
+  showSection('ordersSection');const el=get('ordersBody');el.innerHTML='دریافت سفارش‌ها…';
+  try{const res=await request('admin/orders');
+   el.innerHTML='<details class="panel" '+(!res.items.length?'open':'')+'><summary>＋ سفارش جدید</summary><form onsubmit="studio.order(event)"><label>عنوان یا کد سفارش<input name="title" required maxlength="120"></label><label>تعداد<input name="qty" type="number" min="1" max="10000000" required></label><button type="submit">ثبت سفارش</button></form></details>'+
+   res.items.map(o=>'<form class="card" data-id="'+o.id+'" onsubmit="studio.order(event)"><strong>'+esc(o.title)+' · '+n(o.qty)+' عدد</strong><small> '+fa(o.date)+'</small><div class="card-actions"><select aria-label="وضعیت سفارش" name="state">'+['جدید','در حال دوخت','آماده','تحویل شد'].map(t=>'<option '+(t===o.state?'selected':'')+'>'+t+'</option>').join('')+'</select><button type="submit">ذخیره</button></div></form>').join('')
+  }catch(e){el.innerHTML='<button onclick="studio.orders()">تلاش دوباره</button>'}
+ }
+ function order(e){e.preventDefault();const f=e.target,o=Object.fromEntries(new FormData(f));if(f.dataset.id)o.id=Number(f.dataset.id);else o.qty=Number(o.qty);submit(e,'admin/orders',o,orders)}
+ async function users(){
+  const el=get('usersList');
+  try{const res=await request('admin/users');el.innerHTML=res.users.map(u=>'<details class="panel"><summary>'+esc(u.name)+'<small>'+(u.role==='admin'?'مدیر':'اپراتور '+esc(u.shift_type))+' · '+fa(u.phone)+'</small></summary><form data-id="'+u.id+'" onsubmit="studio.user(event)"><label>نام<input name="name" required value="'+esc(u.name)+'"></label>'+(u.role==='operator'?'<label>شیفت<select name="shift_type"><option>صبح</option><option '+(u.shift_type==='شب'?'selected':'')+'>شب</option></select></label>':'')+'<button type="submit">ذخیره تغییرات</button></form></details>').join('')}
+  catch(e){el.innerHTML='<button onclick="studio.users()">تلاش دوباره</button>'}
+ }
+ function user(e){e.preventDefault();const f=e.target;submit(e,'admin/users/'+f.dataset.id,{shift_type:null,...Object.fromEntries(new FormData(f))},users,'PUT')}
+ return {load,lines,badge,machines,update,service,filter,log,orders,order,users,user}
 })();
+
+document.addEventListener('DOMContentLoaded',()=>{
+ for(const key of ['pendingList','adminSearchResults','opShiftListData','adminViewShiftsList']){
+  const list=document.getElementById(key),counter=document.createElement('span');counter.className='resultCount';list.before(counter);
+  new MutationObserver(()=>{const n=list.querySelectorAll('.card').length;counter.textContent=n?formatNum(n)+' کارکرد':''}).observe(list,{childList:true});
+ }
+});
 </script>
 </body>
 </html>
