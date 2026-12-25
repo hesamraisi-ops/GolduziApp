@@ -311,17 +311,28 @@ body .container:not(.hub) input.dateField:focus{outline:2px solid #60c7af}
 body .container:not(.hub) input.dateField:disabled{opacity:.65}
 body .container:not(.hub) input.dateField{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23006e63' stroke-width='1.8' stroke-linecap='round'%3E%3Crect x='3' y='5' width='18' height='16' rx='4'/%3E%3Cpath d='M7 3v4m10-4v4M3 10h18M8 15h3'/%3E%3C/svg%3E")!important;background-position:right 10px center;background-size:19px;background-repeat:no-repeat;padding-right:32px!important}
 @media(max-width:360px){body .container:not(.hub) input.dateField{background-image:none!important;padding:7px!important;font-size:13px!important}}
+</style><style>
+#serviceNotice{position:sticky;top:5px;z-index:6;display:block;margin:0 auto 12px;max-width:780px;color:#704108;background:#fff1cf;border:1px solid #edd199;font-size:14px;border-radius:15px;box-shadow:0 3px 12px #442c050a}
+#serviceNotice[hidden]{display:none}
+#serviceQueue:not(:empty){padding-bottom:8px;border-bottom:1px solid #d4e6e0}
+#serviceQueue h3{font-size:15px;margin:4px 0}
+#serviceQueue button.no124{background:#fce9eb!important;color:#9f3041!important}
+.state124{display:inline-block;padding:3px 12px;margin:6px 0;border-radius:25px;background:#f1f5f5;color:#516b70;font-size:12px}
+.state124.pending{color:#905914;background:#fff1cf}.state124.approved,.bonus124{background:#e6f6ee;color:#0c654e}.state124.rejected{background:#fdecec;color:#943149}
+.bonus124{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px;font-size:13px;padding:8px 10px;border-radius:11px;margin:7px 0;line-height:1.8}
+#adminScreen button.serviceBtn{flex-wrap:wrap}.log124 .memo{margin:5px 0}
 </style></head>
 <body>
 
     
 
 
-    <div class="container active" id="loginScreen">
+    <button id="serviceNotice" hidden type="button" aria-live="polite" onclick="studio.service()">بررسی سرویس‌ها</button>
+<div class="container active" id="loginScreen">
 <div class="brand"><svg viewBox="0 0 80 80" fill="none" stroke="#e1fff1" stroke-width="2.5"><g id="petal"><path d="M40 40C2 12 56 -16 40 40ZM40 40C78 68 24 96 40 40Z"/></g><use href="#petal" transform="rotate(45 40 40)"/><use href="#petal" transform="rotate(90 40 40)"/><use href="#petal" transform="rotate(135 40 40)"/><circle cx="40" cy="40" r="6" fill="#fcd79f" stroke="none"/></svg><h1>ماه روچ استایل</h1><small>کارگاه گلدوزی</small></div>
 <form onsubmit="event.preventDefault();doLogin()"><label>شماره موبایل<input type="tel" dir="ltr" id="phone" autocomplete="username" placeholder="۰۹۱۲ ۰۰۰ ۰۰۰۰" required></label>
 <label>رمز عبور<input type="password" id="password" autocomplete="current-password" placeholder="رمز عبور" required></label>
-<button type="submit" class="loginBtn">ورود به کارگاه</button></form><div role="status" id="loginStatus"></div><footer>نسخه ۱.۵ · ۱۲۳</footer></div>
+<button type="submit" class="loginBtn">ورود به کارگاه</button></form><div role="status" id="loginStatus"></div><footer>نسخه ۱.۵ · ۱۲۴</footer></div>
 <div class="container" id="serviceSection"><div class="section-header"><h3>سرویس چرخ‌ها</h3><button class="back-btn" onclick="routeUser()">بازگشت</button></div><div id="serviceBody"></div></div>
 <div class="container" id="ordersSection"><div class="section-header"><h3>مدیریت سفارشات</h3><button class="back-btn" onclick="routeUser()">بازگشت</button></div><div id="ordersBody"></div></div>
 <div class="container hub" id="operatorDashboard" style="max-width:510px"><div class="bar"><div class="ident"><div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6l9-4 9 4-9 4zM3 11l9 4 9-4M3 16l9 5 9-5"/></svg></div><div><b id="opWelcomeName"></b><br><small>ماه روچ استایل · <span id="operatorShiftDisplay"></span></small></div></div><button class="smallbtn" onclick="doLogout()">خروج</button></div><div id="opNotifAlert" style="display:none;background:#ffeaec;color:#95253a;padding:12px;border-radius:12px;margin-bottom:12px;cursor:pointer;font-size:14px" onclick="goToRejectedShifts()"></div><button class="primary" onclick="editingShiftId=null;isEditingDateLoading=false;document.getElementById('date').disabled=false;showSection('registerSection')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>ثبت کارکرد</button><button class="" onclick="openOpShiftList()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14v18H5zM9 8h6M9 12h6M9 16h4"/></svg>مشاهده و ویرایش کارکردها</button><button class="serviceBtn" onclick="studio.service()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M14 6l4 4 4-4a6 6 0 0 1-8 8L6 22l-4-4 8-8a6 6 0 0 1 8-8Z"/></svg>سرویس چرخ‌ها<span id="opDue"></span></button><section class="progress" id="opProgress"></section><details><summary>گزارش‌ها و حساب من</summary><div class="grid"><button class="" onclick="showSection('weeklyReportSection'); initWeeklyReport()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V9m7 11V4m7 16v-7"/></svg>گزارش هفتگی</button><button class="" onclick="showSection('monthlyReportSection'); initMonthlyReport()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v15H4zM8 3v6m8-6v6M4 11h16"/></svg>گزارش ماهانه</button></div><button class="textbtn" onclick="showSection('changePasswordSection')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 10h12v11H6zM8 10V7a4 4 0 0 1 8 0v3"/></svg>تغییر رمز عبور</button></details></div>
@@ -529,7 +540,7 @@ body .container:not(.hub) input.dateField{background-image:url("data:image/svg+x
         <div id="weeklyReportContent" style="line-height: 2; font-size: 15px;"></div>
     </div>
 
-<div class="container hub" id="adminScreen"><div class="bar"><div class="ident"><div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6l9-4 9 4-9 4zM3 11l9 4 9-4M3 16l9 5 9-5"/></svg></div><div><b id="adminWelcomeName"></b><br><small>ماه روچ استایل · مدیریت</small></div></div><button class="smallbtn" onclick="doLogout()">خروج</button></div><div class="grid four"><button class="" onclick="showSection('adminConfirmSection'); loadPendingShifts()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>تأیید کارکرد</button><button class="" onclick="showSection('adminManualSection')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>ثبت دستی</button><button class="" onclick="showSection('adminViewShiftsSection'); initAdminViewShifts()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14v18H5zM9 8h6M9 12h6M9 16h4"/></svg>مشاهده کارکرد</button><button class="" onclick="showSection('adminSearchSection'); initAdminSearch()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3a7 7 0 1 0 .01 0M15 15l6 6"/></svg>جستجوی کارکرد</button></div><button class="serviceBtn" onclick="studio.service()">سرویس چرخ‌ها<span id="admDue"></span></button><section class="progress" id="adminProgress"></section><div class="head"><h3>نمای کلی کارگاه</h3><button class="textbtn" aria-label="به‌روزرسانی" onclick="studio.load();studio.badge();workshop.load()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8a8 8 0 1 1 0 8M5 3v5h5"/></svg></button></div><div id="managerData"></div><div class="head"><h3>گزارش و مالی</h3></div><div class="grid four"><button class="" onclick="showSection('weeklyReportSection'); initWeeklyReport()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V9m7 11V4m7 16v-7"/></svg>گزارش هفتگی</button><button class="" onclick="showSection('monthlyReportSection'); initMonthlyReport()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v15H4zM8 3v6m8-6v6M4 11h16"/></svg>گزارش ماهانه</button><button class="" onclick="showSection('adminAnalysisSection'); initAdminAnalysis()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19l5-6 4 3 7-11m-6 0h6v6"/></svg>تحلیل زمان دوخت</button><button class="" onclick="showSection('adminMonthlyFinancialsSection'); initMonthlyFinancials()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18v13H3zM3 10h18M7 15h3"/></svg>مالی ماهانه</button></div><details><summary>تنظیمات و مدیریت</summary><div class="grid four"><button class="" onclick="showSection('adminSalarySection'); initSalarySettings()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h14M5 17h14M8 4v6m8 4v6"/></svg>تنظیمات حقوق</button><button class="" onclick="showSection('adminMachineSection'); loadAdminMachines()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h18v9H3zM7 10V4h10v6M8 14h8"/></svg>تنظیمات چرخ</button><button class="" onclick="showSection('adminUserSection'); loadUsers()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a4 4 0 1 0 .01 0M4 21v-2a8 6 0 0 1 16 0v2"/></svg>مدیریت کاربران</button><button class="" onclick="showSection('adminDeleteSection'); initAdminDelete()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M9 6V3h6v3M6 6l1 15h10l1-15"/></svg>حذف کارکرد</button></div></details><button class="ordersBtn" onclick="studio.orders()">مدیریت سفارشات</button></div>
+<div class="container hub" id="adminScreen"><div class="bar"><div class="ident"><div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6l9-4 9 4-9 4zM3 11l9 4 9-4M3 16l9 5 9-5"/></svg></div><div><b id="adminWelcomeName"></b><br><small>ماه روچ استایل · مدیریت</small></div></div><button class="smallbtn" onclick="doLogout()">خروج</button></div><div class="grid four"><button class="" onclick="showSection('adminConfirmSection'); loadPendingShifts()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>تأیید کارکرد</button><button class="" onclick="showSection('adminManualSection')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>ثبت دستی</button><button class="" onclick="showSection('adminViewShiftsSection'); initAdminViewShifts()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14v18H5zM9 8h6M9 12h6M9 16h4"/></svg>مشاهده کارکرد</button><button class="" onclick="showSection('adminSearchSection'); initAdminSearch()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3a7 7 0 1 0 .01 0M15 15l6 6"/></svg>جستجوی کارکرد</button></div><button class="serviceBtn" onclick="studio.service()">سرویس چرخ‌ها<span id="pendingServiceCount"></span><span id="admDue"></span></button><section class="progress" id="adminProgress"></section><div class="head"><h3>نمای کلی کارگاه</h3><button class="textbtn" aria-label="به‌روزرسانی" onclick="studio.load();studio.badge();studio.notify();workshop.load()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8a8 8 0 1 1 0 8M5 3v5h5"/></svg></button></div><div id="managerData"></div><div class="head"><h3>گزارش و مالی</h3></div><div class="grid four"><button class="" onclick="showSection('weeklyReportSection'); initWeeklyReport()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V9m7 11V4m7 16v-7"/></svg>گزارش هفتگی</button><button class="" onclick="showSection('monthlyReportSection'); initMonthlyReport()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v15H4zM8 3v6m8-6v6M4 11h16"/></svg>گزارش ماهانه</button><button class="" onclick="showSection('adminAnalysisSection'); initAdminAnalysis()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19l5-6 4 3 7-11m-6 0h6v6"/></svg>تحلیل زمان دوخت</button><button class="" onclick="showSection('adminMonthlyFinancialsSection'); initMonthlyFinancials()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18v13H3zM3 10h18M7 15h3"/></svg>مالی ماهانه</button></div><details><summary>تنظیمات و مدیریت</summary><div class="grid four"><button class="" onclick="showSection('adminSalarySection'); initSalarySettings()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h14M5 17h14M8 4v6m8 4v6"/></svg>تنظیمات حقوق</button><button class="" onclick="showSection('adminMachineSection'); loadAdminMachines()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h18v9H3zM7 10V4h10v6M8 14h8"/></svg>تنظیمات چرخ</button><button class="" onclick="showSection('adminUserSection'); loadUsers()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a4 4 0 1 0 .01 0M4 21v-2a8 6 0 0 1 16 0v2"/></svg>مدیریت کاربران</button><button class="" onclick="showSection('adminDeleteSection'); initAdminDelete()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M9 6V3h6v3M6 6l1 15h10l1-15"/></svg>حذف کارکرد</button></div></details><button class="ordersBtn" onclick="studio.orders()">مدیریت سفارشات</button></div>
     <div class="container" id="adminConfirmSection">
         <div class="section-header"><h3>تأیید کارکرد</h3><button class="back-btn" onclick="showSection('adminScreen')">بازگشت</button></div>
         
@@ -1140,9 +1151,11 @@ body .container:not(.hub) input.dateField{background-image:url("data:image/svg+x
 
         function showSection(id) {
             if(id==='ordersSection'&&userRole!=='admin')return;
+            if(id==='serviceSection')document.getElementById('serviceNotice').hidden=true;
+            if(userRole==='admin'&&id!=='serviceSection'&&id!=='adminScreen')studio.notify();
             document.querySelectorAll('.container').forEach(c => c.classList.remove('active'));
             document.getElementById(id).classList.add('active');
-            if(id==='adminScreen'||id==='operatorDashboard'){studio.load();studio.badge();if(id==='operatorDashboard')checkOperatorNotifications();else workshop.load()}
+            if(id==='adminScreen'||id==='operatorDashboard'){studio.load();studio.badge();studio.notify();if(id==='operatorDashboard')checkOperatorNotifications();else workshop.load()}
             window.scrollTo(0,0);
             if(id === 'registerSection') {
                 if (!editingShiftId) {
@@ -2250,6 +2263,15 @@ if (photoFile) {
             }
         }
 
+        function serviceLine(data,op,m,canSee){
+            const rows=op===null?Object.values(data.service_bonuses||{}):[data.service_bonuses?.[op]||{}];
+            let needles=0,amount=0,missing=false;
+            for(const row of rows){const award=row[m];if(!award)continue;needles+=award.needles||0;amount+=award.amount||0;missing=missing||award.unpriced}
+            return '<div class="bonus124"><span>پاداش سرویس چرخ</span><strong>'+formatNum(needles)+' سوزن'+(canSee&&needles?' · '+(missing?'نرخ ثبت نشده':formatNum(amount)+' تومان'):'')+'</strong></div>';
+        }
+        function machineSalary(data,m,op){
+            return op===null?Object.values(data.op_machine_salaries||{}).reduce((a,r)=>a+(r[m]||0),0):data.op_machine_salaries?.[op]?.[m]||0;
+        }
         async function loadWeeklyReport() {
             const year = document.getElementById('reportYear').value;
             const month = document.getElementById('reportMonth').value;
@@ -2266,7 +2288,7 @@ if (photoFile) {
                 const data = await res.json();
                 
                 if (data.status === 'empty') {
-                    div.innerHTML = `<div style="text-align:center; padding:20px;"><h3>data.week_title || ''}</h3><p>هیچ کارکردی در این هفته ثبت نشده است.</p></div>`;
+                    div.innerHTML = `<div style="text-align:center; padding:20px;"><h3>${data.week_title || ''}</h3><p>هیچ کارکردی در این هفته ثبت نشده است.</p></div>`;
                     return;
                 }
                 
@@ -2307,10 +2329,11 @@ if (photoFile) {
                     for (const [mach, work] of Object.entries(machines)) {
                         if (mach.includes('چادر')) continue; 
                         let machAvg = (data.op_machine_averages && data.op_machine_averages[op_key] && data.op_machine_averages[op_key][mach]) ? data.op_machine_averages[op_key][mach] : 0;
-                        let machSal = canSee ? Math.round(work * price) : 0;
+                        let machSal = canSee ? machineSalary(data,mach,op_key) : 0;
 
                         html += `<div style="background:#e3f2fd; padding:12px; border-radius:8px; margin-top:15px; border:1px solid #90caf9;">
                             <h5 style="margin:0 0 10px 0; color:#1565c0; font-size:15px; text-align:center; border-bottom:1px solid #bbdefb; padding-bottom:5px;">⚙️ ${toPersianDigits(mach)}</h5>
+                            ${serviceLine(data,op_key,mach,canSee)}
                             <div style="display:flex; justify-content:space-between; margin-bottom:5px; font-size:13px; color:#0d47a1;"><span>کارکرد</span><span>${formatNum(work)} سوزن</span></div>
                             ${canSee ? `<div style="display:flex; justify-content:space-between; margin-bottom:5px; font-size:13px; color:#27ae60;"><span>حقوق</span><span>${formatNum(machSal)} تومان</span></div>` : ''}
                             <div style="display:flex; justify-content:space-between; margin-bottom:0; font-size:12px; color:#7f8c8d;"><span>میانگین روزانه</span><span>${formatNum(machAvg)}</span></div>
@@ -2327,12 +2350,13 @@ if (photoFile) {
 
                         let clothesSal = Math.round(clothesWork * price);
                         let chadorSal = data.chador_salaries[op_key] || 0;
-                        let totalChadorSal = clothesSal + chadorSal;
+                        let totalChadorSal = machineSalary(data,chadorMach,op_key);
                         let clothesAvg = Math.round(clothesWork / days);
                         let chadorAvg = Math.round(chadorCount / days);
 
                         html += `<div style="background:#f3e5f5; padding:12px; border-radius:8px; margin-top:15px; border:1px solid #ce93d8;">
                             <h5 style="margin:0 0 10px 0; color:#8e44ad; font-size:15px; text-align:center; border-bottom:1px solid #e1bee7; padding-bottom:5px;">🧵 ${toPersianDigits(chadorMach)}</h5>
+                            ${serviceLine(data,op_key,chadorMach,canSee)}
                             <div style="display:flex; justify-content:space-between; margin-bottom:5px; font-size:13px;"><span>لباس</span><span>${formatNum(clothesWork)} سوزن</span></div>
                             ${canSee ? `<div style="display:flex; justify-content:space-between; margin-bottom:5px; font-size:13px; color:#27ae60;"><span>حقوق لباس</span><span>${formatNum(clothesSal)} تومان</span></div>` : ''}
                             <div style="display:flex; justify-content:space-between; margin-bottom:10px; font-size:12px; color:#7f8c8d;"><span>میانگین کارکرد روزانه</span><span>${formatNum(clothesAvg)}</span></div>
@@ -2361,9 +2385,10 @@ if (photoFile) {
                     // Render Grand Total Boxes for Normal Machines
                     for (const [mach, dataObj] of Object.entries(data.machine_totals)) {
                         if (mach.includes('چادر')) continue;
-                        let machSal = Math.round(dataObj.total * price);
+                        let machSal = machineSalary(data,mach,null);
                         html += `<div style="background:#e3f2fd; padding:12px; border-radius:8px; margin-bottom:15px; border:1px solid #90caf9;">
                             <h5 style="margin:0 0 10px 0; color:#1565c0; font-size:15px; text-align:center; border-bottom:1px solid #bbdefb; padding-bottom:5px;">⚙️ ${toPersianDigits(mach)}</h5>
+                            ${serviceLine(data,null,mach,true)}
                             <div style="display:flex; justify-content:space-between; margin-bottom:5px; font-size:13px; color:#0d47a1;"><span>کارکرد کل</span><span>${formatNum(dataObj.total)} سوزن</span></div>
                             <div style="display:flex; justify-content:space-between; margin-bottom:5px; font-size:13px; color:#27ae60;"><span>مجموع حقوق</span><span>${formatNum(machSal)} تومان</span></div>
                             <div style="display:flex; justify-content:space-between; margin-bottom:0; font-size:12px; color:#7f8c8d;"><span>میانگین روزانه</span><span>${formatNum(dataObj.avg)}</span></div>
@@ -2377,12 +2402,13 @@ if (photoFile) {
                         let grandChadorCount = totalChadorCount;
                         let grandClothesSal = Math.round(grandClothesWork * price);
                         let grandChadorSal = Object.values(data.chador_salaries).reduce((a, b) => a + b, 0);
-                        let grandTotalSal = grandClothesSal + grandChadorSal;
+                        let grandTotalSal = machineSalary(data,chadorMachName,null);
                         let grandClothesAvg = Math.round(grandClothesWork / days);
                         let grandChadorAvg = Math.round(grandChadorCount / days);
 
                         html += `<div style="background:#f3e5f5; padding:12px; border-radius:8px; margin-bottom:15px; border:1px solid #ce93d8;">
                             <h5 style="margin:0 0 10px 0; color:#8e44ad; font-size:15px; text-align:center; border-bottom:1px solid #e1bee7; padding-bottom:5px;">🧵 ${toPersianDigits(chadorMachName)} (کل دو شیفت)</h5>
+                            ${serviceLine(data,null,chadorMachName,true)}
                             <div style="display:flex; justify-content:space-between; margin-bottom:5px; font-size:13px;"><span>لباس کل</span><span>${formatNum(grandClothesWork)} سوزن</span></div>
                             <div style="display:flex; justify-content:space-between; margin-bottom:5px; font-size:13px; color:#27ae60;"><span>حقوق لباس</span><span>${formatNum(grandClothesSal)} تومان</span></div>
                             <div style="display:flex; justify-content:space-between; margin-bottom:10px; font-size:12px; color:#7f8c8d;"><span>میانگین کارکرد روزانه</span><span>${formatNum(grandClothesAvg)}</span></div>
@@ -2447,7 +2473,7 @@ function backFromMonthly() {
                 const data = await res.json();
                 
                 if (data.status === 'empty') {
-                    div.innerHTML = `<div style="text-align:center; padding:20px;"><h3>data.month_title}</h3><p>هیچ کارکردی در این ماه ثبت نشده است.</p></div>`;
+                    div.innerHTML = `<div style="text-align:center; padding:20px;"><h3>${data.month_title}</h3><p>هیچ کارکردی در این ماه ثبت نشده است.</p></div>`;
                     return;
                 }
                 
@@ -2497,11 +2523,13 @@ function backFromMonthly() {
                             machReward = data.machine_financials[op_key][mach].reward || 0;
                             machPenalty = data.machine_financials[op_key][mach].penalty || 0;
                         }
-                        let finalMachSal = machSal + machReward - machPenalty;
+                        let finalMachSal = machineSalary(data,mach,op_key);
+                        machSal=finalMachSal-machReward+machPenalty-(data.service_bonuses?.[op_key]?.[mach]?.amount||0);
                         shiftTotalSalary += finalMachSal;
 
                         html += `<div style="background:#e3f2fd; padding:12px; border-radius:8px; margin-top:15px; border:1px solid #90caf9;">
                             <h5 style="margin:0 0 10px 0; color:#1565c0; font-size:15px; text-align:center; border-bottom:1px solid #bbdefb; padding-bottom:5px;">⚙️ ${toPersianDigits(mach)}</h5>
+                            ${serviceLine(data,op_key,mach,canSee)}
                             <div style="display:flex; justify-content:space-between; margin-bottom:5px; font-size:13px; color:#0d47a1;"><span>کارکرد</span><span>${formatNum(work)} سوزن</span></div>
                             ${canSee ? `
                                 <div style="display:flex; justify-content:space-between; margin-bottom:5px; font-size:13px; color:#27ae60;"><span>حقوق پایه</span><span>${formatNum(machSal)} تومان</span></div>
@@ -2531,7 +2559,7 @@ function backFromMonthly() {
                             machPenalty = data.machine_financials[op_key][chadorMach].penalty || 0;
                         }
 
-                        let totalChadorSal = clothesSal + chadorSal + machReward - machPenalty;
+                        let totalChadorSal = machineSalary(data,chadorMach,op_key);
                         shiftTotalSalary += totalChadorSal;
                         
                         let clothesAvg = Math.round(clothesWork / days);
@@ -2539,6 +2567,7 @@ function backFromMonthly() {
 
                         html += `<div style="background:#f3e5f5; padding:12px; border-radius:8px; margin-top:15px; border:1px solid #ce93d8;">
                             <h5 style="margin:0 0 10px 0; color:#8e44ad; font-size:15px; text-align:center; border-bottom:1px solid #e1bee7; padding-bottom:5px;">🧵 ${toPersianDigits(chadorMach)}</h5>
+                            ${serviceLine(data,op_key,chadorMach,canSee)}
                             <div style="display:flex; justify-content:space-between; margin-bottom:5px; font-size:13px;"><span>لباس</span><span>${formatNum(clothesWork)} سوزن</span></div>
                             ${canSee ? `<div style="display:flex; justify-content:space-between; margin-bottom:5px; font-size:13px; color:#27ae60;"><span>حقوق لباس</span><span>${formatNum(clothesSal)} تومان</span></div>` : ''}
                             <div style="display:flex; justify-content:space-between; margin-bottom:10px; font-size:12px; color:#7f8c8d;"><span>میانگین کارکرد روزانه</span><span>${formatNum(clothesAvg)}</span></div>
@@ -2562,7 +2591,7 @@ function backFromMonthly() {
                             shiftReward = data.shift_financials[op_key].reward || 0;
                             shiftPenalty = data.shift_financials[op_key].penalty || 0;
                         }
-                        shiftTotalSalary += shiftReward - shiftPenalty;
+                        shiftTotalSalary = data.op_salaries[op_key] || 0;
 
                         html += `<div style="background:#e8f8f5; padding:10px; border-radius:5px; text-align:center; font-weight:bold; color:#16a085; margin-top:15px; border:1px solid #a3e4d7;">💰 مجموع حقوق این شیفت: ${formatNum(shiftTotalSalary)} تومان</div>`;
                         
@@ -2586,9 +2615,10 @@ function backFromMonthly() {
                     // Render Grand Total Boxes for Normal Machines
                     for (const [mach, dataObj] of Object.entries(data.machine_totals)) {
                         if (mach.includes('چادر')) continue;
-                        let machSal = Math.round(dataObj.total * price);
+                        let machSal = machineSalary(data,mach,null);
                         html += `<div style="background:#e3f2fd; padding:12px; border-radius:8px; margin-bottom:15px; border:1px solid #90caf9;">
                             <h5 style="margin:0 0 10px 0; color:#1565c0; font-size:15px; text-align:center; border-bottom:1px solid #bbdefb; padding-bottom:5px;">⚙️ ${toPersianDigits(mach)}</h5>
+                            ${serviceLine(data,null,mach,true)}
                             <div style="display:flex; justify-content:space-between; margin-bottom:5px; font-size:13px; color:#0d47a1;"><span>کارکرد کل</span><span>${formatNum(dataObj.total)} سوزن</span></div>
                             <div style="display:flex; justify-content:space-between; margin-bottom:5px; font-size:13px; color:#27ae60;"><span>مجموع حقوق</span><span>${formatNum(machSal)} تومان</span></div>
                             <div style="display:flex; justify-content:space-between; margin-bottom:0; font-size:12px; color:#7f8c8d;"><span>میانگین روزانه</span><span>${formatNum(dataObj.avg)}</span></div>
@@ -2610,17 +2640,10 @@ function backFromMonthly() {
                         let grandChadorAvg = Math.round(grandChadorCount / days);
 
                         // محاسبه مجموع حقوق نهایی چادری (شامل پاداش/جریمه‌های چرخ چادری)
-                        let grandFinalChadorSal = grandClothesSal + grandChadorSal;
-                        for (const op_key in data.machine_financials) {
-                            for (const m in data.machine_financials[op_key]) {
-                                if (m.includes('چادر')) {
-                                    grandFinalChadorSal += (data.machine_financials[op_key][m].reward || 0) - (data.machine_financials[op_key][m].penalty || 0);
-                                }
-                            }
-                        }
-
+                        let grandFinalChadorSal = machineSalary(data,chadorMachName,null);
                         html += `<div style="background:#f3e5f5; padding:12px; border-radius:8px; margin-bottom:15px; border:1px solid #ce93d8;">
                             <h5 style="margin:0 0 10px 0; color:#8e44ad; font-size:15px; text-align:center; border-bottom:1px solid #e1bee7; padding-bottom:5px;">🧵 ${toPersianDigits(chadorMachName)} (کل دو شیفت)</h5>
+                            ${serviceLine(data,null,chadorMachName,true)}
                             <div style="display:flex; justify-content:space-between; margin-bottom:5px; font-size:13px;"><span>لباس کل</span><span>${formatNum(grandClothesWork)} سوزن</span></div>
                             <div style="display:flex; justify-content:space-between; margin-bottom:5px; font-size:13px; color:#27ae60;"><span>حقوق لباس</span><span>${formatNum(grandClothesSal)} تومان</span></div>
                             <div style="display:flex; justify-content:space-between; margin-bottom:10px; font-size:12px; color:#7f8c8d;"><span>میانگین کارکرد روزانه</span><span>${formatNum(grandClothesAvg)}</span></div>
@@ -3536,7 +3559,7 @@ function initSalarySettings() {
    const rs=data.shifts;if(!Array.isArray(rs))throw Error();
    rows=rs.filter(r=>days.includes(dateOf(r))).sort((a,b)=>dateOf(b).localeCompare(dateOf(a))||b.id-a.id);
    render();
-  }catch(e){if(seq===generation)target.innerHTML=hint('دریافت خلاصه ممکن نشد.')+'<button onclick="studio.load();studio.badge();workshop.load()">تلاش دوباره</button>'}
+  }catch(e){if(seq===generation)target.innerHTML=hint('دریافت خلاصه ممکن نشد.')+'<button onclick="studio.load();studio.badge();studio.notify();workshop.load()">تلاش دوباره</button>'}
   finally{clearTimeout(timer)}
  }
  return {load,day:i=>{chosen=i;render()},filter:s=>{shift=s;render()},by:k=>{group=k;render()}};
@@ -3610,7 +3633,7 @@ const studio=(()=>{
   if(f.dataset.original!==JSON.stringify(body)){f.dataset.original=JSON.stringify(body);f.dataset.ticket=ticket()}
   if(method!=='PUT')body.ticket=f.dataset.ticket;
   b.disabled=true;
-  try{await request(path,body,method);showToast('ذخیره شد','success');done()}
+  try{await request(path,body,method);showToast(path==='cycles'?'برای تأیید مدیر ارسال شد':'ذخیره شد','success');done()}
   catch(err){showToast('ذخیره تأیید نشد. اطلاعات و اتصال را بررسی کنید.','error')}
   finally{b.disabled=false}
  }
@@ -3630,22 +3653,75 @@ const studio=(()=>{
   if(o.reset_period<=o.start_counter||o.service_interval>1e10)return showToast('فاصلهٔ سرویس و دورهٔ شمارنده را بررسی کنید','error');
   submit(e,'admin/machines/'+encodeURIComponent(f.dataset.wheel),o,machines,'PUT')
  }
- let history=[];
- function filter(m){
-  const list=history.filter(r=>!m||r.machine===m);
-  get('serviceHistory').innerHTML=list.map(r=>'<article class="card"><div class="card-header"><b>'+fa(r.machine)+' · '+esc(r.kind)+'</b><small>'+fa(r.date)+'</small></div>'+esc(r.author)+' '+esc(r.shift)+'<div class="memo">'+esc(r.note)+'</div></article>').join('')||'سابقه‌ای ثبت نشده است.'
+ let history=[],refreshId=0,seen=new Set(),polling=false;
+ function card(r,review=false){
+  const status={approved:'تأیید شده',rejected:'رد شده',pending:'در انتظار تأیید',legacy:'سابقهٔ قبلی'}[r.state]||'سابقهٔ قبلی';
+  const score=r.state==='pending'?r.proposed:r.bonus;
+  return '<article class="card log124"><div class="card-header"><b>'+fa(r.machine)+' · '+esc(r.kind)+'</b><small>'+fa(r.date)+'</small></div>'+
+   '<div class="who124">'+esc(r.author)+(r.shift?' · شیفت '+esc(r.shift):'')+'</div><div class="memo">'+esc(r.note)+'</div>'+
+   (score?'<div class="bonus124">'+(r.state==='pending'?'پس از تأیید':'پاداش سرویس چرخ')+' · '+n(score)+' سوزن</div>':'')+
+   (review?(!r.shift?'<label>شیفت انجام‌دهنده<select required><option value="">انتخاب شیفت</option><option>صبح</option><option>شب</option></select></label>':'')+
+   '<div class="card-actions"><button type="button" onclick="studio.review(this,'+r.id+',true)">تأیید سرویس</button><button type="button" class="no124" onclick="studio.review(this,'+r.id+',false)">رد</button></div>':
+   '<span class="state124 '+esc(r.state)+'">'+status+'</span>')+'</article>';
  }
- async function service(){
-  showSection('serviceSection');const el=get('serviceBody');el.innerHTML='دریافت گزارش‌ها…';
+ function filter(m){
+  const list=history.filter(r=>(!m||r.machine===m)&&(!admin()||r.state!=='pending'));
+  get('serviceHistory').innerHTML=list.map(r=>card(r)).join('')||'سابقه‌ای ثبت نشده است.'
+ }
+ function renderQueue(){
+  const el=get('serviceQueue');if(!el||!admin())return;
+  const pending=history.filter(r=>r.state==='pending');
+  el.innerHTML=pending.length?'<h3>در انتظار تأیید · '+n(pending.length)+'</h3>'+pending.map(r=>card(r,true)).join(''):'';
+ }
+ async function review(btn,id,yes){
+  if(!admin()||btn.disabled)return;
+  const box=btn.closest('article'),shift=box.querySelector('select')?.value;
+  if(yes&&shift==='')return showToast('شیفت انجام‌دهنده را انتخاب کنید','info');
+  const item=history.find(r=>r.id===id);
+  if(!item||!window.confirm((yes?'تأیید':'رد')+' سرویس '+item.machine+' · '+item.kind+' · '+(item.shift||shift||'')+(yes&&item.proposed?'\nپاداش '+n(item.proposed)+' سوزن':'')+'؟'))return;
+  box.querySelectorAll('button').forEach(b=>b.disabled=true);
   try{
-   const res=await request('cycles?history=true'),ms=res.machines;history=pickUI.sort(res.logs.slice().reverse());
+   await request('admin/service_review/'+id,{state:yes?'approved':'rejected',shift});
+   showToast(yes?'سرویس تأیید شد':'سرویس رد شد','success');
+   if(get('serviceSection').classList.contains('active'))await service();
+   notify();
+  }catch(e){showToast('تصمیم ثبت نشد. وضعیت را دوباره بررسی کنید.','error');box.querySelectorAll('button').forEach(b=>b.disabled=false)}
+ }
+ async function notify(){
+  if(!admin()||!authToken||document.hidden||polling)return;
+  polling=true;
+  try{
+   const res=await request('admin/service_inbox'),list=res.items;
+   const badge=get('pendingServiceCount'),banner=get('serviceNotice');
+   const count=list.length;
+   badge.textContent=count?' · '+n(count)+' منتظر تأیید':'';
+   const fresh=list.filter(r=>!seen.has(r.id));
+   const page=get('serviceSection').classList.contains('active');
+   const visible=page?list.filter(r=>!history.some(h=>h.id===r.id&&h.state==='pending')):list;
+   banner.hidden=!visible.length;
+   banner.textContent=visible.length===1?'سرویس '+visible[0].machine+' · '+visible[0].kind+' · '+(visible[0].shift||'')+' | بررسی':n(visible.length)+' سرویس برای بررسی';
+   if(fresh.length){
+    for(const r of fresh)seen.add(r.id);
+    const last=fresh[fresh.length-1];
+    showToast(fresh.length===1?'ثبت سرویس · '+fa(last.machine)+' · '+esc(last.kind)+' · '+esc(last.shift):n(fresh.length)+' درخواست سرویس برای تأیید','info');
+   }
+  }catch(e){get('pendingServiceCount').textContent=' · بررسی مجدد'}
+  finally{polling=false}
+ }
+ document.addEventListener('visibilitychange',notify);
+ window.addEventListener('focus',notify);
+ window.setInterval(notify,15000);
+ async function service(){
+  const serial=++refreshId;showSection('serviceSection');const el=get('serviceBody');el.innerHTML='دریافت گزارش‌ها…';
+  try{
+   const res=await request('cycles?history=true'),ms=res.machines;if(serial!==refreshId)return;history=pickUI.sort(res.logs.slice().reverse());
    const options=ms.map(m=>'<option value="'+esc(m.machine)+'">'+fa(m.machine)+'</option>').join('');
-   el.innerHTML=ms.map(m=>'<article class="cycle '+(due(m)?'due':'')+'">'+pair(fa(m.machine),!m.interval?'یادآور خاموش':due(m)?'موعد سرویس':n(m.interval-m.used)+' سوزن مانده')+
+   el.innerHTML='<div id="serviceQueue"></div>'+ms.map(m=>'<article class="cycle '+(due(m)?'due':'')+'">'+pair(fa(m.machine),!m.interval?'یادآور خاموش':due(m)?'موعد سرویس':n(m.interval-m.used)+' سوزن مانده')+
     (m.interval?'<progress max="'+m.interval+'" value="'+Math.min(m.interval,m.used)+'"></progress><small>'+n(m.used)+' از '+n(m.interval)+' سوزن</small>':'')+
     (m.last?' <small>آخرین سرویس '+fa(m.last)+'</small>':'')+(m.unknown?'<div>شمارندهٔ '+n(m.unknown)+' کارکرد نیاز به بررسی دارد.</div>':'')+'</article>').join('')+
-    '<details class="panel"><summary>＋ ثبت سرویس انجام‌شده</summary><form onsubmit="studio.log(event)"><label>چرخ<select required name="machine"><option value="">انتخاب چرخ</option>'+options+'</select></label><label>نوع سرویس<select required name="kind"><option value="">انتخاب سرویس</option>'+['روغن‌کاری','نظافت','بازبینی','تعمیر','سرویس کامل'].map(k=>'<option>'+k+'</option>').join('')+'</select></label><label>توضیحات<textarea name="note" rows="3" maxlength="400"></textarea></label><small>با ثبت سرویس، شمارش از آخرین کارکرد تأییدشدهٔ چرخ آغاز می‌شود.</small><button type="submit">ثبت و شروع دورهٔ بعد</button></form></details>'+
+    '<details class="panel"><summary>＋ ثبت سرویس انجام‌شده</summary><form onsubmit="studio.log(event)"><label>چرخ<select required name="machine"><option value="">انتخاب چرخ</option>'+options+'</select></label>'+(admin()?'<label>شیفت انجام‌دهنده<select name="shift" required><option value="">انتخاب شیفت</option><option>صبح</option><option>شب</option></select></label>':'')+'<label>نوع سرویس<select required name="kind"><option value="">انتخاب سرویس</option>'+['نظافت و روغن‌کاری','گریس‌کاری','تعمیر','سرویس کامل'].map((k,i)=>'<option value="'+k+'">'+k+(i===0?' · ۲۰٬۰۰۰ سوزن':i===1?' · ۶۰٬۰۰۰ سوزن':'')+'</option>').join('')+'</select></label><label>توضیحات<textarea name="note" rows="3" maxlength="400"></textarea></label><small>پاداش و شروع دورهٔ بعد فقط پس از تأیید مدیر اعمال می‌شود.</small><button type="submit">ارسال برای تأیید</button></form></details>'+
     '<h3>سوابق سرویس</h3><select aria-label="فیلتر چرخ" onchange="studio.filter(this.value)"><option value="">همه چرخ‌ها</option>'+options+'</select><div id="serviceHistory"></div>';
-   filter('')
+   renderQueue();filter('');if(admin())notify()
   }catch(e){el.innerHTML='<button onclick="studio.service()">دریافت دوباره</button>'}
  }
  function log(e){e.preventDefault();submit(e,'cycles',Object.fromEntries(new FormData(e.target)),service)}
@@ -3664,7 +3740,7 @@ const studio=(()=>{
   catch(e){el.innerHTML='<button onclick="studio.users()">تلاش دوباره</button>'}
  }
  function user(e){e.preventDefault();const f=e.target;submit(e,'admin/users/'+f.dataset.id,{shift_type:null,...Object.fromEntries(new FormData(f))},users,'PUT')}
- return {load,lines,badge,machines,update,service,filter,log,orders,order,users,user}
+ return {load,lines,badge,review,notify,machines,update,service,filter,log,orders,order,users,user}
 })();
 
 document.addEventListener('DOMContentLoaded',()=>{
