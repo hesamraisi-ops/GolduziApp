@@ -144,6 +144,60 @@ window.__goBackToCtx = function() {
         }
     </style>
 
+<style>:root{--ink:#172f3c;--muted:#526b77;--sea:#006d63;--line:#dee7e8;--pale:#e1f5ef}
+body{margin:0;background:#f3f6f7;color:var(--ink);padding:18px 14px 38px;font-family:Vazirmatn,'Noto Sans Arabic',Tahoma,sans-serif}
+button,select,input,textarea{font-family:inherit;touch-action:manipulation}
+button:active{transform:translateY(1px)}button:focus-visible,summary:focus-visible,input:focus,textarea:focus,select:focus{outline:3px solid #61cdb4;outline-offset:2px}
+.container{border-radius:20px;box-shadow:0 3px 18px #0c303709;padding:18px}
+.container.hub{max-width:920px;padding:0;background:none;box-shadow:none}
+.hub *{box-sizing:border-box}.hub button{margin:0;font-size:14px;color:var(--ink);background:#fff;min-height:46px;border-radius:13px;display:flex;gap:9px;align-items:center;justify-content:center;line-height:1.7;padding:12px;border:1px solid var(--line)}
+.hub .bar,.hub .pair,.hub .head,.hub .logrow{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.hub .bar{margin:0 1px 18px}.hub .bar b{font-size:17px}.hub small,.hub .fine{font-size:12px;color:var(--muted);line-height:1.8}
+.hub .smallbtn{padding:7px 11px;min-height:40px;font-size:12px;width:auto}
+.hub .ident{display:flex;align-items:center;gap:10px;min-width:0;overflow-wrap:anywhere}
+.hub .logo{display:grid;place-items:center;background:var(--sea);color:white;width:43px;height:43px;border-radius:15px;flex:none}
+.hub svg{flex:none;width:21px;height:21px}.hub .logo svg{width:28px;height:28px}
+.hub .head{margin:18px 1px 10px}.hub h3,.hub h2{margin:0;text-align:right;color:inherit;font-size:16px}
+.hub .hero{position:relative;isolation:isolate;background:linear-gradient(115deg,#106960,#103d42 80%);color:white;padding:20px;border-radius:20px;overflow:hidden}
+.hub .hero:before{content:"";position:absolute;z-index:-1;left:-93px;top:-72px;width:248px;height:235px;border-radius:49% 25% 46% 37%;transform:rotate(34deg);background:repeating-radial-gradient(ellipse at 45% 56%,transparent 0 6px,#a4f5db32 7px 8px,transparent 9px 11px)}
+.hub .hero small{color:#d3efe9}.hub .hero .big{font-size:31px;line-height:1.6;display:block;font-weight:800;letter-spacing:-.5px;font-variant-numeric:tabular-nums}
+.hub .hero .big em{font-size:13px;font-weight:400;font-style:normal;letter-spacing:0}
+.hub .hero .pair{margin-top:13px;border-top:1px solid #ffffff33;padding-top:11px;align-items:flex-start}
+.hub .hero .pair>div{flex:1}.hub .hero .pair b{display:block;font-size:15px}
+.hub .primary,#submitBtn:not(:disabled),#manSubmitBtn:not(:disabled),#loginScreen button:not(:disabled){background:var(--sea);color:white;border:none;font-size:17px;min-height:55px;border-radius:14px}
+.hub .primary{margin-bottom:10px}.hub .grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.hub .grid button{justify-content:flex-start;text-align:right;font-size:13px;min-height:54px;padding:10px}
+.hub .grid svg{color:var(--sea)}.hub .box,.hub details{background:white;border:1px solid var(--line);border-radius:16px;padding:14px;margin-top:12px;min-width:0}
+.hub .box h3{margin-bottom:8px}.hub .logrow{padding:11px 0;font-size:13px;overflow-wrap:anywhere}
+.hub .logrow+.logrow{border-top:1px solid var(--line)}.hub .pill{padding:4px 9px;font-size:12px;border-radius:10px;white-space:nowrap;color:#096754;background:var(--pale)}
+.hub .pending{background:#fff1d6;color:#885000}.hub .rejected{color:#a3343e;background:#ffeaec}
+.hub .range{display:flex;background:#e4ebed;border-radius:12px;padding:3px;gap:3px;margin-bottom:12px}
+.hub .range button{background:none;border:0;color:var(--muted);padding:6px;min-height:38px;font-size:13px;border-radius:10px}
+.hub .range button[aria-pressed=true]{background:white;color:var(--sea);box-shadow:0 2px 4px #103d4212}
+.hub .plot{display:flex;gap:4px;align-items:end;direction:rtl;margin:15px 0 0}
+.hub .plot button{flex:1;min-width:0;flex-direction:column;gap:5px;font-size:11px;font-weight:500;background:transparent;border:none;padding:4px 0;color:var(--muted)}
+.hub .plot i{display:block;width:60%;max-width:38px;border-radius:6px 6px 3px 3px;background:#8ed3c4}
+.hub .plot button[aria-pressed=true]{background:#edf8f5;color:var(--sea);font-weight:bold}
+.hub .plot button[aria-pressed=true] i{background:var(--sea)}
+.hub .meter{height:7px;border-radius:8px;background:#edf3f4;margin-top:6px;overflow:hidden}.hub .meter i{background:#169781;display:block;height:100%;border-radius:8px}
+.hub .metric{margin-top:15px;font-size:13px}.hub .metric .pair{flex-wrap:wrap;overflow-wrap:anywhere}
+.hub summary,#registerSection summary{cursor:pointer;font-weight:bold;font-size:14px;min-height:30px;line-height:2}
+.hub details[open] summary{margin-bottom:12px}.hub .empty{padding:16px 0;text-align:center;color:var(--muted);font-size:13px}
+.hub .call{margin-top:10px;color:#78501b;background:#fff4dd;border-color:#f1dbb2;justify-content:space-between}
+.hub .textbtn{background:none;color:var(--sea);padding:4px 8px;min-height:39px;border:none;width:auto;font-size:13px}
+.hub .numbers{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:10px}
+.hub .numbers div{padding:10px 4px;text-align:center;border:1px solid var(--line);background:white;border-radius:13px}.hub .numbers b{display:block;font-size:20px}
+#registerSection input:not([type=checkbox]),#registerSection select,#registerSection textarea,#loginScreen input,#manualForm input:not([type=checkbox]),#manualForm select,#manualForm textarea{border:1px solid #cbdadd;border-radius:12px;background:#f9fbfb;color:var(--ink);margin-top:5px}
+#registerSection details{background:#f0f6f6;padding:10px 12px;border-radius:12px;margin-bottom:14px}
+#registerSection .today-btn{background:#e5f5ef;color:var(--sea);margin-top:-7px}
+.section-header .back-btn{color:#34515c;background:#eaf0f1;min-height:42px;border-radius:12px}
+.parts-container label{display:flex;align-items:center;padding:8px 10px;border:1px solid var(--line);border-radius:10px;gap:5px;font-size:14px;cursor:pointer}
+.parts-container input{width:17px;height:17px;margin:0;accent-color:var(--sea)}.parts-container label:has(input:checked){background:var(--pale);color:var(--sea);border-color:var(--sea)}
+#registerSection .zero-checkbox,#manualForm .zero-checkbox{border-radius:12px;font-size:14px}input[type=checkbox]{accent-color:var(--sea)}
+#loginScreen{margin:8vh auto 0}#loginScreen h2{margin:5px 0 24px}#loginScreen label{font-size:14px}
+@media(min-width:720px){.hub .columns{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}.hub .grid.four{grid-template-columns:repeat(4,1fr)}.hub .hero{padding:24px}.hub .hero .big{font-size:37px}}
+@media(max-width:365px){.hub .grid button{font-size:12px;padding:8px;gap:5px}.hub .hero{padding:15px}.hub .hero .big{font-size:27px}.hub .bar b{font-size:15px}.hub .plot button{font-size:10px}}
+</style>
 </head>
 <body>
 
@@ -162,39 +216,25 @@ window.__goBackToCtx = function() {
             <p style="color: #666; font-size: 12px; line-height: 1.6;">ثبت کارکرد، محاسبه تولید و گزارش عملکرد شیفت‌های ماه روچ استایل</p>
         </div>
 
-        <input type="tel" id="phone" placeholder="۰۹۱۲۳۴۵۶۷۸۹">
-        <input type="password" id="password" placeholder="****">
+        <input type="tel" id="phone" autocomplete="username" placeholder="شماره موبایل">
+        <input type="password" id="password" autocomplete="current-password" placeholder="رمز عبور">
         <button onclick="doLogin()">ورود</button>
         <div id="loginStatus" style="color: red; text-align:center;"></div>
         <div style="text-align: center; margin-top: 25px; color: #888; font-size: 12px;">
             <p style="margin-bottom: 5px; font-weight: bold; color: #673ab7;">دقت در ثبت، نظم در تولید</p>
             <p style="margin-bottom: 10px; font-size: 10px; letter-spacing: 1px; color: #999;">MAHROCH STYLE | EMBROIDERY MANAGEMENT</p>
-            <p style="font-size: 11px;">نسخه ۱.۵</p>
+            <p style="font-size: 11px;">نسخه ۱.۵ · داشبورد جدید</p>
         </div>
 
     </div>
 
-    <div class="container" id="operatorDashboard" style="max-width: 400px;">
-        <button class="logout-btn" onclick="doLogout()">خروج</button>
-        <h2 id="opWelcomeName" style="color:#2c3e50; text-align:center; font-size:18px; margin-bottom:20px;"></h2>
-        <div id="opNotifAlert" style="display:none; background:#f8d7da; color:#721c24; padding:10px; border-radius:8px; margin-bottom:15px; text-align:center; font-weight:bold; cursor:pointer; border: 1px solid #f5c6cb;" onclick="goToRejectedShifts()"></div>
-        <div id="operatorShiftDisplay" style="text-align: center;"></div>
-        <div class="dashboard-btns">
-            <button class="btn-manual" style="background:#8e44ad;" onclick="showSection('registerSection')">📝<br>ثبت کارکرد</button>
-            <button class="btn-view" style="background: #2980b9;" onclick="openOpShiftList()">📋<br>مشاهده کارکردها</button>
-            <button class="btn-report" style="background: #27ae60; grid-column: span 1;" onclick="showSection('weeklyReportSection'); initWeeklyReport()">📅<br>گزارش هفتگی</button>
-            <button class="btn-report" style="background: #2980b9; grid-column: span 1;" onclick="showSection('monthlyReportSection'); initMonthlyReport()">📅<br>گزارش ماهانه</button>
-            <button class="btn-manual" style="background: #e74c3c; grid-column: span 2;" onclick="showSection('changePasswordSection')">🔐<br>تغییر رمز عبور</button>
-            
-        </div>
-    </div>
-
+<div class="container hub" id="operatorDashboard" style="max-width:510px"><div class="bar"><div class="ident"><div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6l9-4 9 4-9 4zM3 11l9 4 9-4M3 16l9 5 9-5"/></svg></div><div><b id="opWelcomeName"></b><br><small>ماه روچ استایل · <span id="operatorShiftDisplay"></span></small></div></div><button class="smallbtn" onclick="doLogout()">خروج</button></div><div id="opNotifAlert" style="display:none;background:#ffeaec;color:#95253a;padding:12px;border-radius:12px;margin-bottom:12px;cursor:pointer;font-size:14px" onclick="goToRejectedShifts()"></div><button class="primary" onclick="editingShiftId=null;isEditingDateLoading=false;document.getElementById('date').disabled=false;showSection('registerSection')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>ثبت کارکرد</button><button class="" onclick="openOpShiftList()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14v18H5zM9 8h6M9 12h6M9 16h4"/></svg>مشاهده و ویرایش کارکردها</button><div class="head"><h3>خلاصهٔ کارکرد من</h3><button class="textbtn" aria-label="به‌روزرسانی" onclick="workshop.load()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8a8 8 0 1 1 0 8M5 3v5h5"/></svg></button></div><div id="personalData"></div><div class="head"><h3>گزارش‌ها</h3></div><div class="grid"><button class="" onclick="showSection('weeklyReportSection'); initWeeklyReport()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V9m7 11V4m7 16v-7"/></svg>گزارش هفتگی</button><button class="" onclick="showSection('monthlyReportSection'); initMonthlyReport()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v15H4zM8 3v6m8-6v6M4 11h16"/></svg>گزارش ماهانه</button></div><button class="textbtn" onclick="showSection('changePasswordSection')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 10h12v11H6zM8 10V7a4 4 0 0 1 8 0v3"/></svg>تغییر رمز عبور</button></div>
     <div class="container" id="registerSection" style="max-width: 500px;">
         <div class="section-header">
             <h3 id="formTitle">📝 ثبت کارکرد</h3>
             <button class="back-btn" onclick="showSection('operatorDashboard')">بازگشت</button>
         </div>
-        <div id="lastShiftDisplay" style="margin-bottom: 15px;"></div>
+        <details><summary>سوابق چرخ و شیفت قبلی</summary><div id="lastShiftDisplay" style="margin-bottom: 15px;"></div></details>
         <div id="immediatePrevDisplay" style="margin-bottom: 15px;"></div>
         <div id="checkShiftAlert" style="display: none; background: #f8d7da; color: #721c24; padding: 15px; border-radius: 8px; margin-bottom: 15px; text-align: center;">
             ⚠️ برای این چرخ و تاریخ قبلا ثبت شده! <button id="editExistingBtn" style="background: #c82333; margin-top:10px;">✏️ ویرایش کارکرد قبلی</button>
@@ -203,7 +243,7 @@ window.__goBackToCtx = function() {
             <label>چرخ</label>
             <select id="machine" onchange="handleMachineChange()"></select>
 
-            <label>تاریخ (برای تقویم کلیک کنید)</label>
+            <label>تاریخ (انتخاب از تقویم)</label>
             <input type="text" id="date" required placeholder="۱۴۰۵-۰۷-۰۱" style="direction: ltr; text-align: right;" onchange="checkExistingShift(); loadImmediatePrev();">
             <button type="button" class="today-btn" onclick="setTodayDate()">📅 درج سریع تاریخ امروز</button>
             
@@ -215,7 +255,7 @@ window.__goBackToCtx = function() {
             <div id="normalFields">
                 <img id="editPhotoPreview" src="">
                 <label>شمارنده سوزن</label>
-                <input type="text" id="counter" placeholder="۱,۲۵۰,۰۰۰" oninput="formatCounterInput(this)" dir="ltr" style="text-align:right;">
+                <input type="text" inputmode="numeric" id="counter" placeholder="۱,۲۵۰,۰۰۰" oninput="formatCounterInput(this)" dir="ltr" style="text-align:right;">
                 
                 
                 <div class="zero-checkbox" id="repairCheckboxContainer" style="background:#fff3cd; border-color:#ffc107; margin-top:10px; margin-bottom:15px;">
@@ -249,7 +289,7 @@ window.__goBackToCtx = function() {
                 </div>
                 <div id="setNumberWrapper">
                     <label>شماره ست</label>
-                    <input type="text" id="set_number" placeholder="۱۱۲" oninput="formatPersianInput(this)">
+                    <input type="text" inputmode="numeric" id="set_number" placeholder="۱۱۲" oninput="formatPersianInput(this)">
                 </div>
                 <div id="partsWrapper">
                     <label>تکه‌های دوخته شده</label>
@@ -393,36 +433,7 @@ window.__goBackToCtx = function() {
         <div id="weeklyReportContent" style="line-height: 2; font-size: 15px;"></div>
     </div>
 
-    <div class="container" id="adminScreen">
-        <button class="logout-btn" onclick="doLogout()">خروج</button>
-        <h2 id="adminWelcomeName" style="color:#2c3e50; text-align:center; font-size:18px; margin-bottom:20px;"></h2>
-        <div id="adminAlertBanner" style="display:none; background:#f8d7da; color:#721c24; padding:10px; border-radius:8px; margin-bottom:15px; text-align:center; font-weight:bold; cursor:pointer; border: 1px solid #f5c6cb;" onclick="showSection('adminConfirmSection'); loadPendingShifts()">
-            ⚠️ توجه: شما <span id="adminAlertCount">۰</span> کارکرد مشکوک برای بررسی دارید!
-        </div>
-        <!-- v16.6 Dashboard -->
-        <div class="admin-grid">
-            <!-- عملیات روزانه -->
-            <button class="btn-confirm" onclick="showSection('adminConfirmSection'); loadPendingShifts()"><span>✅</span> تایید کارکرد</button>
-            <button class="btn-manual" onclick="showSection('adminManualSection')"><span>📝</span> ثبت دستی</button>
-            <button class="btn-view" style="background: #3498db;" onclick="showSection('adminViewShiftsSection'); initAdminViewShifts()"><span>📋</span> مشاهده کارکرد</button>
-            <button class="btn-view" style="background: #9b59b6;" onclick="showSection('adminSearchSection'); initAdminSearch()"><span>🔍</span> جستجوی کارکرد</button>
-            
-            <!-- گزارشات -->
-            <button class="btn-report" style="background: #27ae60;" onclick="showSection('weeklyReportSection'); initWeeklyReport()"><span>📅</span> گزارش هفتگی</button>
-            <button class="btn-report" style="background: #2980b9;" onclick="showSection('monthlyReportSection'); initMonthlyReport()"><span>📅</span> گزارش ماهانه</button>
-            <button class="btn-analysis" style="background: #d35400;" onclick="showSection('adminAnalysisSection'); initAdminAnalysis()"><span>⏱</span> تحلیل زمان دوخت</button>
-            <button class="btn-analysis" style="background: #8e44ad;" onclick="showSection('adminMonthlyFinancialsSection'); initMonthlyFinancials()"><span>💵</span> مالی ماهانه</button>
-            
-            <!-- تنظیمات -->
-            <button class="btn-analysis" style="background: #16a085;" onclick="showSection('adminSalarySection'); initSalarySettings()"><span>💰</span> تنظیمات حقوق</button>
-            <button class="btn-machine" onclick="showSection('adminMachineSection'); loadAdminMachines()"><span>⚙️</span> تنظیمات چرخ</button>
-            <button class="btn-users" onclick="showSection('adminUserSection'); loadUsers()"><span>👥</span> تنظیمات کاربران</button>
-            
-            
-            <button class="btn-delete" onclick="showSection('adminDeleteSection'); initAdminDelete()"><span>🗑</span> حذف کارکرد</button>
-        </div>
-    </div>
-
+<div class="container hub" id="adminScreen"><div class="bar"><div class="ident"><div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6l9-4 9 4-9 4zM3 11l9 4 9-4M3 16l9 5 9-5"/></svg></div><div><b id="adminWelcomeName"></b><br><small>ماه روچ استایل · مدیریت</small></div></div><button class="smallbtn" onclick="doLogout()">خروج</button></div><div class="grid four"><button class="" onclick="showSection('adminConfirmSection'); loadPendingShifts()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>تأیید کارکرد</button><button class="" onclick="showSection('adminManualSection')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>ثبت دستی</button><button class="" onclick="showSection('adminViewShiftsSection'); initAdminViewShifts()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14v18H5zM9 8h6M9 12h6M9 16h4"/></svg>مشاهده کارکرد</button><button class="" onclick="showSection('adminSearchSection'); initAdminSearch()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3a7 7 0 1 0 .01 0M15 15l6 6"/></svg>جستجوی کارکرد</button></div><div class="head"><h3>نمای کلی کارگاه</h3><button class="textbtn" aria-label="به‌روزرسانی" onclick="workshop.load()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8a8 8 0 1 1 0 8M5 3v5h5"/></svg></button></div><div id="managerData"></div><div class="head"><h3>گزارش و مالی</h3></div><div class="grid four"><button class="" onclick="showSection('weeklyReportSection'); initWeeklyReport()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V9m7 11V4m7 16v-7"/></svg>گزارش هفتگی</button><button class="" onclick="showSection('monthlyReportSection'); initMonthlyReport()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v15H4zM8 3v6m8-6v6M4 11h16"/></svg>گزارش ماهانه</button><button class="" onclick="showSection('adminAnalysisSection'); initAdminAnalysis()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19l5-6 4 3 7-11m-6 0h6v6"/></svg>تحلیل زمان دوخت</button><button class="" onclick="showSection('adminMonthlyFinancialsSection'); initMonthlyFinancials()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18v13H3zM3 10h18M7 15h3"/></svg>مالی ماهانه</button></div><details><summary>تنظیمات و مدیریت</summary><div class="grid four"><button class="" onclick="showSection('adminSalarySection'); initSalarySettings()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h14M5 17h14M8 4v6m8 4v6"/></svg>تنظیمات حقوق</button><button class="" onclick="showSection('adminMachineSection'); loadAdminMachines()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h18v9H3zM7 10V4h10v6M8 14h8"/></svg>تنظیمات چرخ</button><button class="" onclick="showSection('adminUserSection'); loadUsers()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a4 4 0 1 0 .01 0M4 21v-2a8 6 0 0 1 16 0v2"/></svg>مدیریت کاربران</button><button class="" onclick="showSection('adminDeleteSection'); initAdminDelete()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M9 6V3h6v3M6 6l1 15h10l1-15"/></svg>حذف کارکرد</button></div></details></div>
     <div class="container" id="adminConfirmSection">
         <div class="section-header"><h3>✅ تایید کارکرد</h3><button class="back-btn" onclick="showSection('adminScreen')">بازگشت</button></div>
         
@@ -472,7 +483,7 @@ window.__goBackToCtx = function() {
             <label>چرخ</label>
             <select id="manMachine" required onchange="handleManMachineChange(true)"></select>
 
-            <label>تاریخ (برای تقویم کلیک کنید)</label>
+            <label>تاریخ (انتخاب از تقویم)</label>
             <input type="text" id="manDate" required placeholder="۱۴۰۵-۰۷-۰۱" style="direction: ltr; text-align: right;" onchange="triggerManFetch(false)">
             <button type="button" class="today-btn" onclick="setManTodayDate()">📅 درج سریع تاریخ امروز</button>
             
@@ -483,7 +494,7 @@ window.__goBackToCtx = function() {
 
             <div id="manNormalFields">
                 <label>شمارنده سوزن</label>
-                <input type="text" id="manCounter" oninput="formatCounterInput(this)" dir="ltr" style="text-align:right;">
+                <input type="text" inputmode="numeric" id="manCounter" oninput="formatCounterInput(this)" dir="ltr" style="text-align:right;">
                 
                 
             <div class="zero-checkbox" id="manRepairCheckboxContainer" style="background:#fff3cd; border-color:#ffc107; margin-top:10px; margin-bottom:15px;">
@@ -517,7 +528,7 @@ window.__goBackToCtx = function() {
                 </div>
                 <div id="manSetNumberWrapper">
                     <label>شماره ست</label>
-                    <input type="text" id="manSetNum" placeholder="۱۱۲" oninput="formatPersianInput(this)">
+                    <input type="text" inputmode="numeric" id="manSetNum" placeholder="۱۱۲" oninput="formatPersianInput(this)">
                 </div>
                 <div id="manPartsWrapper">
                     <label>تکه‌های دوخته شده</label>
@@ -1044,7 +1055,8 @@ window.__goBackToCtx = function() {
         function showSection(id) {
             document.querySelectorAll('.container').forEach(c => c.classList.remove('active'));
             document.getElementById(id).classList.add('active');
-            if(id === 'adminScreen') { loadAdminDashboard(); }
+            if(id==='adminScreen'||id==='operatorDashboard'){workshop.load();if(id==='operatorDashboard')checkOperatorNotifications()}
+            window.scrollTo(0,0);
             if(id === 'registerSection') {
                 if (!editingShiftId) {
                     clearFields();
@@ -1117,14 +1129,14 @@ window.__goBackToCtx = function() {
             if (!authToken) showSection('loginScreen');
             else if (userRole === 'admin') {
                 showSection('adminScreen');
-                document.getElementById('adminWelcomeName').innerText = `👋 خوش آمدید ${localStorage.getItem('userName') || 'مدیر'}`;
+                document.getElementById('adminWelcomeName').innerText = `سلام، ${localStorage.getItem('userName') || 'مدیر'}`;
             }
             else {
                 showSection('operatorDashboard');
-                document.getElementById('opWelcomeName').innerText = `👋 خوش آمدید ${localStorage.getItem('userName') || 'اپراتور'}`;
-                document.getElementById('operatorShiftDisplay').innerHTML = `<div class="shift-badge">شیفت شما: ${userShift}</div>`;
+                document.getElementById('opWelcomeName').innerText = `سلام، ${localStorage.getItem('userName') || 'اپراتور'}`;
+                document.getElementById('operatorShiftDisplay').textContent = 'شیفت '+(userShift||'—');
                 loadMachines();
-                checkOperatorNotifications();
+
             }
         }
 
@@ -1148,7 +1160,9 @@ window.__goBackToCtx = function() {
             document.getElementById('zeroReason').value = 'غیبت';
             document.getElementById('zeroNote').value = '';
             document.getElementById('requestBonus').checked = false;
-                document.getElementById('requestSerig').checked = false;
+            document.getElementById('requestSerig').checked = false;
+            document.getElementById('isRepairWork').checked=false;
+            toggleRepairMode();
             document.getElementById('isChadorWork').checked = false;
             document.getElementById('chadorCount').value = '';
             for (let i = 1; i <= 6; i++) document.getElementById('chadorInvoice' + i).value = '';
@@ -1726,20 +1740,6 @@ if (photoFile) {
             }
         }
 
-        async function checkAdminNotifications() {
-            try {
-                const res = await fetch('http://185.222.163.15:8000/api/admin/notifications', { headers: { 'Authorization': `Bearer ${authToken}` } });
-                const data = await res.json();
-                if (data.suspicious_alerts > 0) {
-                    document.getElementById('adminAlertBanner').style.display = 'block';
-                    document.getElementById('adminAlertCount').innerText = toPersianDigits(data.suspicious_alerts);
-                } else { document.getElementById('adminAlertBanner').style.display = 'none'; }
-            } catch(e) {}
-        }
-
-        async function loadAdminDashboard() {
-            checkAdminNotifications();
-        }
 
         function escapeWorkNote(value) {
             return String(value || '').replace(/[&<>"']/g, ch => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[ch]));
@@ -3513,6 +3513,74 @@ function initSalarySettings() {
 <!-- Version 1.2 - High Quality Image & Repair Text Fix: 1796548187 -->
 
 <!-- Version 1.3 - Chador/Repair zero work, Fix Admin Edit, Fix Date: 1796550648 -->
+<script>const workshop = (() => {
+ const num=n=>Number(n).toLocaleString('fa-IR'), esc=escapeWorkNote;
+ const dayfmt=new Intl.DateTimeFormat('en-US-u-ca-persian-nu-latn',{timeZone:'Asia/Tehran',year:'numeric',month:'2-digit',day:'2-digit'});
+ const key=t=>{let o={};dayfmt.formatToParts(t).forEach(p=>o[p.type]=p.value);return [o.year,o.month,o.day].join('-')};
+ const dateOf=r=>toEnglishDigits(String(r.date||'')).split('/').join('-').split('-').map(s=>s.padStart(2,'0')).join('-');
+ const moneyless=r=>r.status==='approved'&&!r.zero_reason&&!r.is_chador&&!r.is_repair;
+ const countable=r=>moneyless(r)&&r.work!=null&&Number.isFinite(Number(r.work));
+ const bonus=r=>Number(r.jig_bonus||0)+Number(r.serig_bonus||0);
+ const sum=(rows,fn)=>rows.reduce((a,r)=>a+fn(r),0);
+ const production=rows=>sum(rows.filter(countable),r=>Number(r.work)-bonus(r));
+ const statuses={approved:'تأیید شده',pending:'در انتظار تأیید',rejected:'نیاز به اصلاح'};
+ let generation=0, days=[], rows=[], chosen=-1, admin=false, group='machine', shift='', endTime=0;
+ function view(){return document.getElementById(admin?'managerData':'personalData')}
+ function metric(label,value){return '<div><small>'+label+'</small><b>'+value+'</b></div>'}
+ function hint(s){return '<div class="empty">'+s+'</div>'}
+ function levels(list){
+  const map=new Map();
+  list.filter(r=>r.status==='approved').forEach(r=>{const k=r[group]||'نامشخص';if(!map.has(k))map.set(k,[]);map.get(k).push(r)});
+  const data=Array.from(map,([k,rs])=>[k,production(rs),sum(rs,r=>r.is_chador&&!r.zero_reason?Number(r.chador_count||0):0),rs.filter(r=>r.zero_reason).length,rs.filter(r=>r.is_repair&&!r.zero_reason).length]).sort((a,b)=>b[1]-a[1]);
+  const max=Math.max(1,...data.map(d=>d[1]));
+  return data.map(([k,n,c,z,f])=>'<div class="metric"><div class="pair"><b>'+esc(toPersianDigits(k))+'</b><span>'+num(n)+' سوزن</span></div><div class="meter"><i style="width:'+Math.max(0,n*100/max)+'%"></i></div><small>'+[c?num(c)+' چادر':'',z?num(z)+' کارکرد صفر':'',f?num(f)+' اصلاح خرابی':''].filter(Boolean).join(' · ')+'</small></div>').join('')||hint('در این بازه کارکرد تأییدشده‌ای نیست.');
+ }
+ function log(rs){
+  return rs.slice(0,4).map(r=>{
+   const extra=r.zero_reason?'توقف · '+esc(r.zero_reason):r.is_repair?'اصلاح خرابی':r.is_chador?num(r.chador_count||0)+' چادر':countable(r)?num(r.work)+' سوزن با پاداش':r.status==='approved'?'کارکرد نامشخص':'شمارنده '+num(r.counter||0);
+   return '<div class="logrow"><div><b>'+esc(toPersianDigits(r.machine))+' · '+esc(formatDate(r.date).split(' ').slice(0,2).join(' '))+'</b><br><small>'+extra+'</small></div><span class="pill '+(r.status==='approved'?'':r.status==='pending'?'pending':'rejected')+'">'+(statuses[r.status]||'نامشخص')+'</span></div>';
+  }).join('')||hint('در ۷ روز اخیر کارکردی ثبت نشده است.');
+ }
+ function render(){
+  const filtered=rows.filter(r=>!shift||r.shift===shift);
+  const list=filtered.filter(r=>chosen<0||dateOf(r)===days[chosen]);
+  const confirmed=list.filter(r=>r.status==='approved'), ok=list.filter(countable), pending=list.filter(r=>r.status==='pending').length;
+  const rejected=list.filter(r=>r.status==='rejected').length, unknown=list.filter(r=>moneyless(r)&&!countable(r)).length;
+  const total=production(list), extra=sum(ok,bonus), clothes=sum(confirmed,r=>r.is_chador&&!r.zero_reason?Number(r.chador_count||0):0);
+  const period=chosen<0?'۷ روز اخیر':chosen===6?'امروز':formatDate(days[chosen]);
+  const hero='<div class="hero"><small>'+(admin?'تولید تأییدشده':'کارکرد تأییدشده من')+' · '+period+'</small><span class="big">'+(ok.length?num(admin?total:total+extra):'—')+' <em>سوزن'+(admin?' بدون پاداش':' با پاداش')+'</em></span><div class="pair">'+metric(admin?'پاداش سوزنی':'تولید خالص',num(admin?extra:total))+metric(admin?'با پاداش':'پاداش سوزنی',num(admin?total+extra:extra))+metric('دوخت چادر',num(clothes)+' عدد')+'</div></div>';
+  const caution=unknown?'<p class="fine">'+num(unknown)+' کارکرد نامشخص در جمع سوزن‌ها لحاظ نشده است.</p>':'';
+  if(!admin){view().innerHTML=hero+caution+'<div class="box"><div class="pair"><h3>آخرین ثبت‌ها</h3><button class="textbtn" onclick="openOpShiftList()">مشاهده همه ‹</button></div>'+log(rows)+'</div>';return}
+  const tabs=(items,sel,action)=>'<div class="range">'+items.map(([k,v])=>'<button aria-pressed="'+(k===sel)+'" onclick="workshop.'+action+'(\''+k+'\')">'+v+'</button>').join('')+'</div>';
+  const vals=days.map(d=>production(filtered.filter(r=>dateOf(r)===d))),max=Math.max(1,...vals);
+  const plot=days.map((d,i)=>'<button aria-pressed="'+(chosen===i)+'" aria-label="'+formatDate(d)+'، '+num(vals[i])+' سوزن" onclick="workshop.day('+i+')"><span>'+num(Math.round(vals[i]/1000))+'</span><i style="height:'+Math.max(3,vals[i]*80/max)+'px"></i><span>'+formatDate(d).split(' ')[0]+'</span></button>').join('');
+  const causes=new Map();confirmed.filter(r=>r.zero_reason).forEach(r=>causes.set(r.zero_reason,(causes.get(r.zero_reason)||0)+1));
+  const stops=Array.from(causes,([k,v])=>esc(k)+' × '+num(v)).join(' · ');
+  const byShift=shift?'': '<div class="pair fine"><span>صبح '+num(production(list.filter(r=>r.shift==='صبح')))+'</span><span>شب '+num(production(list.filter(r=>r.shift==='شب')))+'</span></div>';
+  view().innerHTML=tabs([['','هر دو شیفت'],['صبح','صبح'],['شب','شب']],shift,'filter')+hero+caution+
+   '<div class="numbers">'+metric('تأیید شده',num(confirmed.length))+metric('در انتظار',num(pending))+metric('رد شده',num(rejected))+'</div>'+
+   '<div class="columns"><div class="box"><div class="pair"><h3>تولید ۷ روز اخیر</h3><button class="textbtn" onclick="workshop.day(-1)">کل هفته</button></div><small>هزار سوزن · برای جزئیات، روز را انتخاب کن</small><div class="plot">'+plot+'</div><div class="fine">'+formatDate(days[0])+' تا '+formatDate(days[6])+'</div></div>'+
+   '<div class="box"><h3>عملکرد · '+period+'</h3>'+tabs([['machine','چرخ‌ها'],['op_name','اپراتورها']],group,'by')+byShift+levels(list)+'</div></div>'+
+   '<div class="box"><h3>توقف و اصلاح · '+period+'</h3><div class="pair fine"><span>کارکرد صفر '+num(confirmed.filter(r=>r.zero_reason).length)+'</span><span>اصلاح خرابی '+num(confirmed.filter(r=>r.is_repair&&!r.zero_reason).length)+'</span></div>'+(stops?'<div class="fine">'+stops+'</div>':'')+'</div>';
+ }
+ async function load(){
+  admin=userRole==='admin';const seq=++generation, target=view();chosen=-1;shift='';group='machine';
+  target.innerHTML=hint('در حال دریافت کارکردها…');
+  const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),15000);
+  try{
+   endTime=Date.now();days=Array.from({length:7},(_,i)=>key(endTime-(6-i)*86400000));
+   const path=admin?'admin/all_shifts':'operator/reports';
+   const res=await fetch('/api/'+path+'?start_date='+days[0]+'&end_date='+days[6],{headers:{Authorization:'Bearer '+authToken},signal:ctrl.signal,cache:'no-store'});
+   if(!res.ok)throw Error();const data=await res.json();if(seq!==generation)return;
+   const rs=admin?data.shifts:data.details;if(!Array.isArray(rs))throw Error();
+   rows=rs.filter(r=>days.includes(dateOf(r))).sort((a,b)=>dateOf(b).localeCompare(dateOf(a))||b.id-a.id);
+   render();
+  }catch(e){if(seq===generation)target.innerHTML=hint('دریافت خلاصه ممکن نشد.')+'<button onclick="workshop.load()">تلاش دوباره</button>'}
+  finally{clearTimeout(timer)}
+ }
+ return {load,day:i=>{chosen=i;render()},filter:s=>{shift=s;render()},by:k=>{group=k;render()}};
+})();
+</script>
 </body>
 </html>
 
