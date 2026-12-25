@@ -19,7 +19,14 @@
         .container.active { display: block; }
         h2 { text-align: center; color: #2c3e50; margin-bottom: 20px; font-size: 20px;}
         .logout-btn { position: absolute; top: 15px; left: 15px; background: #e74c3c; color: white; border: none; padding: 5px 10px; border-radius: 5px; font-size: 12px; cursor: pointer; width: auto; z-index: 10; }
-        input, select { width: 100%; padding: 12px; margin-bottom: 15px; border: 1px solid #ccc; border-radius: 8px; box-sizing: border-box; font-family: inherit; font-size: 16px; }
+        input, select, textarea { width: 100%; padding: 12px; margin-bottom: 15px; border: 1px solid #ccc; border-radius: 8px; box-sizing: border-box; font-family: inherit; font-size: 16px; }
+        textarea.work-note-input { display:block; min-height:86px; resize:vertical; line-height:1.65; background:#fff; color:#333; }
+        .shift-extra { margin-top:8px; padding:9px 11px; border-radius:8px; border:1px solid #ddd; font-size:13px; line-height:1.65; overflow-wrap:anywhere; }
+        .shift-extra-note { background:#f4f6f7; color:#2c3e50; }
+        .shift-extra-note span { display:block; white-space:pre-wrap; margin-top:3px; }
+        .shift-extra-serig { background:#e8f8f5; border-color:#1abc9c; color:#117a65; }
+        .shift-extra-pending { background:#fff3cd; border-color:#ffeeba; color:#856404; }
+        .shift-extra-rejected { background:#fdf2f2; border-color:#f5c6cb; color:#c0392b; }
         button { width: 100%; padding: 12px; background-color: #27ae60; color: white; border: none; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer; transition: background 0.3s; margin-bottom: 10px; }
         button:disabled { background-color: #95a5a6; cursor: not-allowed; }
         .admin-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 20px; }
@@ -279,7 +286,7 @@ window.__goBackToCtx = function() {
                     <div style="font-size:12px; color:#7f8c8d; margin-top:5px; margin-right:25px;">(درخواست ۳۰,۰۰۰ سوزن پاداش - پس از تایید مدیر)</div>
                 </div>
                 <label for="workNote">توضیحات (اختیاری)</label>
-                <textarea id="workNote" rows="3" maxlength="1000" placeholder="توضیحات کارکرد" style="width:100%; box-sizing:border-box; margin-bottom:10px;"></textarea>
+                <textarea id="workNote" class="work-note-input" rows="3" maxlength="1000" placeholder="توضیحات کارکرد"></textarea>
                 <label>عکس صفحه دستگاه (دوربین یا گالری)</label>
                 <input type="file" id="photo" accept="image/*" style="border:2px dashed #ccc;">
             </div>
@@ -547,7 +554,7 @@ window.__goBackToCtx = function() {
                     <div style="font-size:12px; color:#7f8c8d; margin-top:5px; margin-right:25px;">(درخواست ۳۰,۰۰۰ سوزن پاداش - پس از تایید مدیر)</div>
                 </div>
                 <label for="manWorkNote">توضیحات (اختیاری)</label>
-                <textarea id="manWorkNote" rows="3" maxlength="1000" placeholder="توضیحات کارکرد" style="width:100%; box-sizing:border-box; margin-bottom:10px;"></textarea>
+                <textarea id="manWorkNote" class="work-note-input" rows="3" maxlength="1000" placeholder="توضیحات کارکرد"></textarea>
                 <label>عکس صفحه دستگاه (دوربین یا گالری)</label>
                 <input type="file" id="manPhoto" accept="image/*" style="border:2px dashed #ccc;">
             </div>
@@ -1377,7 +1384,7 @@ window.__goBackToCtx = function() {
                     let editBtn = (d.status === 'pending' || d.status === 'rejected') ? `<button style="background:#f39c12; margin-top:10px; padding:8px; font-size:14px;" onclick="editFromList(${d.id})">✏️ ویرایش</button>` : '';
                     
                     if(d.zero_reason) {
-                        div.innerHTML += `<div class="card"><div class="card-header"><strong>${formatDate(d.date)} (${d.day_name}) | ${d.shift_type}</strong> ${statusBadge}</div><div style="color:#e74c3c; font-size:14px; margin-bottom:10px;">⚠️ کارکرد صفر: ${d.zero_reason}</div>${editBtn}</div>`;
+                        div.innerHTML += `<div class="card"><div class="card-header"><strong>${formatDate(d.date)} (${d.day_name}) | ${d.shift_type}</strong> ${statusBadge}</div><div style="color:#e74c3c; font-size:14px; margin-bottom:10px;">⚠️ کارکرد صفر: ${d.zero_reason}</div>${shiftNoteHtml(d)}${editBtn}</div>`;
                     } else {
                         let prevWorkHtml = d.prev_work !== null ? `<br><span style="color:#7f8c8d; font-size:12px;">کارکرد شیفت مخالف: ${formatNum(d.prev_work)}</span>` : '';
                         div.innerHTML += `
@@ -1395,8 +1402,7 @@ window.__goBackToCtx = function() {
                                     return `<strong style="font-size:14px; color:${color};">کارکرد: ${formatNum(d.work)} (${label})</strong>`;
                                 })() : '<strong style="font-size:14px; color:#e74c3c;">کارکرد: نامشخص</strong>')}
                                 ${d.jig_bonus > 0 ? `<br><span style="color:#27ae60; font-size:12px;">🎁 پاداش ${formatNum(d.jig_bonus)} بابت شروع ست جدید.</span>` : ''}
-                                ${d.serig_bonus > 0 ? `<br><span style="color:#27ae60;">🎁 پاداش دوخت سریگ: ${formatNum(d.serig_bonus)}</span>` : (d.request_serig_bonus > 0 && d.status !== 'approved' ? '<br>درخواست پاداش سریگ (تایید نشده)' : '')}
-                                ${workNoteHtml(d.work_note)}
+                                </div>${serigStatusHtml(d)}${shiftNoteHtml(d)}<div style="font-size:13px;line-height:1.6;">
                                 ${d.work === null ? `<br><span style="color:#e74c3c; font-size:12px;">⚠️ اخطار: شیفت ${d.shift_type === 'صبح' ? 'شب' : 'صبح'} ثبت/تایید نشده است.</span>` : ''}
                                 ${prevWorkHtml}
                             </div>${editBtn}
@@ -1739,7 +1745,21 @@ if (photoFile) {
             return String(value || '').replace(/[&<>"']/g, ch => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[ch]));
         }
         function workNoteHtml(value) {
-            return value ? '<br><strong>توضیحات:</strong> <span style="white-space:pre-wrap;overflow-wrap:anywhere;">'+escapeWorkNote(value)+'</span>' : '';
+            const note = String(value || '').trim();
+            return note ? '<div class="shift-extra shift-extra-note"><strong>توضیحات:</strong><span>'+escapeWorkNote(note)+'</span></div>' : '';
+        }
+        function shiftNoteHtml(shift) {
+            return workNoteHtml(shift.zero_reason ? (shift.zero_note || shift.work_note) : shift.work_note);
+        }
+        function serigStatusHtml(shift) {
+            if (shift.status === 'approved' && Number(shift.serig_bonus || 0) > 0)
+                return '<div class="shift-extra shift-extra-serig"><strong>🎁 دوخت سریگ:</strong> '+formatNum(shift.serig_bonus)+' سوزن پاداش (تایید شده)</div>';
+            const requested = Number(shift.request_serig_bonus || shift.potential_serig_bonus || 0);
+            if (requested > 0 && shift.status === 'pending')
+                return '<div class="shift-extra shift-extra-pending"><strong>دوخت سریگ:</strong> '+formatNum(requested)+' سوزن (در انتظار تایید)</div>';
+            if (requested > 0 && shift.status === 'rejected')
+                return '<div class="shift-extra shift-extra-rejected"><strong>دوخت سریگ:</strong> درخواست پاداش رد شده</div>';
+            return '';
         }
         async function approveShift(id) {
             const cb = document.getElementById(`bonus_${id}`);
@@ -1819,13 +1839,13 @@ if (photoFile) {
                     }
 
                     if (s.zero_reason) {
-                        content = `<div style="font-size:14px; line-height: 1.6; color:#c0392b;">چرخ: <strong>${toPersianDigits(s.machine)}</strong><br>⚠️ ثبت کارکرد صفر: <strong>${s.zero_reason}</strong><br>توضیحات: ${s.zero_note || 'ندارد'}</div>`;
+                        content = `<div style="font-size:14px; line-height: 1.6; color:#c0392b;">چرخ: <strong>${toPersianDigits(s.machine)}</strong><br>⚠️ ثبت کارکرد صفر: <strong>${s.zero_reason}</strong></div>${shiftNoteHtml(s)}`;
                     } else {
                         if (s.potential_bonus > 0) {
                             bonusHtml = `<div style="margin-top:10px; background:#fff3cd; padding:10px; border-radius:5px; border:1px solid #ffeeba;"><label style="display:flex; align-items:center; cursor:pointer; margin:0; color:#856404;"><input type="checkbox" id="bonus_${s.id}" checked style="width:20px; height:20px; margin-left:10px; margin-bottom:0;">اعمال پاداش (تایید ست جدید)</label></div>`;
                         }
                         if (s.potential_serig_bonus > 0) {
-                            bonusHtml += `<div style="margin-top:10px;background:#fff3cd;padding:10px;border-radius:5px;border:1px solid #ffeeba;"><label style="display:flex;align-items:center;cursor:pointer;color:#856404;"><input type="checkbox" id="serig_${s.id}" checked style="width:20px;height:20px;margin-left:10px;">تایید پاداش دوخت سریگ (۳۰,۰۰۰ سوزن)</label></div>`;
+                            bonusHtml += `<div class="shift-extra shift-extra-pending"><label style="display:flex;align-items:center;cursor:pointer;color:#856404;gap:8px;"><input type="checkbox" id="serig_${s.id}" checked style="width:20px;height:20px;flex-shrink:0;margin:0;"><span><strong>دوخت سریگ</strong> — ۳۰,۰۰۰ سوزن<br>تایید پاداش توسط مدیر</span></label></div>`;
                         }
                         let workHtml = s.is_chador ? `<br>کارکرد: <strong style="color:#2980b9;">🧵 دوخت چادر: ${toPersianDigits(s.chador_count)} عدد</strong>` : 
                             (s.work !== null ? `<br>کارکرد: <strong style="color:#2ecc71;">${formatNum(s.work)}</strong>` : '<br>کارکرد: <strong style="color:#e74c3c;">نامشخص</strong>');
@@ -1834,7 +1854,7 @@ if (photoFile) {
                             const photoSrc = s.photo.startsWith('http') ? s.photo : 'http://185.222.163.15:8000/' + s.photo;
                             imgHtml = `<img class="card-img" src="${photoSrc}" onclick="showImageZoom('${photoSrc}')" style="cursor:pointer; max-height:200px; object-fit:contain; width:100%; border-radius:8px; margin-bottom:10px; background:#000;">`;
                         }
-                        content = `${imgHtml}<div style="font-size:14px; line-height: 1.6;">چرخ: <strong>${toPersianDigits(s.machine)}</strong> | شمارنده: ${formatNum(s.counter)}<br>طرح: ${toPersianDigits(s.design)} | ست: ${toPersianDigits(s.set_num)}<br>تکه‌ها: <strong>${s.parts || 'ثبت نشده'}</strong>${workHtml}${workNoteHtml(s.work_note)}</div>${prevHtml}${bonusHtml}`;
+                        content = `${imgHtml}<div style="font-size:14px; line-height: 1.6;">چرخ: <strong>${toPersianDigits(s.machine)}</strong> | شمارنده: ${formatNum(s.counter)}<br>طرح: ${toPersianDigits(s.design)} | ست: ${toPersianDigits(s.set_num)}<br>تکه‌ها: <strong>${s.parts || 'ثبت نشده'}</strong>${workHtml}</div>${shiftNoteHtml(s)}${prevHtml}${bonusHtml}`;
                     }
                     div.innerHTML += `<div class="card"><div class="card-header"><strong>${s.op_name}</strong><span>${formatDate(s.date)} | ${s.shift}</span></div>${content}<div class="card-actions"><button style="background:#2ecc71;" onclick="approveShift(${s.id})">✅ تایید</button><button style="background:#e74c3c;" onclick="fetch('/api/admin/reject_shift/${s.id}',{method:'POST',headers:{'Authorization':'Bearer ' + authToken}}).then(()=>loadPendingShifts())">❌ رد</button></div></div>`;
                 });
@@ -1859,8 +1879,7 @@ if (photoFile) {
                 const missingShift = d.shift_type === 'صبح' ? 'شب' : 'صبح';
                 const workDisplay = d.work !== null ? formatNum(d.work) : `<span style="color:#e74c3c;">نامشخص (شیفت ${missingShift} ثبت نشده)</span>`;
                 let bonusDisplay = d.jig_bonus > 0 ? `<br><strong style="color:#27ae60;">🎁 پاداش شروع ست جدید:</strong> ${formatNum(d.jig_bonus)}` : '';
-                if(d.serig_bonus > 0) bonusDisplay += `<br>🎁 پاداش دوخت سریگ: ${formatNum(d.serig_bonus)}`;
-                bonusDisplay += workNoteHtml(d.work_note);
+                bonusDisplay += serigStatusHtml(d) + shiftNoteHtml(d);
                 document.getElementById('modalDetails').innerHTML = `<strong>تاریخ:</strong> ${formatDate(d.date)} (${d.day_name}) | ${d.shift_type}<br><strong>چرخ:</strong> ${toPersianDigits(d.machine)}<br><strong>کارکرد:</strong> ${workDisplay}${bonusDisplay}<br><strong>شمارنده:</strong> ${formatNum(d.counter)}<br><strong>طرح/ست:</strong> ${toPersianDigits(d.design_code)} / ${toPersianDigits(d.set_number)}<br><strong>تکه‌ها:</strong> ${d.parts || 'ثبت نشده'}`;
             }
             document.getElementById('detailModal').style.display = 'flex';
@@ -2963,6 +2982,7 @@ function initSalarySettings() {
                         div.innerHTML += `<div class="card">
                             <div class="card-header"><strong>${formatDate(d.date)} (${d.day_name}) | ${d.shift} | ${d.op_name}</strong> ${statusBadge}</div>
                             <div style="color:#e74c3c; font-size:14px; margin-bottom:10px;">⚠️ کارکرد صفر: ${d.zero_reason}</div>
+                            ${shiftNoteHtml(d)}
                             <div class="card-actions">
                                 <button style="background:#f39c12;" onclick="window.__captureReturnCtx(); editAdminShift(${d.id})">✏️ ویرایش</button>
                                 <button style="background:#e74c3c;" onclick="deleteAdminShift(${d.id})">🗑 حذف</button>
@@ -2978,9 +2998,8 @@ function initSalarySettings() {
                                 شمارنده: ${formatNum(d.counter)}<br>طرح: ${toPersianDigits(d.design)} | ست: ${toPersianDigits(d.set_num)}<br>تکه‌ها: ${d.parts || 'ثبت نشده'}<br>
                                 ${d.is_chador ? `<strong style="font-size:14px; color:#2980b9;">🧵 دوخت چادر: ${toPersianDigits(d.chador_count)} عدد</strong>` : 
                                 (d.work !== null ? `<strong style="font-size:14px; color:#2ecc71;">کارکرد: ${formatNum(d.work)}</strong>` : '<strong style="font-size:14px; color:#e74c3c;">کارکرد: نامشخص</strong>')}
-                                ${d.serig_bonus > 0 ? `<br>🎁 پاداش دوخت سریگ: ${formatNum(d.serig_bonus)}` : ''}
-                                ${workNoteHtml(d.work_note)}
-                            </div>
+                                </div>
+                            ${serigStatusHtml(d)}${shiftNoteHtml(d)}
                             <div class="card-actions">
                                 <button style="background:#f39c12;" onclick="window.__captureReturnCtx(); editAdminShift(${d.id})">✏️ ویرایش</button>
                                 <button style="background:#e74c3c;" onclick="deleteAdminShift(${d.id})">🗑 حذف</button>
@@ -3178,6 +3197,7 @@ function initSalarySettings() {
                             <div class="card-header"><strong>${formatDate(d.date)} (${d.day_name}) | ${d.shift} | ${d.op_name}</strong> ${statusBadge}</div>
                             <div style="color:#e74c3c; font-size:14px; margin-bottom:10px;">⚠️ کارکرد صفر: ${d.zero_reason}</div>
                             <div style="font-size:13px;">چرخ: ${toPersianDigits(d.machine)}</div>
+                            ${shiftNoteHtml(d)}
                         </div>`;
                     } else {
                         let workHtml = d.is_chador ? `<strong style="color:#2980b9;">🧵 چادر: ${toPersianDigits(d.chador_count)} عدد</strong>` :
@@ -3190,6 +3210,7 @@ function initSalarySettings() {
                                 <strong>طرح:</strong> ${toPersianDigits(d.design)} | <strong>ست:</strong> ${toPersianDigits(d.set_num)} | <strong>تکه‌ها:</strong> ${d.parts || 'ثبت نشده'}<br>
                                 ${workHtml}
                             </div>
+                            ${serigStatusHtml(d)}${shiftNoteHtml(d)}
                         </div>`;
                     }
                 });
