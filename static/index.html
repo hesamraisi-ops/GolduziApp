@@ -290,6 +290,14 @@ body .container .actions125 .refresh125{display:flex;align-items:center;justify-
 .container:not(.hub) button.remove125{background:#fff0f0!important;color:#aa2339!important;border:1px solid #f5d5d9;margin-top:10px}
 #adminViewShiftsList .card-img,#opShiftListData .card-img,#adminSearchResults .card-img{height:160px}
 @media(max-width:380px){.section-header h3{font-size:14px}.actions125{gap:4px}.hub .bar{gap:4px}.actions125 .back-btn{padding:8px!important}}
+</style><style>
+#opProgress{margin:8px 0}#opProgress .box{padding:8px 12px;margin:4px 0}#opProgress .box>small{display:none}#opProgress .head{margin:0}#opProgress .thread{padding:2px 0}#opProgress details{padding:0;margin:2px 0;border:none}#opProgress summary{padding:4px;font-size:12px}#opProgress .spool{height:7px}
+.mini127{background:#ffffffbd;border-radius:10px;padding:6px 10px;margin:6px 0;font-size:12px;color:#164e48}
+.mini127 .spool{position:relative;height:7px;border-radius:9px;background:#dce7e6;margin:6px 0}.mini127 .spool em,#opProgress .spool em{height:11px}
+.mini127>div:first-child{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px}
+.shift-extra.shift-extra-note{display:block!important;background:#eff8f6;border:1px solid #c9e2dd;border-right:4px solid #168675;color:#143d39;text-align:right;font-size:14px}
+#fieldPicker .calNav{direction:rtl}#fieldPicker .calNav button[aria-label]{direction:ltr;unicode-bidi:isolate}
+#analysisData .calc127{background:#e1f4ed;padding:10px;border-radius:12px;color:#124d43;font-size:14px}
 </style></head>
 <body>
 
@@ -298,12 +306,12 @@ body .container .actions125 .refresh125{display:flex;align-items:center;justify-
 
     <button id="serviceNotice" hidden type="button" aria-live="polite" onclick="studio.service(true)">بررسی سرویس‌ها</button>
 <div class="container active" id="loginScreen">
-<div class="brand"><svg viewBox="0 0 80 80" fill="none" stroke="#e1fff1" stroke-width="2.5"><g id="petal"><path d="M40 40C2 12 56 -16 40 40ZM40 40C78 68 24 96 40 40Z"/></g><use href="#petal" transform="rotate(45 40 40)"/><use href="#petal" transform="rotate(90 40 40)"/><use href="#petal" transform="rotate(135 40 40)"/><circle cx="40" cy="40" r="6" fill="#fcd79f" stroke="none"/></svg><h1>ماه روچ استایل</h1><small>کارگاه گلدوزی</small></div>
+<div class="brand"><svg viewBox="0 0 80 80" fill="none" stroke="#e1fff1" stroke-width="2.5"><g id="petal"><path d="M40 40C2 12 56 -16 40 40ZM40 40C78 68 24 96 40 40Z"/></g><use href="#petal" transform="rotate(45 40 40)"/><use href="#petal" transform="rotate(90 40 40)"/><use href="#petal" transform="rotate(135 40 40)"/><circle cx="40" cy="40" r="6" fill="#fcd79f" stroke="none"/></svg><h1>ماه روچ استایل</h1><div style="font-size:14px;font-weight:700">سامانه مدیریت و محاسبه کارکرد سوزن‌های گلدوزی</div><small>ثبت کارکرد، محاسبه تولید و گزارش عملکرد شیفت‌های ماه روچ استایل</small></div>
 <form onsubmit="event.preventDefault();doLogin()"><label>شماره موبایل<input type="tel" dir="ltr" id="phone" autocomplete="username" placeholder="۰۹۱۲ ۰۰۰ ۰۰۰۰" required></label>
 <label>رمز عبور<input type="password" id="password" autocomplete="current-password" placeholder="رمز عبور" required></label>
-<button type="submit" class="loginBtn">ورود به کارگاه</button></form><div role="status" id="loginStatus"></div><footer>نسخه ۱.۵ · ۱۲۵</footer></div>
+<button type="submit" class="loginBtn">ورود به کارگاه</button></form><div role="status" id="loginStatus"></div><footer><b>دقت در ثبت، نظم در تولید</b><br><span dir="ltr">MAHROCH STYLE | EMBROIDERY MANAGEMENT</span><br>نسخه ۱.۵ · ۱۲۷</footer></div>
 <div class="container" id="serviceSection"><div class="section-header"><h3>سرویس چرخ‌ها</h3><div class="actions125"><button type="button" class="refresh125" aria-label="تازه‌سازی" title="تازه‌سازی" onclick="screens.refresh()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10a8 8 0 1 0 0 5M20 4v6h-6"/></svg></button><button class="back-btn" onclick="screens.back()">بازگشت</button></div></div><div id="serviceBody"></div></div>
-<div class="container hub" id="operatorDashboard" style="max-width:510px"><div class="bar"><div class="ident"><div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6l9-4 9 4-9 4zM3 11l9 4 9-4M3 16l9 5 9-5"/></svg></div><div><b id="opWelcomeName"></b><br><small>ماه روچ استایل · <span id="operatorShiftDisplay"></span></small></div></div><div class="actions125"><button type="button" class="refresh125" aria-label="تازه‌سازی" title="تازه‌سازی" onclick="screens.refresh()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10a8 8 0 1 0 0 5M20 4v6h-6"/></svg></button><button class="smallbtn" onclick="doLogout()">خروج</button></div></div><div id="opNotifAlert" style="display:none;background:#ffeaec;color:#95253a;padding:12px;border-radius:12px;margin-bottom:12px;cursor:pointer;font-size:14px" onclick="goToRejectedShifts()"></div><button class="primary" onclick="editingShiftId=null;isEditingDateLoading=false;document.getElementById('date').disabled=false;showSection('registerSection')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>ثبت کارکرد</button><button class="" onclick="openOpShiftList()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14v18H5zM9 8h6M9 12h6M9 16h4"/></svg>مشاهده و ویرایش کارکردها</button><button class="serviceBtn" onclick="studio.service()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M14 6l4 4 4-4a6 6 0 0 1-8 8L6 22l-4-4 8-8a6 6 0 0 1 8-8Z"/></svg>سرویس چرخ‌ها<span id="opDue"></span></button><details><summary>گزارشات و حساب من</summary><div class="grid"><button class="" onclick="showSection('weeklyReportSection')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V9m7 11V4m7 16v-7"/></svg>گزارش هفتگی</button><button class="" onclick="showSection('monthlyReportSection')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v15H4zM8 3v6m8-6v6M4 11h16"/></svg>گزارش ماهانه</button></div><button class="textbtn" onclick="showSection('changePasswordSection')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 10h12v11H6zM8 10V7a4 4 0 0 1 8 0v3"/></svg>تغییر رمز عبور</button></details><section class="progress" id="opProgress"></section><div id="personalData"></div></div>
+<div class="container hub" id="operatorDashboard" style="max-width:510px"><div class="bar"><div class="ident"><div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6l9-4 9 4-9 4zM3 11l9 4 9-4M3 16l9 5 9-5"/></svg></div><div><b id="opWelcomeName"></b><br><small>ماه روچ استایل · <span id="operatorShiftDisplay"></span></small></div></div><div class="actions125"><button type="button" class="refresh125" aria-label="تازه‌سازی" title="تازه‌سازی" onclick="screens.refresh()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10a8 8 0 1 0 0 5M20 4v6h-6"/></svg></button><button class="smallbtn" onclick="doLogout()">خروج</button></div></div><div id="opNotifAlert" style="display:none;background:#ffeaec;color:#95253a;padding:12px;border-radius:12px;margin-bottom:12px;cursor:pointer;font-size:14px" onclick="goToRejectedShifts()"></div><div class="grid"><button class="primary" onclick="editingShiftId=null;isEditingDateLoading=false;document.getElementById('date').disabled=false;showSection('registerSection')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>ثبت کارکرد</button><button class="" onclick="openOpShiftList()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14v18H5zM9 8h6M9 12h6M9 16h4"/></svg>مشاهده و ویرایش</button></div><section class="progress" id="opProgress"></section><details><summary>گزارشات و حساب من</summary><div class="grid"><button class="" onclick="showSection('weeklyReportSection')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V9m7 11V4m7 16v-7"/></svg>گزارش هفتگی</button><button class="" onclick="showSection('monthlyReportSection')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v15H4zM8 3v6m8-6v6M4 11h16"/></svg>گزارش ماهانه</button></div><button class="textbtn" onclick="showSection('changePasswordSection')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 10h12v11H6zM8 10V7a4 4 0 0 1 8 0v3"/></svg>تغییر رمز عبور</button></details><button class="serviceBtn" onclick="studio.service()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M14 6l4 4 4-4a6 6 0 0 1-8 8L6 22l-4-4 8-8a6 6 0 0 1 8-8Z"/></svg>سرویس چرخ‌ها<span id="opDue"></span></button><div id="personalData"></div></div>
     <div class="container" id="registerSection" style="max-width: 500px;">
         <div class="section-header">
             <h3 id="formTitle">ثبت کارکرد</h3>
@@ -1778,7 +1786,8 @@ if (photoFile) {
             return note ? '<div class="shift-extra shift-extra-note"><strong>توضیحات:</strong><span>'+escapeWorkNote(note)+'</span></div>' : '';
         }
         function shiftNoteHtml(shift) {
-            return workNoteHtml(shift.zero_reason ? (shift.zero_note || shift.work_note) : shift.work_note);
+            const notes=[shift.work_note,shift.zero_note].map(x=>String(x||'').trim()).filter(Boolean);
+            return workNoteHtml([...new Set(notes)].join('\n')||'ثبت نشده');
         }
         function serigStatusHtml(shift) {
             if (shift.status === 'approved' && Number(shift.serig_bonus || 0) > 0)
@@ -2241,7 +2250,29 @@ if (photoFile) {
             const rows=op===null?Object.values(data.service_bonuses||{}):[data.service_bonuses?.[op]||{}];
             let needles=0,amount=0,missing=false;
             for(const row of rows){const award=row[m];if(!award)continue;needles+=award.needles||0;amount+=award.amount||0;missing=missing||award.unpriced}
-            return '<div class="bonus124"><span>پاداش سرویس چرخ</span><strong>'+formatNum(needles)+' سوزن'+(canSee&&needles?' · '+(missing?'نرخ ثبت نشده':formatNum(amount)+' تومان'):'')+'</strong></div>';
+            return progress127(data,op,m)+'<div class="bonus124"><span>پاداش سرویس چرخ</span><strong>'+formatNum(needles)+' سوزن'+(canSee&&needles?' · '+(missing?'نرخ ثبت نشده':formatNum(amount)+' تومان'):'')+'</strong></div>';
+        }
+        function progress127(data,op,m){
+          if(!data.net_by_op)return '';
+          let goal=0,target=0,actual=0;
+          const seen=new Set();
+          for(const [who,items] of Object.entries(data.operator_shifts)){
+            if(op!==null&&op!==who)continue;
+            const side=who.startsWith('صبح')?'morning':'night';
+            const quota=Number(data['min_'+(data.week_title?'weekly':'monthly')+'_'+side])||0;
+            for(const machine of Object.keys(items)){
+              if(m!==null&&m!==machine)continue;
+              const key=side+'|'+machine;
+              if(!seen.has(key)){
+                goal+=quota;target+=Math.min(quota,(data['min_daily_'+side]||0)*data.elapsed_days);
+                seen.add(key);
+              }
+              actual+=data.net_by_op[who]?.[machine]||0;
+            }
+          }
+          if(!goal)return '';
+          const pct=x=>Math.min(100,100*x/goal)+'%';
+          return '<div class="mini127"><div><b>خالص '+formatNum(actual)+' از '+formatNum(goal)+'</b><span>هدف تا امروز '+formatNum(target)+'</span></div><div class="spool"><i style="width:'+pct(target)+'"></i><i style="width:'+pct(actual)+'"></i><em style="right:'+pct(target)+'"></em></div></div>';
         }
         function machineSalary(data,m,op){
             return op===null?Object.values(data.op_machine_salaries||{}).reduce((a,r)=>a+(r[m]||0),0):data.op_machine_salaries?.[op]?.[m]||0;
@@ -2289,6 +2320,7 @@ if (photoFile) {
                     html += `<div style="background:#f9f9f9; padding:15px; border-radius:8px; margin-bottom:15px; border:1px solid #ddd;">`;
                     html += `<h4 style="margin-top:0; color:#2c3e50; border-bottom:2px solid #bdc3c7; padding-bottom:5px;">👤 ${op_key} <span style="font-size:12px; color:#7f8c8d; font-weight:normal;">(میانگین روزانه: ${formatNum(opAvg)} سوزن)</span></h4>`;
                     
+                    html+=progress127(data,op_key,null);
                     let isMorning = op_key.includes('صبح');
                     let currentMinDaily = isMorning ? data.min_daily_morning : data.min_daily_night;
                     let currentMinWeekly = isMorning ? data.min_weekly_morning : data.min_weekly_night;
@@ -2472,6 +2504,7 @@ function backFromMonthly() {
                     html += `<div style="background:#f9f9f9; padding:15px; border-radius:8px; margin-bottom:15px; border:1px solid #ddd;">`;
                     html += `<h4 style="margin-top:0; color:#2c3e50; border-bottom:2px solid #bdc3c7; padding-bottom:5px;">👤 ${op_key} <span style="font-size:12px; color:#7f8c8d; font-weight:normal;">(میانگین روزانه: ${formatNum(opAvg)} سوزن)</span></h4>`;
                     
+                    html+=progress127(data,op_key,null);
                     let isMorning = op_key.includes('صبح');
                     let currentMinDaily = isMorning ? data.min_daily_morning : data.min_daily_night;
                     let currentMinMonthly = isMorning ? data.min_monthly_morning : data.min_monthly_night;
@@ -2894,32 +2927,22 @@ function initSalarySettings() {
                     return;
                 }
                 
-                for (const [mach, designs] of Object.entries(data.data)) {
-                    let html = `<div style="background:#f9f9f9; padding:15px; border-radius:8px; margin-bottom:15px; border:1px solid #ddd;">`;
-                    html += `<h3 style="color:#2c3e50; margin-top:0; border-bottom:2px solid #bdc3c7; padding-bottom:5px;">🧵 چرخ: ${toPersianDigits(mach)}</h3>`;
-                    
-                    let designKeys = Object.keys(designs);
-                    if (designKeys.length === 0) {
-                        html += `<p style="color:#7f8c8d;">هیچ ست دوخته‌شده‌ای یافت نشد.</p>`;
-                    }
-                    
-                    for (const [design, stats] of Object.entries(designs)) {
-                        let designText = design && design !== 'None' ? `طرح ${toPersianDigits(design)}` : 'طرح نامشخص';
-                        html += `<div class="card" style="margin-bottom:10px;">
-                            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
-                                <strong style="color:#2c3e50; font-size:15px;">${designText}</strong>
-                                <span style="background:#3498db; color:white; padding:4px 10px; border-radius:15px; font-size:13px;">${toPersianDigits(stats.total_sets)} ست</span>
-                            </div>
-                            <div style="margin-top:10px; font-size:13px; color:#555;">
-                                ⏱ میانگین زمان هر ست: <strong>${toPersianDigits(stats.avg_shifts)} شیفت</strong> (${toPersianDigits(stats.avg_days)} روز)
-                                <br>
-                                📊 مجموع شیفت‌های صرف شده: ${toPersianDigits(stats.total_shifts)} شیفت
-                            </div>
-                        </div>`;
-                    }
-                    html += `</div>`;
-                    div.innerHTML += html;
+                const all=Object.entries(data.data),num=x=>Number(x).toLocaleString('fa-IR',{maximumFractionDigits:1});
+                div.innerHTML='<div class="calc127">مبنای تحلیل، ثبت‌های تأییدشدهٔ همین ماه است. هر روز فعال یک بار برای هر ست شمرده می‌شود. چادر، توقف و اصلاح حذف شده‌اند.</div><label>جستجوی چرخ یا کد طرح<input type="search" id="filter127" placeholder="همهٔ چرخ‌ها و طرح‌ها"></label><label>تعداد ست برای برآورد<input id="qty127" type="number" min="1" max="9999" value="1"></label><div id="results127"></div>';
+                const query=document.getElementById('filter127'),qty=document.getElementById('qty127'),out=document.getElementById('results127');
+                function render(){
+                  const q=toEnglishDigits(query.value).trim(),count=Math.min(9999,Math.max(1,Math.floor(+qty.value||1)));
+                  out.innerHTML=all.map(([mach,designs])=>{
+                    const list=Object.entries(designs).filter(([code])=>toEnglishDigits(mach+' '+code).includes(q)).sort((a,b)=>b[1].total_shifts/b[1].total_sets-a[1].total_shifts/a[1].total_sets);
+                    if(!list.length)return '';
+                    const sets=list.reduce((v,[,r])=>v+r.total_sets,0),shifts=list.reduce((v,[,r])=>v+r.total_shifts,0);
+                    return '<h3>'+escapeWorkNote(toPersianDigits(mach))+'</h3><div class="calc127">'+num(sets)+' ست · '+num(shifts)+' شیفت · میانگین '+num(shifts/sets)+' شیفت برای هر ست</div>'+list.map(([code,r])=>{
+                      const rate=r.total_shifts/r.total_sets;
+                      return '<div class="card"><b>طرح '+escapeWorkNote(toPersianDigits(code&&code!=='None'&&code!=='null'?code:'نامشخص'))+' · '+num(r.total_sets)+' ست</b><br>هر ست '+num(rate)+' شیفت · '+num(r.avg_days)+' روز فعال<br>جمع '+num(r.total_shifts)+' شیفت<div class="calc127">برآورد برای '+num(count)+' ست · حدود '+num(Math.ceil(rate*count))+' شیفت</div></div>';
+                    }).join('');
+                  }).join('')||'نتیجه‌ای پیدا نشد.';
                 }
+                query.oninput=qty.oninput=render;render();
             } catch(e) {
                 div.innerHTML = '<p style="text-align:center; color:red;">خطا در دریافت اطلاعات.</p>';
             }
@@ -3610,8 +3633,8 @@ const studio=(()=>{
    data=result;const rows=data.cells;
    root.innerHTML='<div class="head"><h3>عملکرد ماهانه</h3><select aria-label="ماه عملکرد" onchange="studio.load(this.value)">'+data.periods.map(k=>'<option value="'+k+'" '+(data.period===k?'selected':'')+'>'+title(k)+'</option>').join('')+'</select></div>'+
     '<div class="box"><small>'+n(data.elapsed)+' روز کاری · سوزن خالص'+(data.configured?'':' · هدف پیش‌فرض')+'</small>'+
-    (rows.length?bar(admin()?'کل کارگاه':'شیفت '+rows[0].shift,sum(rows))+'<div class="tracks"></div>':'شیفت کاربر تعیین نشده است.')+'</div>'+(admin()?insights(rows):'');
-   if(rows.length)lines(tab);
+    (rows.length?bar(admin()?'کل کارگاه':'شیفت '+rows[0].shift,sum(rows))+(admin()?'<div class="tracks"></div>':'<details><summary>به تفکیک چرخ</summary><div class="tracks"></div></details>'):'شیفت کاربر تعیین نشده است.')+'</div>'+(admin()?insights(rows):'');
+   if(rows.length)lines(admin()?tab:1);
   }catch(e){if(id===seq)root.innerHTML='<button onclick="studio.load()">دریافت دوبارهٔ عملکرد ماه</button>'}
  }
  const due=m=>m.interval&&m.used>=m.interval;
@@ -3725,12 +3748,17 @@ const studio=(()=>{
    el.innerHTML='<div id="serviceQueue"></div>'+ms.map(m=>'<article class="cycle '+(due(m)?'due':'')+'">'+pair(fa(m.machine),!m.interval?'یادآور خاموش':due(m)?'موعد سرویس':n(m.interval-m.used)+' سوزن مانده')+
     (m.interval?'<progress max="'+m.interval+'" value="'+Math.min(m.interval,m.used)+'"></progress><small>'+n(m.used)+' از '+n(m.interval)+' سوزن</small>':'')+
     (m.last?' <small>آخرین سرویس '+fa(m.last)+'</small>':'')+(m.unknown?'<div>شمارندهٔ '+n(m.unknown)+' کارکرد نیاز به بررسی دارد.</div>':'')+'</article>').join('')+
-    '<details class="panel"><summary>＋ ثبت سرویس انجام‌شده</summary><form onsubmit="studio.log(event)"><label>چرخ<select required name="machine"><option value="">انتخاب چرخ</option>'+options+'</select></label>'+(admin()?'<label>شیفت انجام‌دهنده<select name="shift" required><option value="">انتخاب شیفت</option><option>صبح</option><option>شب</option></select></label>':'')+'<label>نوع سرویس<select required name="kind"><option value="">انتخاب سرویس</option>'+['نظافت و روغن‌کاری','گریس‌کاری','تعمیر','سرویس کامل'].map((k,i)=>'<option value="'+k+'">'+k+(i===0?' · ۲۰٬۰۰۰ سوزن':i===1?' · ۶۰٬۰۰۰ سوزن':'')+'</option>').join('')+'</select></label><label>توضیحات<textarea name="note" rows="3" maxlength="400"></textarea></label><small>پاداش و شروع دورهٔ بعد فقط پس از تأیید مدیر اعمال می‌شود.</small><button type="submit">ارسال برای تأیید</button></form></details>'+
+    '<details class="panel"><summary>＋ ثبت سرویس انجام‌شده</summary><form onsubmit="studio.log(event)"><label for="serviceDate">تاریخ سرویس</label><input id="serviceDate" name="service_date" class="dateField" readonly inputmode="none" aria-haspopup="dialog" onclick="pickUI.calendar(this)" value="'+fa(pickUI.dateAt(Date.now()))+'"><label>چرخ<select required name="machine"><option value="">انتخاب چرخ</option>'+options+'</select></label>'+(admin()?'<label>شیفت انجام‌دهنده<select name="shift" required><option value="">انتخاب شیفت</option><option>صبح</option><option>شب</option></select></label>':'')+'<label>نوع سرویس<select required name="kind"><option value="">انتخاب سرویس</option>'+['نظافت و روغن‌کاری','گریس‌کاری','تعمیر','سرویس کامل'].map((k,i)=>'<option value="'+k+'">'+k+(i===0?' · ۲۰٬۰۰۰ سوزن':i===1?' · ۶۰٬۰۰۰ سوزن':'')+'</option>').join('')+'</select></label><label>توضیحات<textarea name="note" rows="3" maxlength="400"></textarea></label><small>پاداش و شروع دورهٔ بعد فقط پس از تأیید مدیر اعمال می‌شود.</small><button type="submit">ارسال برای تأیید</button></form></details>'+
     '<h3>سوابق سرویس</h3><select id="serviceWheel" aria-label="فیلتر چرخ" onchange="studio.filter(this.value)"><option value="">همه چرخ‌ها</option>'+options+'</select><div id="serviceHistory"></div>';
    renderQueue();if(wheel&&ms.some(m=>m.machine===wheel))get('serviceWheel').value=wheel;filter(get('serviceWheel').value);if(admin())notify()
   }catch(e){el.innerHTML='<button onclick="studio.service()">دریافت دوباره</button>'}
  }
- function log(e){e.preventDefault();submit(e,'cycles',Object.fromEntries(new FormData(e.target)),service)}
+ function log(e){
+  e.preventDefault();const body=Object.fromEntries(new FormData(e.target));
+  body.service_date=pickUI.clean(body.service_date);
+  if(!body.service_date||body.service_date>pickUI.dateAt(Date.now()))return showToast('تاریخ سرویس باید امروز یا قبل از آن باشد','info');
+  submit(e,'cycles',body,service)
+ }
  async function users(){
   const el=get('usersList');
   try{const res=await request('admin/users');el.innerHTML=res.users.map(u=>'<details class="panel"><summary>'+esc(u.name)+'<small>'+(u.role==='admin'?'مدیر':'اپراتور '+esc(u.shift_type))+' · '+fa(u.phone)+'</small></summary><form data-id="'+u.id+'" onsubmit="studio.user(event)"><label>نام<input name="name" required value="'+esc(u.name)+'"></label>'+(u.role==='operator'?'<label>شیفت<select name="shift_type"><option>صبح</option><option '+(u.shift_type==='شب'?'selected':'')+'>شب</option></select></label>':'')+'<button type="submit">ذخیره تغییرات</button></form></details>').join('')}
@@ -3834,7 +3862,7 @@ document.addEventListener('DOMContentLoaded',()=>{
  }
  function calendar(el){
   if(el.disabled||active===el)return;
-  const match=el.id.match(/^(admView|srch|opList)(Start|End)Date$/),heading=match?(match[2]==='Start'?'تاریخ شروع':'تاریخ پایان'):'تاریخ کارکرد';
+  const match=el.id.match(/^(admView|srch|opList)(Start|End)Date$/),heading=match?(match[2]==='Start'?'تاریخ شروع':'تاریخ پایان'):el.id==='serviceDate'?'تاریخ سرویس':'تاریخ کارکرد';
   const today=dateAt(Date.now()),selected=clean(el.value),other=match?clean(get(match[1]+(match[2]==='Start'?'End':'Start')+'Date').value):'';
   let [y,m]=(selected||other||today).split('-').map(Number);
   if(!(y>=1300&&y<=1500&&m>=1&&m<=12))[y,m]=today.split('-').map(Number);
@@ -3847,7 +3875,7 @@ document.addEventListener('DOMContentLoaded',()=>{
     const v=key(y,m,d),between=selected&&other&&((v>selected&&v<other)||(v<selected&&v>other));
     days+='<button type="button" data-date="'+v+'" aria-label="'+fa(d)+' '+months[m-1]+' '+fa(y)+'" aria-pressed="'+(v===selected)+'" class="'+[v===today?'now':'',v===other?'other':'',between?'inside':'',(info.offset+d)%7===0?'friday':''].join(' ')+'">'+fa(d)+'</button>'
    }
-   body.innerHTML='<div class="calNav"><button type="button" data-step="-1" aria-label="ماه قبل">❯</button><button type="button" data-jump="1">'+months[m-1]+' '+fa(y)+' ⌄</button><button type="button" data-step="1" aria-label="ماه بعد">❮</button></div>'+
+   body.innerHTML='<div class="calNav"><button type="button" data-step="-1" aria-label="ماه قبل" dir="ltr"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 3L14 10L7 17" fill="none" stroke="currentColor" stroke-width="3"/></svg></button><button type="button" data-jump="1">'+months[m-1]+' '+fa(y)+' ⌄</button><button type="button" data-step="1" aria-label="ماه بعد" dir="ltr"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M13 3L6 10L13 17" fill="none" stroke="currentColor" stroke-width="3"/></svg></button></div>'+
     '<div class="calGrid">'+'ش ی د س چ پ ج'.split(' ').map(t=>'<small>'+t+'</small>').join('')+days+'</div>'+
     '<div class="calFoot"><button type="button" data-date="'+today+'">امروز</button>'+(match&&match[1]==='srch'?'<button type="button" data-date="">پاک کردن</button>':'')+(other?'<small>'+(match[2]==='Start'?'پایان':'شروع')+' · '+fa(other)+'</small>':'')+'</div>';
    body.querySelectorAll('[data-date]').forEach(b=>b.onclick=()=>choose(b.dataset.date));
@@ -3857,7 +3885,7 @@ document.addEventListener('DOMContentLoaded',()=>{
    body.querySelector('[data-jump]').onclick=jump;
   }
   function jump(){
-   body.innerHTML='<div class="calNav"><button type="button" aria-label="سال پیش">❯</button><b>'+fa(y)+'</b><button type="button" aria-label="سال بعد">❮</button></div><div class="pickMonths">'+months.map((t,i)=>'<button type="button" aria-pressed="'+(i+1===m)+'">'+t+'</button>').join('')+'</div>';
+   body.innerHTML='<div class="calNav"><button type="button" aria-label="سال پیش" dir="ltr"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 3L14 10L7 17" fill="none" stroke="currentColor" stroke-width="3"/></svg></button><b>'+fa(y)+'</b><button type="button" aria-label="سال بعد" dir="ltr"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M13 3L6 10L13 17" fill="none" stroke="currentColor" stroke-width="3"/></svg></button></div><div class="pickMonths">'+months.map((t,i)=>'<button type="button" aria-pressed="'+(i+1===m)+'">'+t+'</button>').join('')+'</div>';
    body.querySelectorAll('.calNav button').forEach((b,i)=>b.onclick=()=>{y=Math.max(1300,Math.min(1500,y+(i?1:-1)));jump()});
    body.querySelectorAll('.pickMonths button').forEach((b,i)=>b.onclick=()=>{m=i+1;draw()});
   }
@@ -3895,7 +3923,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   });
  }
  document.addEventListener('DOMContentLoaded',init);
- return {range,sort,dateAt,monthInfo,clean};
+ return {range,sort,dateAt,monthInfo,clean,calendar};
 })();
 </script><script>const screens=(()=>{
  const get=id=>document.getElementById(id),active=()=>document.querySelector('.container.active')?.id;
