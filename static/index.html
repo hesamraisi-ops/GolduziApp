@@ -320,7 +320,7 @@ body .container .actions125 .refresh125{display:flex;align-items:center;justify-
 .state129 small{display:block;line-height:1.8}
 .state129 form[data-action=stop] button[type=submit]{background:#a8392b;color:white}
 .state129 form[data-action=stop] summary,.off129{color:#973c2b}
-.off129{background:#ffede6;font-size:11px;border-radius:10px;padding:4px 7px}
+.off129{display:inline-block;margin-inline-start:12px;vertical-align:middle;white-space:nowrap;background:#ffede6;font-size:11px;border-radius:10px;padding:4px 7px}
 </style></head>
 <body>
 
@@ -332,7 +332,7 @@ body .container .actions125 .refresh125{display:flex;align-items:center;justify-
 <div class="brand"><svg viewBox="0 0 80 80" fill="none" stroke="#e1fff1" stroke-width="2.5"><g id="petal"><path d="M40 40C2 12 56 -16 40 40ZM40 40C78 68 24 96 40 40Z"/></g><use href="#petal" transform="rotate(45 40 40)"/><use href="#petal" transform="rotate(90 40 40)"/><use href="#petal" transform="rotate(135 40 40)"/><circle cx="40" cy="40" r="6" fill="#fcd79f" stroke="none"/></svg><h1>ماه روچ استایل</h1><div style="font-size:14px;font-weight:700">سامانه مدیریت و محاسبه کارکرد سوزن‌های گلدوزی</div><small>ثبت کارکرد، محاسبه تولید و گزارش عملکرد شیفت‌های ماه روچ استایل</small></div>
 <form onsubmit="event.preventDefault();doLogin()"><label>شماره موبایل<input type="tel" dir="ltr" id="phone" autocomplete="username" placeholder="۰۹۱۲ ۰۰۰ ۰۰۰۰" required></label>
 <label>رمز عبور<input type="password" id="password" autocomplete="current-password" placeholder="رمز عبور" required></label>
-<button type="submit" class="loginBtn">ورود به کارگاه</button></form><div role="status" id="loginStatus"></div><footer><b>دقت در ثبت، نظم در تولید</b><br><span dir="ltr">MAHROCH STYLE | EMBROIDERY MANAGEMENT</span><br>نسخه ۱.۵ · ۱۲۹</footer></div>
+<button type="submit" class="loginBtn">ورود به کارگاه</button></form><div role="status" id="loginStatus"></div><footer><b>دقت در ثبت، نظم در تولید</b><br><span dir="ltr">MAHROCH STYLE | EMBROIDERY MANAGEMENT</span><br>نسخه ۱.۵ · ۱۳۰</footer></div>
 <div class="container" id="serviceSection"><div class="section-header"><h3>سرویس چرخ‌ها</h3><div class="actions125"><button type="button" class="refresh125" aria-label="تازه‌سازی" title="تازه‌سازی" onclick="screens.refresh()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10a8 8 0 1 0 0 5M20 4v6h-6"/></svg></button><button class="back-btn" onclick="screens.back()">بازگشت</button></div></div><div id="serviceBody"></div></div>
 <div class="container hub" id="operatorDashboard" style="max-width:510px"><div class="bar"><div class="ident"><div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6l9-4 9 4-9 4zM3 11l9 4 9-4M3 16l9 5 9-5"/></svg></div><div><b id="opWelcomeName"></b><br><small>ماه روچ استایل · <span id="operatorShiftDisplay"></span></small></div></div><div class="actions125"><button type="button" class="refresh125" aria-label="تازه‌سازی" title="تازه‌سازی" onclick="screens.refresh()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10a8 8 0 1 0 0 5M20 4v6h-6"/></svg></button><button class="smallbtn" onclick="doLogout()">خروج</button></div></div><div id="opNotifAlert" style="display:none;background:#ffeaec;color:#95253a;padding:12px;border-radius:12px;margin-bottom:12px;cursor:pointer;font-size:14px" onclick="goToRejectedShifts()"></div><div class="grid"><button class="primary" onclick="editingShiftId=null;isEditingDateLoading=false;document.getElementById('date').disabled=false;showSection('registerSection')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>ثبت کارکرد</button><button class="" onclick="openOpShiftList()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14v18H5zM9 8h6M9 12h6M9 16h4"/></svg>مشاهده و ویرایش</button></div><section class="progress" id="opProgress"></section><details><summary>گزارشات و حساب من</summary><div class="grid"><button class="" onclick="showSection('weeklyReportSection')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V9m7 11V4m7 16v-7"/></svg>گزارش هفتگی</button><button class="" onclick="showSection('monthlyReportSection')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v15H4zM8 3v6m8-6v6M4 11h16"/></svg>گزارش ماهانه</button></div><button class="textbtn" onclick="showSection('changePasswordSection')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 10h12v11H6zM8 10V7a4 4 0 0 1 8 0v3"/></svg>تغییر رمز عبور</button></details><button class="serviceBtn" onclick="studio.service()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M14 6l4 4 4-4a6 6 0 0 1-8 8L6 22l-4-4 8-8a6 6 0 0 1 8-8Z"/></svg>سرویس چرخ‌ها<span id="opDue"></span></button><div id="personalData"></div></div>
     <div class="container" id="registerSection" style="max-width: 500px;">
@@ -1395,9 +1395,15 @@ body .container .actions125 .refresh125{display:flex;align-items:center;justify-
                 const data = await res.json();
                 const select = document.getElementById('machine');
                 const selected=select?.value,filterValue=document.getElementById('opListMachine')?.value;
-                if(select) select.innerHTML = data.machines.map(m => `<option value="${escapeWorkNote(m)}">${escapeWorkNote(toPersianDigits(m))}${data.paused?.includes(m)?' · خارج از سرویس':''}</option>`).join('');
+                if(select) select.innerHTML = data.machines.map(m => `<option ${data.paused?.includes(m)?'disabled':''} value="${escapeWorkNote(m)}">${escapeWorkNote(toPersianDigits(m))}${data.paused?.includes(m)?' · خارج از سرویس':''}</option>`).join('');
                 
                 if(selected&&data.machines.includes(selected))select.value=selected;
+                if(select&&!editingShiftId&&(!select.value||select.selectedOptions[0]?.disabled)){
+                    select.value=data.machines.find(m=>!data.paused?.includes(m))||'';
+                    if(!select.value){
+                      const b=document.getElementById('submitBtn');b.disabled=true;b.innerText='چرخ فعالی وجود ندارد';
+                    }
+                }
                 const filterSelect = document.getElementById('opListMachine');
                 if (filterSelect) {
                     filterSelect.innerHTML = '<option value="all">همه چرخ‌ها</option>' + data.machines.map(m => `<option value="${m}">${toPersianDigits(m)}</option>`).join('');
@@ -1625,7 +1631,10 @@ body .container .actions125 .refresh125{display:flex;align-items:center;justify-
             const dateVal = toEnglishDigits(document.getElementById('date').value);
             const machineVal = document.getElementById('machine').value;
             const isZero = document.getElementById('isZeroWork').checked;
-            if (!dateVal) { showToast("تاریخ را وارد کنید", 'info'); return; }
+            if(!editingShiftId&&(!machineVal||document.getElementById('machine').selectedOptions[0]?.disabled)){
+                showToast('برای ثبت کارکرد یک چرخ فعال انتخاب کنید','error');return;
+            }
+            if (!dateVal) { showToast("تاریخ را وارد کنید" , 'info'); return; }
             btn.disabled = true; btn.innerText = "در حال بررسی...";
 
             try {
@@ -2290,7 +2299,11 @@ if (photoFile) {
             for(const row of rows){const award=row[m];if(!award)continue;needles+=award.needles||0;amount+=award.amount||0;missing=missing||award.unpriced}
             return progress127(data,op,m)+'<div class="bonus124"><span>پاداش سرویس چرخ</span><strong>'+formatNum(needles)+' سوزن'+(canSee&&needles?' · '+(missing?'نرخ ثبت نشده':formatNum(amount)+' تومان'):'')+'</strong></div>';
         }
+        function offline130(data){
+          return (data.offline||[]).map(m=>'<div class="shift-extra"><strong>'+escapeWorkNote(toPersianDigits(m))+'</strong><b class="off129">خارج از سرویس</b></div>').join('');
+        }
         function progress127(data,op,m){
+          if(m!==null&&data.offline?.includes(m))return '<div class="mini127"><b class="off129">خارج از سرویس</b> کارکرد پیش از توقف</div>';
           if(!data.net_by_op)return '';
           let goal=0,target=0,actual=0;
           const seen=new Set();
@@ -2299,7 +2312,7 @@ if (photoFile) {
             const side=who.startsWith('صبح')?'morning':'night';
             const quota=Number(data['min_'+(data.week_title?'weekly':'monthly')+'_'+side])||0;
             for(const machine of Object.keys(items)){
-              if(m!==null&&m!==machine)continue;
+              if(data.offline?.includes(machine)||m!==null&&m!==machine)continue;
               if(data.lost_days&&!Object.prototype.hasOwnProperty.call(data.net_by_op?.[who]||{},machine))continue;
               const key=side+'|'+machine;
               if(!seen.has(key)){
@@ -2334,7 +2347,7 @@ if (photoFile) {
                 const data = await res.json();
                 
                 if (data.status === 'empty') {
-                    div.innerHTML = `<div style="text-align:center; padding:20px;"><h3>${data.week_title || ''}</h3><p>هیچ کارکردی در این هفته ثبت نشده است.</p></div>`;
+                    div.innerHTML = `<div style="text-align:center; padding:20px;"><h3>${data.week_title || ''}</h3><p>هیچ کارکردی در این هفته ثبت نشده است.</p></div>`+offline130(data);
                     return;
                 }
                 
@@ -2347,6 +2360,7 @@ if (photoFile) {
                 
                 let totalClothesWork = 0; let totalChadorCount = 0;
 
+                html+=offline130(data);
                 if(data.lost_days)data.machine_totals=Object.fromEntries(Object.entries(data.machine_totals).filter(([m])=>Object.values(data.net_by_op).some(x=>Object.prototype.hasOwnProperty.call(x,m))));
                 const sortedWeeklyOps = Object.entries(data.operator_shifts).sort((a, b) => {
                     if (a[0].includes('صبح') && !b[0].includes('صبح')) return -1;
@@ -2360,7 +2374,7 @@ if (photoFile) {
                     const canSee = userRole === 'admin' || (data.show_salary && (!isOpposite || data.show_opposite_salary));
                     
                     html += `<div style="background:#f9f9f9; padding:15px; border-radius:8px; margin-bottom:15px; border:1px solid #ddd;">`;
-                    html += `<h4 style="margin-top:0; color:#2c3e50; border-bottom:2px solid #bdc3c7; padding-bottom:5px;">👤 ${op_key} <span style="font-size:12px; color:#7f8c8d; font-weight:normal;">(میانگین روزانه: ${formatNum(opAvg)} سوزن)</span></h4>`;
+                    html += `<h4 style="margin-top:0; color:#2c3e50; border-bottom:2px solid #bdc3c7; padding-bottom:5px;">👤 ${op_key} <span style="font-size:12px; color:#7f8c8d; font-weight:normal;">${Object.keys(machines).every(m=>data.offline?.includes(m))?'':'(میانگین روزانه '+formatNum(opAvg)+' سوزن)'}</span></h4>`;
                     
                     html+=progress127(data,op_key,null);
                     if(data.lost_days){
@@ -2373,7 +2387,8 @@ if (photoFile) {
                     let currentMinWeekly = isMorning ? data.min_weekly_morning : data.min_weekly_night;
                     let minDailyStr = currentMinDaily ? formatNum(currentMinDaily) : 'نامشخص';
                     let minWeeklyStr = currentMinWeekly ? formatNum(currentMinWeekly) : 'نامشخص';
-                    if(Object.values(data.lost_days?.[op_key]||{}).some(Boolean))html+='<small>اهداف با کسر روزهای خارج از سرویس محاسبه شده‌اند.</small>';
+                    if(Object.keys(machines).some(m=>data.offline?.includes(m)))html+='<small>چرخ خارج از سرویس در عملکرد شیفت محاسبه نمی‌شود.</small>';
+                    else if(Object.values(data.lost_days?.[op_key]||{}).some(Boolean))html+='<small>اهداف با کسر روزهای خارج از سرویس محاسبه شده‌اند.</small>';
                     else html += `<div style="font-size:12px; color:#d35400; margin-bottom:10px; background:#fff3cd; padding:8px; border-radius:5px; display:flex; gap:15px; justify-content:center;">
                         <span>⚠️ حداقل روزانه: <strong>${minDailyStr}</strong></span>
                         <span>⚠️ حداقل هفتگی: <strong>${minWeeklyStr}</strong></span>
@@ -2391,7 +2406,7 @@ if (photoFile) {
                             ${serviceLine(data,op_key,mach,canSee)}
                             <div style="display:flex; justify-content:space-between; margin-bottom:5px; font-size:13px; color:#0d47a1;"><span>کارکرد</span><span>${formatNum(work)} سوزن</span></div>
                             ${canSee ? `<div style="display:flex; justify-content:space-between; margin-bottom:5px; font-size:13px; color:#27ae60;"><span>حقوق</span><span>${formatNum(machSal)} تومان</span></div>` : ''}
-                            <div style="display:flex; justify-content:space-between; margin-bottom:0; font-size:12px; color:#7f8c8d;"><span>میانگین روزانه</span><span>${formatNum(machAvg)}</span></div>
+                            ${data.offline?.includes(mach)?'':`<div style="display:flex; justify-content:space-between; margin-bottom:0; font-size:12px; color:#7f8c8d;"><span>میانگین روزانه</span><span>${formatNum(machAvg)}</span></div>`}
                         </div>`;
                     }
 
@@ -2414,11 +2429,11 @@ if (photoFile) {
                             ${serviceLine(data,op_key,chadorMach,canSee)}
                             <div style="display:flex; justify-content:space-between; margin-bottom:5px; font-size:13px;"><span>لباس</span><span>${formatNum(clothesWork)} سوزن</span></div>
                             ${canSee ? `<div style="display:flex; justify-content:space-between; margin-bottom:5px; font-size:13px; color:#27ae60;"><span>حقوق لباس</span><span>${formatNum(clothesSal)} تومان</span></div>` : ''}
-                            <div style="display:flex; justify-content:space-between; margin-bottom:10px; font-size:12px; color:#7f8c8d;"><span>میانگین کارکرد روزانه</span><span>${formatNum(clothesAvg)}</span></div>
+                            ${data.offline?.includes(chadorMach)?'':`<div style="display:flex; justify-content:space-between; margin-bottom:10px; font-size:12px; color:#7f8c8d;"><span>میانگین کارکرد روزانه</span><span>${formatNum(clothesAvg)}</span></div>`}
                             
                             <div style="display:flex; justify-content:space-between; margin-bottom:5px; font-size:13px;"><span>چادر</span><span>${toPersianDigits(chadorCount)} عدد</span></div>
                             ${canSee ? `<div style="display:flex; justify-content:space-between; margin-bottom:5px; font-size:13px; color:#8e44ad;"><span>حقوق چادر</span><span>${formatNum(chadorSal)} تومان</span></div>` : ''}
-                            <div style="display:flex; justify-content:space-between; margin-bottom:10px; font-size:12px; color:#7f8c8d;"><span>میانگین دوخت چادر روزانه</span><span>${toPersianDigits(chadorAvg)} عدد</span></div>
+                            ${data.offline?.includes(chadorMach)?'':`<div style="display:flex; justify-content:space-between; margin-bottom:10px; font-size:12px; color:#7f8c8d;"><span>میانگین دوخت چادر روزانه</span><span>${toPersianDigits(chadorAvg)} عدد</span></div>`}
                             
                             ${canSee ? `<div style="display:flex; justify-content:space-between; margin-top:10px; padding-top:10px; border-top:1px dashed #ce93d8; font-weight:bold; font-size:13px; color:#e67e22;"><span>مجموع حقوق چادری</span><span>${formatNum(totalChadorSal)} تومان</span></div>` : ''}
                         </div>`;
@@ -2435,7 +2450,7 @@ if (photoFile) {
                 if (userRole === 'admin') {
                     html += `<div style="background:#fdf2f2; padding:15px; border-radius:8px; border:1px solid #f5c6cb; margin-top:25px;">`;
                     html += `<h4 style="margin-top:0; color:#c0392b; border-bottom:2px solid #f5c6cb; padding-bottom:5px;">📊 جمع کل سوزن دو شیفت</h4>`;
-                    html += `<div style="display:flex; justify-content:space-between; margin-bottom:15px; font-weight:bold; font-size:16px;"><span>جمع کل کارکرد:</span><span>${formatNum(data.total_all)} سوزن</span></div>`;
+                    html += `<div style="display:flex; justify-content:space-between; margin-bottom:15px; font-weight:bold; font-size:16px;"><span>${data.offline?.length?'جمع کارکرد چرخ‌های فعال':'جمع کل کارکرد'}</span><span>${formatNum(data.active_total??data.total_all)} سوزن</span></div>`;
                     
                     // Render Grand Total Boxes for Normal Machines
                     for (const [mach, dataObj] of Object.entries(data.machine_totals)) {
@@ -2446,7 +2461,7 @@ if (photoFile) {
                             ${serviceLine(data,null,mach,true)}
                             <div style="display:flex; justify-content:space-between; margin-bottom:5px; font-size:13px; color:#0d47a1;"><span>کارکرد کل</span><span>${formatNum(dataObj.total)} سوزن</span></div>
                             <div style="display:flex; justify-content:space-between; margin-bottom:5px; font-size:13px; color:#27ae60;"><span>مجموع حقوق</span><span>${formatNum(machSal)} تومان</span></div>
-                            <div style="display:flex; justify-content:space-between; margin-bottom:0; font-size:12px; color:#7f8c8d;"><span>میانگین روزانه</span><span>${formatNum(dataObj.avg)}</span></div>
+                            ${data.offline?.includes(mach)?'':`<div style="display:flex; justify-content:space-between; margin-bottom:0; font-size:12px; color:#7f8c8d;"><span>میانگین روزانه</span><span>${formatNum(dataObj.avg)}</span></div>`}
                         </div>`;
                     }
 
@@ -2466,11 +2481,11 @@ if (photoFile) {
                             ${serviceLine(data,null,chadorMachName,true)}
                             <div style="display:flex; justify-content:space-between; margin-bottom:5px; font-size:13px;"><span>لباس کل</span><span>${formatNum(grandClothesWork)} سوزن</span></div>
                             <div style="display:flex; justify-content:space-between; margin-bottom:5px; font-size:13px; color:#27ae60;"><span>حقوق لباس</span><span>${formatNum(grandClothesSal)} تومان</span></div>
-                            <div style="display:flex; justify-content:space-between; margin-bottom:10px; font-size:12px; color:#7f8c8d;"><span>میانگین کارکرد روزانه</span><span>${formatNum(grandClothesAvg)}</span></div>
+                            ${data.offline?.includes(chadorMachName)?'':`<div style="display:flex; justify-content:space-between; margin-bottom:10px; font-size:12px; color:#7f8c8d;"><span>میانگین کارکرد روزانه</span><span>${formatNum(grandClothesAvg)}</span></div>`}
                             
                             <div style="display:flex; justify-content:space-between; margin-bottom:5px; font-size:13px;"><span>چادر کل</span><span>${toPersianDigits(grandChadorCount)} عدد</span></div>
                             <div style="display:flex; justify-content:space-between; margin-bottom:5px; font-size:13px; color:#8e44ad;"><span>حقوق چادر</span><span>${formatNum(grandChadorSal)} تومان</span></div>
-                            <div style="display:flex; justify-content:space-between; margin-bottom:10px; font-size:12px; color:#7f8c8d;"><span>میانگین دوخت چادر روزانه</span><span>${toPersianDigits(grandChadorAvg)} عدد</span></div>
+                            ${data.offline?.includes(chadorMachName)?'':`<div style="display:flex; justify-content:space-between; margin-bottom:10px; font-size:12px; color:#7f8c8d;"><span>میانگین دوخت چادر روزانه</span><span>${toPersianDigits(grandChadorAvg)} عدد</span></div>`}
                             
                             <div style="display:flex; justify-content:space-between; margin-top:10px; padding-top:10px; border-top:1px dashed #ce93d8; font-weight:bold; font-size:13px; color:#e67e22;">
                                 <span>مجموع حقوق چادری</span><span>${formatNum(grandTotalSal)} تومان</span>
@@ -2527,7 +2542,7 @@ function backFromMonthly() {
                 const data = await res.json();
                 
                 if (data.status === 'empty') {
-                    div.innerHTML = `<div style="text-align:center; padding:20px;"><h3>${data.month_title}</h3><p>هیچ کارکردی در این ماه ثبت نشده است.</p></div>`;
+                    div.innerHTML = `<div style="text-align:center; padding:20px;"><h3>${data.month_title}</h3><p>هیچ کارکردی در این ماه ثبت نشده است.</p></div>`+offline130(data);
                     return;
                 }
                 
@@ -2539,6 +2554,7 @@ function backFromMonthly() {
                 
                 let totalClothesWork = 0; let totalChadorCount = 0;
 
+                html+=offline130(data);
                 if(data.lost_days)data.machine_totals=Object.fromEntries(Object.entries(data.machine_totals).filter(([m])=>Object.values(data.net_by_op).some(x=>Object.prototype.hasOwnProperty.call(x,m))));
                 const sortedOps = Object.entries(data.operator_shifts).sort((a, b) => {
                     if (a[0].includes('صبح') && !b[0].includes('صبح')) return -1;
@@ -2552,7 +2568,7 @@ function backFromMonthly() {
                     const canSee = userRole === 'admin' || (data.show_salary && (!isOpposite || data.show_opposite_salary));
                     
                     html += `<div style="background:#f9f9f9; padding:15px; border-radius:8px; margin-bottom:15px; border:1px solid #ddd;">`;
-                    html += `<h4 style="margin-top:0; color:#2c3e50; border-bottom:2px solid #bdc3c7; padding-bottom:5px;">👤 ${op_key} <span style="font-size:12px; color:#7f8c8d; font-weight:normal;">(میانگین روزانه: ${formatNum(opAvg)} سوزن)</span></h4>`;
+                    html += `<h4 style="margin-top:0; color:#2c3e50; border-bottom:2px solid #bdc3c7; padding-bottom:5px;">👤 ${op_key} <span style="font-size:12px; color:#7f8c8d; font-weight:normal;">${Object.keys(machines).every(m=>data.offline?.includes(m))?'':'(میانگین روزانه '+formatNum(opAvg)+' سوزن)'}</span></h4>`;
                     
                     html+=progress127(data,op_key,null);
                     if(data.lost_days){
@@ -2565,7 +2581,8 @@ function backFromMonthly() {
                     let currentMinMonthly = isMorning ? data.min_monthly_morning : data.min_monthly_night;
                     let minDailyStr = currentMinDaily ? formatNum(currentMinDaily) : 'نامشخص';
                     let minMonthlyStr = currentMinMonthly ? formatNum(currentMinMonthly) : 'نامشخص';
-                    if(Object.values(data.lost_days?.[op_key]||{}).some(Boolean))html+='<small>اهداف با کسر روزهای خارج از سرویس محاسبه شده‌اند.</small>';
+                    if(Object.keys(machines).some(m=>data.offline?.includes(m)))html+='<small>چرخ خارج از سرویس در عملکرد شیفت محاسبه نمی‌شود.</small>';
+                    else if(Object.values(data.lost_days?.[op_key]||{}).some(Boolean))html+='<small>اهداف با کسر روزهای خارج از سرویس محاسبه شده‌اند.</small>';
                     else html += `<div style="font-size:12px; color:#d35400; margin-bottom:10px; background:#fff3cd; padding:8px; border-radius:5px; display:flex; gap:15px; justify-content:center;">
                         <span>⚠️ حداقل روزانه: <strong>${minDailyStr}</strong></span>
                         <span>⚠️ حداقل ماهانه: <strong>${minMonthlyStr}</strong></span>
@@ -2600,7 +2617,7 @@ function backFromMonthly() {
                                 ${machPenalty > 0 ? `<div style="display:flex; justify-content:space-between; margin-bottom:5px; font-size:12px; color:#e74c3c;"><span>⚠️ جریمه</span><span>${formatNum(machPenalty)} تومان</span></div>` : ''}
                                 <div style="display:flex; justify-content:space-between; margin-bottom:5px; font-size:14px; font-weight:bold; color:#27ae60; border-top:1px dashed #90caf9; padding-top:5px;"><span>حقوق نهایی</span><span>${formatNum(finalMachSal)} تومان</span></div>
                             ` : ''}
-                            <div style="display:flex; justify-content:space-between; margin-bottom:0; font-size:12px; color:#7f8c8d;"><span>میانگین روزانه</span><span>${formatNum(machAvg)}</span></div>
+                            ${data.offline?.includes(mach)?'':`<div style="display:flex; justify-content:space-between; margin-bottom:0; font-size:12px; color:#7f8c8d;"><span>میانگین روزانه</span><span>${formatNum(machAvg)}</span></div>`}
                         </div>`;
                     }
 
@@ -2633,11 +2650,11 @@ function backFromMonthly() {
                             ${serviceLine(data,op_key,chadorMach,canSee)}
                             <div style="display:flex; justify-content:space-between; margin-bottom:5px; font-size:13px;"><span>لباس</span><span>${formatNum(clothesWork)} سوزن</span></div>
                             ${canSee ? `<div style="display:flex; justify-content:space-between; margin-bottom:5px; font-size:13px; color:#27ae60;"><span>حقوق لباس</span><span>${formatNum(clothesSal)} تومان</span></div>` : ''}
-                            <div style="display:flex; justify-content:space-between; margin-bottom:10px; font-size:12px; color:#7f8c8d;"><span>میانگین کارکرد روزانه</span><span>${formatNum(clothesAvg)}</span></div>
+                            ${data.offline?.includes(chadorMach)?'':`<div style="display:flex; justify-content:space-between; margin-bottom:10px; font-size:12px; color:#7f8c8d;"><span>میانگین کارکرد روزانه</span><span>${formatNum(clothesAvg)}</span></div>`}
                             
                             <div style="display:flex; justify-content:space-between; margin-bottom:5px; font-size:13px;"><span>چادر</span><span>${toPersianDigits(chadorCount)} عدد</span></div>
                             ${canSee ? `<div style="display:flex; justify-content:space-between; margin-bottom:5px; font-size:13px; color:#8e44ad;"><span>حقوق چادر</span><span>${formatNum(chadorSal)} تومان</span></div>` : ''}
-                            <div style="display:flex; justify-content:space-between; margin-bottom:10px; font-size:12px; color:#7f8c8d;"><span>میانگین دوخت چادر روزانه</span><span>${toPersianDigits(chadorAvg)} عدد</span></div>
+                            ${data.offline?.includes(chadorMach)?'':`<div style="display:flex; justify-content:space-between; margin-bottom:10px; font-size:12px; color:#7f8c8d;"><span>میانگین دوخت چادر روزانه</span><span>${toPersianDigits(chadorAvg)} عدد</span></div>`}
                             
                             ${canSee && machReward > 0 ? `<div style="display:flex; justify-content:space-between; margin-bottom:5px; font-size:12px; color:#2ecc71;"><span>🎁 پاداش چرخ</span><span>${formatNum(machReward)} تومان</span></div>` : ''}
                             ${canSee && machPenalty > 0 ? `<div style="display:flex; justify-content:space-between; margin-bottom:5px; font-size:12px; color:#e74c3c;"><span>⚠️ جریمه چرخ</span><span>${formatNum(machPenalty)} تومان</span></div>` : ''}
@@ -2673,7 +2690,7 @@ function backFromMonthly() {
                 if (userRole === 'admin') {
                     html += `<div style="background:#fdf2f2; padding:15px; border-radius:8px; border:1px solid #f5c6cb; margin-top:25px;">`;
                     html += `<h4 style="margin-top:0; color:#c0392b; border-bottom:2px solid #f5c6cb; padding-bottom:5px;">📊 جمع کل سوزن دو شیفت</h4>`;
-                    html += `<div style="display:flex; justify-content:space-between; margin-bottom:15px; font-weight:bold; font-size:16px;"><span>جمع کل کارکرد:</span><span>${formatNum(data.total_all)} سوزن</span></div>`;
+                    html += `<div style="display:flex; justify-content:space-between; margin-bottom:15px; font-weight:bold; font-size:16px;"><span>${data.offline?.length?'جمع کارکرد چرخ‌های فعال':'جمع کل کارکرد'}</span><span>${formatNum(data.active_total??data.total_all)} سوزن</span></div>`;
                     
                     // Render Grand Total Boxes for Normal Machines
                     for (const [mach, dataObj] of Object.entries(data.machine_totals)) {
@@ -2684,7 +2701,7 @@ function backFromMonthly() {
                             ${serviceLine(data,null,mach,true)}
                             <div style="display:flex; justify-content:space-between; margin-bottom:5px; font-size:13px; color:#0d47a1;"><span>کارکرد کل</span><span>${formatNum(dataObj.total)} سوزن</span></div>
                             <div style="display:flex; justify-content:space-between; margin-bottom:5px; font-size:13px; color:#27ae60;"><span>مجموع حقوق</span><span>${formatNum(machSal)} تومان</span></div>
-                            <div style="display:flex; justify-content:space-between; margin-bottom:0; font-size:12px; color:#7f8c8d;"><span>میانگین روزانه</span><span>${formatNum(dataObj.avg)}</span></div>
+                            ${data.offline?.includes(mach)?'':`<div style="display:flex; justify-content:space-between; margin-bottom:0; font-size:12px; color:#7f8c8d;"><span>میانگین روزانه</span><span>${formatNum(dataObj.avg)}</span></div>`}
                         </div>`;
                     }
 
@@ -2709,11 +2726,11 @@ function backFromMonthly() {
                             ${serviceLine(data,null,chadorMachName,true)}
                             <div style="display:flex; justify-content:space-between; margin-bottom:5px; font-size:13px;"><span>لباس کل</span><span>${formatNum(grandClothesWork)} سوزن</span></div>
                             <div style="display:flex; justify-content:space-between; margin-bottom:5px; font-size:13px; color:#27ae60;"><span>حقوق لباس</span><span>${formatNum(grandClothesSal)} تومان</span></div>
-                            <div style="display:flex; justify-content:space-between; margin-bottom:10px; font-size:12px; color:#7f8c8d;"><span>میانگین کارکرد روزانه</span><span>${formatNum(grandClothesAvg)}</span></div>
+                            ${data.offline?.includes(chadorMachName)?'':`<div style="display:flex; justify-content:space-between; margin-bottom:10px; font-size:12px; color:#7f8c8d;"><span>میانگین کارکرد روزانه</span><span>${formatNum(grandClothesAvg)}</span></div>`}
                             
                             <div style="display:flex; justify-content:space-between; margin-bottom:5px; font-size:13px;"><span>چادر کل</span><span>${toPersianDigits(grandChadorCount)} عدد</span></div>
                             <div style="display:flex; justify-content:space-between; margin-bottom:5px; font-size:13px; color:#8e44ad;"><span>حقوق چادر</span><span>${formatNum(grandChadorSal)} تومان</span></div>
-                            <div style="display:flex; justify-content:space-between; margin-bottom:10px; font-size:12px; color:#7f8c8d;"><span>میانگین دوخت چادر روزانه</span><span>${toPersianDigits(grandChadorAvg)} عدد</span></div>
+                            ${data.offline?.includes(chadorMachName)?'':`<div style="display:flex; justify-content:space-between; margin-bottom:10px; font-size:12px; color:#7f8c8d;"><span>میانگین دوخت چادر روزانه</span><span>${toPersianDigits(grandChadorAvg)} عدد</span></div>`}
                             
                             <div style="display:flex; justify-content:space-between; margin-top:10px; padding-top:10px; border-top:1px dashed #ce93d8; font-weight:bold; font-size:13px; color:#e67e22;">
                                 <span>مجموع حقوق چادری</span><span>${formatNum(grandFinalChadorSal)} تومان</span>
@@ -3638,7 +3655,7 @@ const studio=(()=>{
  const pair=(a,b)=>'<div class="pair"><span>'+a+'</span><b>'+b+'</b></div>';
  const months='فروردین اردیبهشت خرداد تیر مرداد شهریور مهر آبان آذر دی بهمن اسفند'.split(' ');
  const title=p=>months[Number(p.slice(5))-1]+' '+fa(p.slice(0,4));
- const sum=rows=>Object.fromEntries(['goal','target','actual','unknown','entries','previous','priorUnknown','priorRows','full'].map(k=>[k,rows.reduce((v,r)=>v+r[k],0)]));
+ const sum=rows=>{rows=rows.filter(r=>!r.paused);return Object.fromEntries(['goal','target','actual','unknown','entries','previous','priorUnknown','priorRows','full'].map(k=>[k,rows.reduce((v,r)=>v+r[k],0)]))};
  const grouped=(rows,k)=>Array.from(new Set(rows.map(r=>r[k])),label=>{const subset=rows.filter(r=>r[k]===label);return [label,{...sum(subset),paused:subset.every(r=>r.paused)}]});
  let seq=0,root,data,tab=0;
  async function request(path,body,method='POST'){
@@ -3648,7 +3665,7 @@ const studio=(()=>{
   try{const res=await fetch('/api/'+path,{...options,signal:ctrl.signal});if(!res.ok)throw Error();return await res.json()}finally{clearTimeout(timer)}
  }
  function bar(label,r){
-  if(r.paused)label+=' · متوقف';
+  if(r.paused)return '<div class="thread">'+pair(fa(label),'<span class="off129">خارج از سرویس</span>')+'</div>';
   const pct=x=>100*Math.min(1,x/Math.max(1,r.goal))+'%';
   if(!admin())return '<div class="thread"><div class="row128"><strong>'+fa(label)+'</strong><span>'+n(r.actual)+' از '+n(r.goal)+'</span><span>'+n(r.target)+'</span></div>'+
    '<div class="spool" role="img" aria-label="دوخت '+n(r.actual)+'، هدف تا این روز '+n(r.target)+'، هدف ماه '+n(r.goal)+'"><i style="width:'+pct(r.target)+'"></i><i style="width:'+pct(r.actual)+'"></i><em style="right:'+pct(r.target)+'"></em></div>'+
@@ -4105,7 +4122,7 @@ document.addEventListener('DOMContentLoaded',()=>{
     adminDeleteSection:loadDeleteList,opShiftListSection:loadOpShiftList,adminAnalysisSection:loadAnalysis,
     adminSalarySection:loadSalarySettings,adminMonthlyFinancialsSection:loadMonthlyFinancials,
     weeklyReportSection:loadWeeklyReport,monthlyReportSection:loadMonthlyReport,serviceSection:()=>studio.service(true),
-    registerSection:()=>Promise.all([loadLastShifts(),checkExistingShift(),loadImmediatePrev()]),
+    registerSection:async()=>{await loadMachines();await Promise.all([loadLastShifts(),checkExistingShift(),loadImmediatePrev()])},
     adminManualSection:()=>Promise.all([triggerManFetch(false),manualMeter()]),
     changePasswordSection:()=>{if(confirm('فیلدهای رمز عبور پاک شوند؟')){for(const k of ['oldPassword','newPassword','confirmPassword'])get(k).value='';get('changePassStatus').textContent=''}}
    };
