@@ -314,6 +314,13 @@ body .container .actions125 .refresh125{display:flex;align-items:center;justify-
 #loginScreen button.welcome128{opacity:1;display:flex;align-items:center;justify-content:center;gap:8px;background:#007663;color:white}
 #loginStatus{font-size:13px;text-align:center}
 #loginStatus:not(:empty){padding:6px}
+</style><style>
+.state129{background:#eff7f5;border-radius:16px;padding:12px;margin:10px 0;font-size:13px;color:#12584f}
+.state129 summary{cursor:pointer;padding:10px 0;font-weight:700}
+.state129 small{display:block;line-height:1.8}
+.state129 form[data-action=stop] button[type=submit]{background:#a8392b;color:white}
+.state129 form[data-action=stop] summary,.off129{color:#973c2b}
+.off129{background:#ffede6;font-size:11px;border-radius:10px;padding:4px 7px}
 </style></head>
 <body>
 
@@ -325,7 +332,7 @@ body .container .actions125 .refresh125{display:flex;align-items:center;justify-
 <div class="brand"><svg viewBox="0 0 80 80" fill="none" stroke="#e1fff1" stroke-width="2.5"><g id="petal"><path d="M40 40C2 12 56 -16 40 40ZM40 40C78 68 24 96 40 40Z"/></g><use href="#petal" transform="rotate(45 40 40)"/><use href="#petal" transform="rotate(90 40 40)"/><use href="#petal" transform="rotate(135 40 40)"/><circle cx="40" cy="40" r="6" fill="#fcd79f" stroke="none"/></svg><h1>ماه روچ استایل</h1><div style="font-size:14px;font-weight:700">سامانه مدیریت و محاسبه کارکرد سوزن‌های گلدوزی</div><small>ثبت کارکرد، محاسبه تولید و گزارش عملکرد شیفت‌های ماه روچ استایل</small></div>
 <form onsubmit="event.preventDefault();doLogin()"><label>شماره موبایل<input type="tel" dir="ltr" id="phone" autocomplete="username" placeholder="۰۹۱۲ ۰۰۰ ۰۰۰۰" required></label>
 <label>رمز عبور<input type="password" id="password" autocomplete="current-password" placeholder="رمز عبور" required></label>
-<button type="submit" class="loginBtn">ورود به کارگاه</button></form><div role="status" id="loginStatus"></div><footer><b>دقت در ثبت، نظم در تولید</b><br><span dir="ltr">MAHROCH STYLE | EMBROIDERY MANAGEMENT</span><br>نسخه ۱.۵ · ۱۲۸</footer></div>
+<button type="submit" class="loginBtn">ورود به کارگاه</button></form><div role="status" id="loginStatus"></div><footer><b>دقت در ثبت، نظم در تولید</b><br><span dir="ltr">MAHROCH STYLE | EMBROIDERY MANAGEMENT</span><br>نسخه ۱.۵ · ۱۲۹</footer></div>
 <div class="container" id="serviceSection"><div class="section-header"><h3>سرویس چرخ‌ها</h3><div class="actions125"><button type="button" class="refresh125" aria-label="تازه‌سازی" title="تازه‌سازی" onclick="screens.refresh()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10a8 8 0 1 0 0 5M20 4v6h-6"/></svg></button><button class="back-btn" onclick="screens.back()">بازگشت</button></div></div><div id="serviceBody"></div></div>
 <div class="container hub" id="operatorDashboard" style="max-width:510px"><div class="bar"><div class="ident"><div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6l9-4 9 4-9 4zM3 11l9 4 9-4M3 16l9 5 9-5"/></svg></div><div><b id="opWelcomeName"></b><br><small>ماه روچ استایل · <span id="operatorShiftDisplay"></span></small></div></div><div class="actions125"><button type="button" class="refresh125" aria-label="تازه‌سازی" title="تازه‌سازی" onclick="screens.refresh()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10a8 8 0 1 0 0 5M20 4v6h-6"/></svg></button><button class="smallbtn" onclick="doLogout()">خروج</button></div></div><div id="opNotifAlert" style="display:none;background:#ffeaec;color:#95253a;padding:12px;border-radius:12px;margin-bottom:12px;cursor:pointer;font-size:14px" onclick="goToRejectedShifts()"></div><div class="grid"><button class="primary" onclick="editingShiftId=null;isEditingDateLoading=false;document.getElementById('date').disabled=false;showSection('registerSection')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>ثبت کارکرد</button><button class="" onclick="openOpShiftList()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14v18H5zM9 8h6M9 12h6M9 16h4"/></svg>مشاهده و ویرایش</button></div><section class="progress" id="opProgress"></section><details><summary>گزارشات و حساب من</summary><div class="grid"><button class="" onclick="showSection('weeklyReportSection')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V9m7 11V4m7 16v-7"/></svg>گزارش هفتگی</button><button class="" onclick="showSection('monthlyReportSection')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v15H4zM8 3v6m8-6v6M4 11h16"/></svg>گزارش ماهانه</button></div><button class="textbtn" onclick="showSection('changePasswordSection')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 10h12v11H6zM8 10V7a4 4 0 0 1 8 0v3"/></svg>تغییر رمز عبور</button></details><button class="serviceBtn" onclick="studio.service()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M14 6l4 4 4-4a6 6 0 0 1-8 8L6 22l-4-4 8-8a6 6 0 0 1 8-8Z"/></svg>سرویس چرخ‌ها<span id="opDue"></span></button><div id="personalData"></div></div>
     <div class="container" id="registerSection" style="max-width: 500px;">
@@ -1299,6 +1306,8 @@ body .container .actions125 .refresh125{display:flex;align-items:center;justify-
                 const div = document.getElementById('immediatePrevDisplay');
                 if (!div) return;
                 
+                if(data.offline){div.textContent='چرخ خارج از سرویس است';return}
+                if(data.restart!=null){div.textContent='شمارندهٔ شروع مجدد · '+formatNum(data.restart);return}
                 if (data.exists) {
                     const s = data.data;
                     let workHtml = s.zero_reason ? `<span style="color:#e74c3c;">⚠️ کارکرد صفر: ${s.zero_reason}</span>` : `طرح: ${toPersianDigits(s.design)} | ست: ${toPersianDigits(s.set_number)} | شمارنده: ${formatNum(s.counter)}`;
@@ -1386,7 +1395,7 @@ body .container .actions125 .refresh125{display:flex;align-items:center;justify-
                 const data = await res.json();
                 const select = document.getElementById('machine');
                 const selected=select?.value,filterValue=document.getElementById('opListMachine')?.value;
-                if(select) select.innerHTML = data.machines.map(m => `<option value="${m}">${toPersianDigits(m)}</option>`).join('');
+                if(select) select.innerHTML = data.machines.map(m => `<option value="${escapeWorkNote(m)}">${escapeWorkNote(toPersianDigits(m))}${data.paused?.includes(m)?' · خارج از سرویس':''}</option>`).join('');
                 
                 if(selected&&data.machines.includes(selected))select.value=selected;
                 const filterSelect = document.getElementById('opListMachine');
@@ -1499,6 +1508,10 @@ body .container .actions125 .refresh125{display:flex;align-items:center;justify-
                 const alertBox = document.getElementById('checkShiftAlert');
                 const btn = document.getElementById('submitBtn');
                 
+                if(data.status==='offline'){
+                    alertBox.style.display='block';alertBox.textContent='این چرخ در تاریخ و شیفت انتخابی خارج از سرویس است.';
+                    btn.disabled=true;btn.innerText='خارج از سرویس';return;
+                }
                 if (data.status === 'exists') {
                     alertBox.style.display = 'block';
                     if (data.is_mine) {
@@ -1984,6 +1997,10 @@ if (photoFile) {
                 const alertBox = document.getElementById('manCheckShiftAlert');
                 const btn = document.getElementById('manSubmitBtn');
                 
+                if(data.status==='offline'){
+                    alertBox.style.display='block';alertBox.textContent='این چرخ در تاریخ و شیفت انتخابی خارج از سرویس است.';
+                    btn.disabled=true;btn.innerText='خارج از سرویس';return;
+                }
                 if (data.status === 'exists') {
                     alertBox.style.display = 'block';
                     alertBox.innerHTML = `⚠️ برای این چرخ، تاریخ و شیفت قبلا اپراتور <strong>${data.owner_name}</strong> ثبت کرده است!`;
@@ -2034,6 +2051,8 @@ if (photoFile) {
                 const resPrev = await fetch(`/api/operator/immediate_prev_info?date=${date}&machine=${encodeURIComponent(machine)}&shift_type=${shift}&target_operator_id=${opId}&t=${Date.now()}`, { headers: { 'Authorization': `Bearer ${authToken}` } });
                 const dataPrev = await resPrev.json();
                 const divPrev = document.getElementById('manImmediatePrevDisplay');
+                if(dataPrev.offline){divPrev.textContent='چرخ خارج از سرویس است';return}
+                if(dataPrev.restart!=null){divPrev.textContent='شمارندهٔ شروع مجدد · '+formatNum(dataPrev.restart);return}
                 if (dataPrev.exists) {
                     const s = dataPrev.data;
                     let workHtml = s.zero_reason ? `<span style="color:#e74c3c;">⚠️ کارکرد صفر: ${s.zero_reason}</span>` : `طرح: ${toPersianDigits(s.design)} | ست: ${toPersianDigits(s.set_number)} | شمارنده: ${formatNum(s.counter)}`;
@@ -2281,9 +2300,12 @@ if (photoFile) {
             const quota=Number(data['min_'+(data.week_title?'weekly':'monthly')+'_'+side])||0;
             for(const machine of Object.keys(items)){
               if(m!==null&&m!==machine)continue;
+              if(data.lost_days&&!Object.prototype.hasOwnProperty.call(data.net_by_op?.[who]||{},machine))continue;
               const key=side+'|'+machine;
               if(!seen.has(key)){
-                goal+=quota;target+=Math.min(quota,(data['min_daily_'+side]||0)*data.elapsed_days);
+                const missed=data.lost_days?.[who]?.[machine]||0,daily=data['min_daily_'+side]||0;
+                const adjusted=Math.max(0,quota-missed*daily);
+                goal+=adjusted;target+=Math.min(adjusted,daily*Math.max(0,data.elapsed_days-missed));
                 seen.add(key);
               }
               actual+=data.net_by_op[who]?.[machine]||0;
@@ -2325,6 +2347,7 @@ if (photoFile) {
                 
                 let totalClothesWork = 0; let totalChadorCount = 0;
 
+                if(data.lost_days)data.machine_totals=Object.fromEntries(Object.entries(data.machine_totals).filter(([m])=>Object.values(data.net_by_op).some(x=>Object.prototype.hasOwnProperty.call(x,m))));
                 const sortedWeeklyOps = Object.entries(data.operator_shifts).sort((a, b) => {
                     if (a[0].includes('صبح') && !b[0].includes('صبح')) return -1;
                     if (!a[0].includes('صبح') && b[0].includes('صبح')) return 1;
@@ -2340,18 +2363,25 @@ if (photoFile) {
                     html += `<h4 style="margin-top:0; color:#2c3e50; border-bottom:2px solid #bdc3c7; padding-bottom:5px;">👤 ${op_key} <span style="font-size:12px; color:#7f8c8d; font-weight:normal;">(میانگین روزانه: ${formatNum(opAvg)} سوزن)</span></h4>`;
                     
                     html+=progress127(data,op_key,null);
+                    if(data.lost_days){
+                        for(const m of Object.keys(machines)){
+                           if(!Object.prototype.hasOwnProperty.call(data.net_by_op?.[op_key]||{},m))html+=serviceLine(data,op_key,m,canSee);
+                        }
+                    }
                     let isMorning = op_key.includes('صبح');
                     let currentMinDaily = isMorning ? data.min_daily_morning : data.min_daily_night;
                     let currentMinWeekly = isMorning ? data.min_weekly_morning : data.min_weekly_night;
                     let minDailyStr = currentMinDaily ? formatNum(currentMinDaily) : 'نامشخص';
                     let minWeeklyStr = currentMinWeekly ? formatNum(currentMinWeekly) : 'نامشخص';
-                    html += `<div style="font-size:12px; color:#d35400; margin-bottom:10px; background:#fff3cd; padding:8px; border-radius:5px; display:flex; gap:15px; justify-content:center;">
+                    if(Object.values(data.lost_days?.[op_key]||{}).some(Boolean))html+='<small>اهداف با کسر روزهای خارج از سرویس محاسبه شده‌اند.</small>';
+                    else html += `<div style="font-size:12px; color:#d35400; margin-bottom:10px; background:#fff3cd; padding:8px; border-radius:5px; display:flex; gap:15px; justify-content:center;">
                         <span>⚠️ حداقل روزانه: <strong>${minDailyStr}</strong></span>
                         <span>⚠️ حداقل هفتگی: <strong>${minWeeklyStr}</strong></span>
                     </div>`;
 
                     // Render Normal Machines as Boxes
                     for (const [mach, work] of Object.entries(machines)) {
+                        if(data.lost_days&&!Object.prototype.hasOwnProperty.call(data.net_by_op?.[op_key]||{},mach))continue;
                         if (mach.includes('چادر')) continue; 
                         let machAvg = (data.op_machine_averages && data.op_machine_averages[op_key] && data.op_machine_averages[op_key][mach]) ? data.op_machine_averages[op_key][mach] : 0;
                         let machSal = canSee ? machineSalary(data,mach,op_key) : 0;
@@ -2367,7 +2397,7 @@ if (photoFile) {
 
                     // Render Chador Box
                     const chadorMach = Object.keys(machines).find(m => m.includes('چادر'));
-                    if (chadorMach) {
+                    if (chadorMach&&(!data.lost_days||Object.prototype.hasOwnProperty.call(data.net_by_op?.[op_key]||{},chadorMach))) {
                         let clothesWork = machines[chadorMach] || 0;
                         let chadorCount = data.chador_counts[op_key] || 0;
                         totalClothesWork += clothesWork;
@@ -2509,6 +2539,7 @@ function backFromMonthly() {
                 
                 let totalClothesWork = 0; let totalChadorCount = 0;
 
+                if(data.lost_days)data.machine_totals=Object.fromEntries(Object.entries(data.machine_totals).filter(([m])=>Object.values(data.net_by_op).some(x=>Object.prototype.hasOwnProperty.call(x,m))));
                 const sortedOps = Object.entries(data.operator_shifts).sort((a, b) => {
                     if (a[0].includes('صبح') && !b[0].includes('صبح')) return -1;
                     if (!a[0].includes('صبح') && b[0].includes('صبح')) return 1;
@@ -2524,12 +2555,18 @@ function backFromMonthly() {
                     html += `<h4 style="margin-top:0; color:#2c3e50; border-bottom:2px solid #bdc3c7; padding-bottom:5px;">👤 ${op_key} <span style="font-size:12px; color:#7f8c8d; font-weight:normal;">(میانگین روزانه: ${formatNum(opAvg)} سوزن)</span></h4>`;
                     
                     html+=progress127(data,op_key,null);
+                    if(data.lost_days){
+                        for(const m of Object.keys(machines)){
+                           if(!Object.prototype.hasOwnProperty.call(data.net_by_op?.[op_key]||{},m))html+=serviceLine(data,op_key,m,canSee);
+                        }
+                    }
                     let isMorning = op_key.includes('صبح');
                     let currentMinDaily = isMorning ? data.min_daily_morning : data.min_daily_night;
                     let currentMinMonthly = isMorning ? data.min_monthly_morning : data.min_monthly_night;
                     let minDailyStr = currentMinDaily ? formatNum(currentMinDaily) : 'نامشخص';
                     let minMonthlyStr = currentMinMonthly ? formatNum(currentMinMonthly) : 'نامشخص';
-                    html += `<div style="font-size:12px; color:#d35400; margin-bottom:10px; background:#fff3cd; padding:8px; border-radius:5px; display:flex; gap:15px; justify-content:center;">
+                    if(Object.values(data.lost_days?.[op_key]||{}).some(Boolean))html+='<small>اهداف با کسر روزهای خارج از سرویس محاسبه شده‌اند.</small>';
+                    else html += `<div style="font-size:12px; color:#d35400; margin-bottom:10px; background:#fff3cd; padding:8px; border-radius:5px; display:flex; gap:15px; justify-content:center;">
                         <span>⚠️ حداقل روزانه: <strong>${minDailyStr}</strong></span>
                         <span>⚠️ حداقل ماهانه: <strong>${minMonthlyStr}</strong></span>
                     </div>`;
@@ -2538,6 +2575,7 @@ function backFromMonthly() {
 
                     // Render Normal Machines as Boxes
                     for (const [mach, work] of Object.entries(machines)) {
+                        if(data.lost_days&&!Object.prototype.hasOwnProperty.call(data.net_by_op?.[op_key]||{},mach))continue;
                         if (mach.includes('چادر')) continue;
                         let machAvg = (data.op_machine_averages && data.op_machine_averages[op_key] && data.op_machine_averages[op_key][mach]) ? data.op_machine_averages[op_key][mach] : 0;
                         let machSal = canSee ? Math.round(work * price) : 0;
@@ -2568,7 +2606,7 @@ function backFromMonthly() {
 
                     // Render Chador Box
                     const chadorMach = Object.keys(machines).find(m => m.includes('چادر'));
-                    if (chadorMach) {
+                    if (chadorMach&&(!data.lost_days||Object.prototype.hasOwnProperty.call(data.net_by_op?.[op_key]||{},chadorMach))) {
                         let clothesWork = machines[chadorMach] || 0;
                         let chadorCount = data.chador_counts[op_key] || 0;
                         totalClothesWork += clothesWork;
@@ -3559,7 +3597,7 @@ function initSalarySettings() {
   const rejected=list.filter(r=>r.status==='rejected').length, unknown=list.filter(r=>moneyless(r)&&!countable(r)).length;
   const total=production(list), extra=sum(ok,bonus), clothes=sum(confirmed,r=>r.is_chador&&!r.zero_reason?Number(r.chador_count||0):0);
   const period='۷ روز اخیر';
-  const wheelNames=Array.from(new Set(rows.map(r=>r.machine))).sort();
+  const wheelNames=Array.from(new Set(confirmed.map(r=>r.machine))).sort();
   const hero=summary(period,wheelNames.map(machine=>{
     const rs=confirmed.filter(r=>r.machine===machine);
     return {machine,needles:production(rs),sets:rs.filter(r=>!r.zero_reason&&!r.is_repair&&!r.is_chador&&r.jig_bonus>0).length,cloth:sum(rs,r=>r.is_chador&&!r.zero_reason?Number(r.chador_count||0):0)};
@@ -3601,7 +3639,7 @@ const studio=(()=>{
  const months='فروردین اردیبهشت خرداد تیر مرداد شهریور مهر آبان آذر دی بهمن اسفند'.split(' ');
  const title=p=>months[Number(p.slice(5))-1]+' '+fa(p.slice(0,4));
  const sum=rows=>Object.fromEntries(['goal','target','actual','unknown','entries','previous','priorUnknown','priorRows','full'].map(k=>[k,rows.reduce((v,r)=>v+r[k],0)]));
- const grouped=(rows,k)=>Array.from(new Set(rows.map(r=>r[k])),label=>[label,sum(rows.filter(r=>r[k]===label))]);
+ const grouped=(rows,k)=>Array.from(new Set(rows.map(r=>r[k])),label=>{const subset=rows.filter(r=>r[k]===label);return [label,{...sum(subset),paused:subset.every(r=>r.paused)}]});
  let seq=0,root,data,tab=0;
  async function request(path,body,method='POST'){
   const options={headers:{Authorization:'Bearer '+authToken},cache:'no-store'};
@@ -3610,6 +3648,7 @@ const studio=(()=>{
   try{const res=await fetch('/api/'+path,{...options,signal:ctrl.signal});if(!res.ok)throw Error();return await res.json()}finally{clearTimeout(timer)}
  }
  function bar(label,r){
+  if(r.paused)label+=' · متوقف';
   const pct=x=>100*Math.min(1,x/Math.max(1,r.goal))+'%';
   if(!admin())return '<div class="thread"><div class="row128"><strong>'+fa(label)+'</strong><span>'+n(r.actual)+' از '+n(r.goal)+'</span><span>'+n(r.target)+'</span></div>'+
    '<div class="spool" role="img" aria-label="دوخت '+n(r.actual)+'، هدف تا این روز '+n(r.target)+'، هدف ماه '+n(r.goal)+'"><i style="width:'+pct(r.target)+'"></i><i style="width:'+pct(r.actual)+'"></i><em style="right:'+pct(r.target)+'"></em></div>'+
@@ -3651,7 +3690,7 @@ const studio=(()=>{
    data=result;const rows=data.cells;
    root.innerHTML='<div class="head"><h3>عملکرد ماهانه</h3><select aria-label="ماه عملکرد" onchange="studio.load(this.value)">'+data.periods.map(k=>'<option value="'+k+'" '+(data.period===k?'selected':'')+'>'+title(k)+'</option>').join('')+'</select></div>'+
     '<div class="box"><small>'+n(data.elapsed)+' روز کاری · سوزن خالص'+(data.configured?'':' · هدف پیش‌فرض')+'</small>'+
-    (rows.length?(admin()?'':'<div class="row128 legend128"><span>سوزن</span><span>دوخت از هدف ماه</span><span>تا این روز</span></div>')+bar(admin()?'کل کارگاه':'شیفت '+rows[0].shift,sum(rows))+'<div class="tracks"></div>':'شیفت کاربر تعیین نشده است.')+'</div>';
+    (rows.length?(admin()?'':'<div class="row128 legend128"><span>سوزن</span><span>دوخت از هدف ماه</span><span>تا این روز</span></div>')+bar(admin()?'کل کارگاه':'شیفت '+rows[0].shift,sum(rows))+'<div class="tracks"></div>':'برای این ماه کارکرد فعالی وجود ندارد.')+'</div>';
    if(admin())get('more128').innerHTML=insights(rows);
    if(rows.length)lines(admin()?tab:1);
   }catch(e){if(id===seq)root.innerHTML='<button onclick="studio.load()">دریافت دوبارهٔ عملکرد ماه</button>'}
@@ -3674,12 +3713,51 @@ const studio=(()=>{
   finally{b.disabled=false}
  }
  function field(label,key,value){return '<label>'+label+'<input name="'+key+'" type="text" inputmode="numeric" dir="ltr" oninput="formatCounterInput(this)" required value="'+formatNum(value)+'"></label>'}
+ function transitionForm(r){
+  const log=r.outages||[],last=log[0],off=last&&!last[1];
+  const when=k=>fa(k.slice(0,10))+(k.endsWith('2')?' شب':' صبح');
+  return '<div class="state129"><b>'+(off?'خارج از سرویس از '+when(last[0]):'چرخ فعال است')+'</b>'+
+    '<details class="advanced"><summary>'+(off?'بازگشت به سرویس':'خروج از سرویس')+'</summary>'+
+    '<form data-wheel="'+esc(r.name)+'" data-action="'+(off?'resume':'stop')+'" data-revision="'+(last?last[3]:0)+'" data-limit="'+r.reset_period+'" onsubmit="studio.transition(event)">'+
+    '<label>'+(off?'تاریخ شروع مجدد':'تاریخ شروع توقف')+'<input name="date" class="dateField" readonly inputmode="none" onclick="pickUI.calendar(this)" value="'+fa(pickUI.dateAt(Date.now()))+'"></label>'+
+    '<label>'+(off?'اولین شیفت فعال':'اولین شیفت خارج از سرویس')+'<select name="shift" required><option value="">انتخاب شیفت</option><option>صبح</option><option>شب</option></select></label>'+
+    (off?'<label>شمارنده قبل از اولین دوخت<input name="base" inputmode="numeric" dir="ltr" required oninput="formatCounterInput(this)" placeholder="عدد روی دستگاه"></label><small>دورهٔ صفر شدن شمارنده · '+n(r.reset_period)+' سوزن</small>':'<small>از این شیفت تا بازگشت، ثبت کارکرد هر دو شیفت متوقف می‌شود. سوابق قبلی محفوظ می‌ماند.</small>')+
+    '<button type="submit">'+(off?'ثبت شروع مجدد':'تأیید خروج از سرویس')+'</button></form></details>'+
+    (log.length?'<details><summary>سوابق توقف و بازگشت</summary>'+log.map(([a,b,c])=>'<p>'+when(a)+' ← '+(b?when(b)+' · شروع '+n(c):'هنوز متوقف است')+'</p>').join('')+'</details>':'')+'</div>';
+ }
+ async function transition(e){
+  e.preventDefault();
+  const f=e.target,b=f.querySelector('button[type=submit]'),d=f.dataset,values=Object.fromEntries(new FormData(f));
+  if(b.disabled)return;
+  const body={machine:d.wheel,revision:Number(d.revision),date:pickUI.clean(values.date),shift:values.shift,action:d.action};
+  if(!body.shift||!body.date||body.date>pickUI.dateAt(Date.now()))return showToast('تاریخ و شیفت را بررسی کنید','error');
+  const resuming=d.action==='resume';
+  if(resuming){
+   const s=digits(values.base);
+   if(!/^\d+$/.test(s)||!Number.isSafeInteger(Number(s)))return showToast('عدد شروع معتبر نیست','error');
+   body.base=Number(s);
+   if(body.base>=Number(d.limit)){
+    if(!window.confirm('عدد شروع به حد صفر شدن رسیده یا بیشتر است. اگر عدد روی دستگاه را بررسی کرده‌اید، تأیید کنید.'))return;
+    body.confirm_high=true
+   }
+  }
+  if(!window.confirm(fa(body.machine)+' · '+fa(body.date)+' · '+body.shift+'\n'+(resuming?'شروع مجدد از '+n(body.base)+' سوزن؟':'از این شیفت چرخ از سرویس خارج شود؟')))return;
+  b.disabled=true;
+  try{
+    const response=await fetch('/api/admin/machine_state',{method:'POST',headers:{Authorization:'Bearer '+authToken,'Content-Type':'application/json'},body:JSON.stringify(body)});
+    const result=await response.json();
+    if(!response.ok)return showToast(esc(result.detail||'ثبت انجام نشد'),'error');
+    screens.mark('adminScreen','monthlyReportSection','weeklyReportSection','adminManualSection','serviceSection','adminViewShiftsSection','adminSearchSection','adminConfirmSection');
+    showToast(resuming?'چرخ به سرویس برگشت':'چرخ از سرویس خارج شد','success');
+    await machines()
+  }catch(err){showToast('وضعیت چرخ را با تازه‌سازی بررسی کنید','error')}finally{b.disabled=false}
+ }
  async function machines(){
   const el=get('machineList');el.innerHTML='دریافت چرخ‌ها…';
   try{const [m,c]=await Promise.all([request('admin/machines'),request('cycles')]);
    el.innerHTML=m.machines.map(r=>{
     const item=c.machines.find(x=>x.machine===r.name);
-    return '<details class="panel"><summary>'+fa(r.name)+'<small>یادآور '+(item.interval?n(item.interval)+' سوزن':'خاموش')+'</small></summary><form data-wheel="'+esc(r.name)+'" onsubmit="studio.update(event)">'+field('فاصلهٔ سرویس به سوزن','service_interval',item.interval)+'<small>صفر یعنی خاموش. مبنا آخرین سرویس یا زمان فعال‌سازی است.</small><details class="advanced"><summary>تنظیمات شمارنده</summary>'+field('دورهٔ صفر شدن','reset_period',r.reset_period)+field('شمارندهٔ شروع','start_counter',r.start_counter)+'</details><button type="submit">ذخیره تنظیمات چرخ</button></form></details>'
+    return '<details class="panel"><summary>'+fa(r.name)+(r.outages?.length&&!r.outages[0][1]?'<b class="off129">خارج از سرویس</b>':'')+'<small>یادآور '+(item.interval?n(item.interval)+' سوزن':'خاموش')+'</small></summary>'+transitionForm(r)+'<form data-wheel="'+esc(r.name)+'" onsubmit="studio.update(event)">'+field('فاصلهٔ سرویس به سوزن','service_interval',item.interval)+'<small>صفر یعنی خاموش. مبنا آخرین سرویس یا زمان فعال‌سازی است.</small><details class="advanced"><summary>تنظیمات شمارنده</summary>'+field('دورهٔ صفر شدن','reset_period',r.reset_period)+field('شمارندهٔ شروع','start_counter',r.start_counter)+'</details><button type="submit">ذخیره تنظیمات چرخ</button></form></details>'
    }).join('')
   }catch(e){el.innerHTML='<button onclick="studio.machines()">دریافت مجدد چرخ‌ها</button>'}
  }
@@ -3784,7 +3862,7 @@ const studio=(()=>{
   catch(e){el.innerHTML='<button onclick="studio.users()">تلاش دوباره</button>'}
  }
  function user(e){e.preventDefault();const f=e.target;submit(e,'admin/users/'+f.dataset.id,{shift_type:null,...Object.fromEntries(new FormData(f))},users,'PUT')}
- return {load,lines,badge,review,notify,machines,update,service,filter,log,removeService,users,user}
+ return {load,lines,badge,review,notify,transition,machines,update,service,filter,log,removeService,users,user}
 })();
 
 document.addEventListener('DOMContentLoaded',()=>{
@@ -3881,7 +3959,7 @@ document.addEventListener('DOMContentLoaded',()=>{
  }
  function calendar(el){
   if(el.disabled||active===el)return;
-  const match=el.id.match(/^(admView|srch|opList)(Start|End)Date$/),heading=match?(match[2]==='Start'?'تاریخ شروع':'تاریخ پایان'):el.id==='serviceDate'?'تاریخ سرویس':'تاریخ کارکرد';
+  const match=el.id.match(/^(admView|srch|opList)(Start|End)Date$/),heading=el.closest?.('.state129')?'تاریخ تغییر وضعیت':match?(match[2]==='Start'?'تاریخ شروع':'تاریخ پایان'):el.id==='serviceDate'?'تاریخ سرویس':'تاریخ کارکرد';
   const today=dateAt(Date.now()),selected=clean(el.value),other=match?clean(get(match[1]+(match[2]==='Start'?'End':'Start')+'Date').value):'';
   let [y,m]=(selected||other||today).split('-').map(Number);
   if(!(y>=1300&&y<=1500&&m>=1&&m<=12))[y,m]=today.split('-').map(Number);
